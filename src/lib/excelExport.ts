@@ -1,5 +1,5 @@
 /* ============================================================================
-   WASHMYKICKS — EXCEL (.XLSX) EXPORT
+   WASHMYKICKS - EXCEL (.XLSX) EXPORT
    Builds a real Office Open XML workbook in the browser with no extra
    dependencies: sheet XML + a store-only (uncompressed) ZIP container.
    ============================================================================ */

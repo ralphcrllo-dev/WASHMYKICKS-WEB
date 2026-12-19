@@ -44,6 +44,14 @@ function deriveNameFromEmail(email?: string, fallbackName?: string): string {
   return local || 'Customer'
 }
 
+function normalizeBranchKey(name?: string): string {
+  return String(name || '')
+    .replace(/^wash\s*my\s*kicks\s*[\u2013-]\s*/i, '')
+    .replace(/,/g, '')
+    .trim()
+    .toLowerCase()
+}
+
 function extractEmbeddedEmail(text: string): string {
   const match = String(text || '').match(/\[Email:\s*([^\s\]]+@[^\s\]]+)\]/i)
   return match ? match[1].trim().toLowerCase() : ''
@@ -194,7 +202,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             const embeddedEmail = extractEmbeddedEmail(rawReq)
             const uaEmail = String(ua?.email || '').trim().toLowerCase()
             const orderEmail = embeddedEmail || uaEmail
-            const shoeTitle = rawReq.split('—')[0]?.trim() || 'Sneaker Pair'
+            const shoeTitle = rawReq.split(/\s*[\u2014\u2013]\s*|\s+-\s+/)[0]?.trim() || 'Sneaker Pair'
             const fullName =
               embeddedEmail && uaEmail && embeddedEmail !== uaEmail
                 ? ''
@@ -219,7 +227,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
               email: orderEmail,
               shoe: shoeTitle,
               service: ss?.service_name || 'Deep Cleaning',
-              branch: br?.branch_name || 'Wash My Kicks – Pasig City',
+              branch: br?.branch_name || 'WashMyKicks - Pasig City',
               date: dateStr,
               time: timeStr,
               price: `₱${priceNum.toLocaleString()}`,
@@ -231,7 +239,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           .filter((ord) => {
             if (targetEmail && ord.email.toLowerCase() !== targetEmail) return false
             if (session.role === 'STAFF' && session.branchName) {
-              return ord.branch.toLowerCase() === session.branchName.toLowerCase()
+              return normalizeBranchKey(ord.branch) === normalizeBranchKey(session.branchName)
             }
             return true
           })
@@ -271,7 +279,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       customerEmail,
       customerName,
       branchId = 1,
-      branchName = 'Wash My Kicks – Pasig City',
+      branchName = 'WashMyKicks - Pasig City',
       serviceName = 'Deep Cleaning',
       scheduledAt,
       priceAtBooking = 650,
@@ -408,10 +416,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         await transporter.sendMail({
           from: `WashMyKicks Sneaker Care <${GMAIL_USER}>`,
           to: emailClean,
-          subject: `Wash My Kicks — Booking Confirmed (${ref})`,
+          subject: `WashMyKicks - Booking Confirmed (${ref})`,
           html: `
-            <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
-              <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#dc2626;">WASH MY KICKS · DROP-OFF CONFIRMED</div>
+            <div style="font-family:'DM Sans',Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
+              <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#c81e1e;">WASHMYKICKS · DROP-OFF CONFIRMED</div>
               <h2 style="margin:8px 0 12px;color:#111827;">Hi ${safeName}, your drop-off is booked.</h2>
               <p style="color:#4b5563;font-size:14px;line-height:1.6;">
                 Job Order: <b>${safeRef}</b><br/>

@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T00:09:00+08:00",
+  "title": "Design System: WashMyKicks",
+  "extensions": {
+    "colorMeta": {
+      "signal-crimson": {
+        "role": "primary",
+        "displayName": "Signal Crimson",
+        "canonical": "#c81e1e",
+        "tonalRamp": ["#410000", "#6c0000", "#9f0000", "#ca2120", "#e55c51", "#f59286", "#ffc3bb", "#ffe7e3"]
+      },
+      "signal-deep": {
+        "role": "primary",
+        "displayName": "Signal Deep",
+        "canonical": "#a51818",
+        "tonalRamp": ["#410000", "#6c0000", "#9f0000", "#ca2120", "#e55c51", "#f59286", "#ffc3bb", "#ffe7e3"]
+      },
+      "signal-wash": {
+        "role": "primary",
+        "displayName": "Signal Wash",
+        "canonical": "#fdf2f2",
+        "tonalRamp": ["#410000", "#6c0000", "#9f0000", "#ca2120", "#e55c51", "#f59286", "#ffc3bb", "#ffe7e3"]
+      },
+      "signal-tint": {
+        "role": "primary",
+        "displayName": "Signal Tint",
+        "canonical": "#f5c2c2",
+        "tonalRamp": ["#410000", "#6c0000", "#9f0000", "#ca2120", "#e55c51", "#f59286", "#ffc3bb", "#ffe7e3"]
+      },
+      "signal-light": {
+        "role": "primary",
+        "displayName": "Signal Light",
+        "canonical": "#fca5a5",
+        "tonalRamp": ["#410000", "#6c0000", "#9f0000", "#ca2120", "#e55c51", "#f59286", "#ffc3bb", "#ffe7e3"]
+      },
+      "warm-stone": {
+        "role": "neutral",
+        "displayName": "Warm Stone",
+        "canonical": "#f5f4f1",
+        "tonalRamp": ["#1c1a17", "#36322d", "#544f48", "#736e66", "#938e87", "#b4b1ab", "#d6d4d1", "#efeeed"]
+      },
+      "studio-white": {
+        "role": "neutral",
+        "displayName": "Studio White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#1b1b1b", "#333333", "#505050", "#6f6f6f", "#8f8f8f", "#b1b1b1", "#d4d4d4", "#eeeeee"]
+      },
+      "chalk-muted": {
+        "role": "neutral",
+        "displayName": "Chalk Muted",
+        "canonical": "#f8f7f4",
+        "tonalRamp": ["#1c1a17", "#36322d", "#544f48", "#736e66", "#938e87", "#b4b1ab", "#d6d4d1", "#efeeed"]
+      },
+      "ash-hairline": {
+        "role": "neutral",
+        "displayName": "Ash Hairline",
+        "canonical": "#e4e1da",
+        "tonalRamp": ["#1c1a17", "#36322d", "#544f48", "#736e66", "#938e87", "#b4b1ab", "#d6d4d1", "#efeeed"]
+      },
+      "putty-rule": {
+        "role": "neutral",
+        "displayName": "Putty Rule",
+        "canonical": "#cfcac0",
+        "tonalRamp": ["#1c1a17", "#36322d", "#544f48", "#736e66", "#938e87", "#b4b1ab", "#d6d4d1", "#efeeed"]
+      },
+      "carbon-ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "#141414",
+        "tonalRamp": ["#1b1b1b", "#333333", "#505050", "#6f6f6f", "#8f8f8f", "#b1b1b1", "#d4d4d4", "#eeeeee"]
+      },
+      "charcoal-body": {
+        "role": "neutral",
+        "displayName": "Charcoal Body",
+        "canonical": "#524e47",
+        "tonalRamp": ["#1c1a17", "#36322d", "#544f48", "#736e66", "#938e87", "#b4b1ab", "#d6d4d1", "#efeeed"]
+      },
+      "graphite-muted": {
+        "role": "neutral",
+        "displayName": "Graphite Muted",
+        "canonical": "#656058",
+        "tonalRamp": ["#1c1a17", "#36322d", "#544f48", "#736e66", "#938e87", "#b4b1ab", "#d6d4d1", "#efeeed"]
+      },
+      "obsidian-panel": {
+        "role": "neutral",
+        "displayName": "Obsidian Panel",
+        "canonical": "#1e1e1e",
+        "tonalRamp": ["#1b1b1b", "#333333", "#505050", "#6f6f6f", "#8f8f8f", "#b1b1b1", "#d4d4d4", "#eeeeee"]
+      },
+      "soot-divider": {
+        "role": "neutral",
+        "displayName": "Soot Divider",
+        "canonical": "#2a2a2a",
+        "tonalRamp": ["#1b1b1b", "#333333", "#505050", "#6f6f6f", "#8f8f8f", "#b1b1b1", "#d4d4d4", "#eeeeee"]
+      },
+      "pebble-on-dark": {
+        "role": "neutral",
+        "displayName": "Pebble on Dark",
+        "canonical": "#c2beb7",
+        "tonalRamp": ["#1c1a17", "#36322d", "#544f48", "#736e66", "#938e87", "#b4b1ab", "#d6d4d1", "#efeeed"]
+      },
+      "mint-surface": {
+        "role": "semantic",
+        "displayName": "Mint Surface",
+        "canonical": "#ecfdf5",
+        "tonalRamp": ["#002116", "#013d2c", "#105e46", "#337f64", "#619e86", "#92bcaa", "#c2dbd0", "#e7f1ed"]
+      },
+      "forest-ink": {
+        "role": "semantic",
+        "displayName": "Forest Ink",
+        "canonical": "#065f46",
+        "tonalRamp": ["#002116", "#013d2c", "#105e46", "#337f64", "#619e86", "#92bcaa", "#c2dbd0", "#e7f1ed"]
+      },
+      "mint-rule": {
+        "role": "semantic",
+        "displayName": "Mint Rule",
+        "canonical": "#a7f3d0",
+        "tonalRamp": ["#002116", "#013d2c", "#105e46", "#337f64", "#619e86", "#92bcaa", "#c2dbd0", "#e7f1ed"]
+      },
+      "rose-surface": {
+        "role": "semantic",
+        "displayName": "Rose Surface",
+        "canonical": "#fef2f2",
+        "tonalRamp": ["#410000", "#6c0000", "#9f0000", "#ca2120", "#e55c51", "#f59286", "#ffc3bb", "#ffe7e3"]
+      },
+      "oxblood-ink": {
+        "role": "semantic",
+        "displayName": "Oxblood Ink",
+        "canonical": "#991b1b",
+        "tonalRamp": ["#410000", "#6c0000", "#9f0000", "#ca2120", "#e55c51", "#f59286", "#ffc3bb", "#ffe7e3"]
+      },
+      "rose-rule": {
+        "role": "semantic",
+        "displayName": "Rose Rule",
+        "canonical": "#fecaca",
+        "tonalRamp": ["#410000", "#6c0000", "#9f0000", "#ca2120", "#e55c51", "#f59286", "#ffc3bb", "#ffe7e3"]
+      },
+      "amber-surface": {
+        "role": "semantic",
+        "displayName": "Amber Surface",
+        "canonical": "#fffbeb",
+        "tonalRamp": ["#330d00", "#571f00", "#823503", "#a85427", "#c47a56", "#daa389", "#eeccbd", "#faebe4"]
+      },
+      "ochre-ink": {
+        "role": "semantic",
+        "displayName": "Ochre Ink",
+        "canonical": "#92400e",
+        "tonalRamp": ["#330d00", "#571f00", "#823503", "#a85427", "#c47a56", "#daa389", "#eeccbd", "#faebe4"]
+      },
+      "amber-rule": {
+        "role": "semantic",
+        "displayName": "Amber Rule",
+        "canonical": "#fde68a",
+        "tonalRamp": ["#330d00", "#571f00", "#823503", "#a85427", "#c47a56", "#daa389", "#eeccbd", "#faebe4"]
+      },
+      "cobalt-surface": {
+        "role": "semantic",
+        "displayName": "Cobalt Surface",
+        "canonical": "#eff6ff",
+        "tonalRamp": ["#010f51", "#062384", "#123dbe", "#2b5fea", "#5588fe", "#87afff", "#bbd4ff", "#e4efff"]
+      },
+      "cobalt-ink": {
+        "role": "semantic",
+        "displayName": "Cobalt Ink",
+        "canonical": "#1d4ed8",
+        "tonalRamp": ["#010f51", "#062384", "#123dbe", "#2b5fea", "#5588fe", "#87afff", "#bbd4ff", "#e4efff"]
+      },
+      "cobalt-rule": {
+        "role": "semantic",
+        "displayName": "Cobalt Rule",
+        "canonical": "#bfdbfe",
+        "tonalRamp": ["#010f51", "#062384", "#123dbe", "#2b5fea", "#5588fe", "#87afff", "#bbd4ff", "#e4efff"]
+      },
+      "plum-surface": {
+        "role": "semantic",
+        "displayName": "Plum Surface",
+        "canonical": "#f5f0ff",
+        "tonalRamp": ["#260342", "#440f6e", "#6723a1", "#8845ca", "#a671e2", "#c19eef", "#decafa", "#f2eaff"]
+      },
+      "plum-ink": {
+        "role": "semantic",
+        "displayName": "Plum Ink",
+        "canonical": "#6b21a8",
+        "tonalRamp": ["#260342", "#440f6e", "#6723a1", "#8845ca", "#a671e2", "#c19eef", "#decafa", "#f2eaff"]
+      },
+      "plum-rule": {
+        "role": "semantic",
+        "displayName": "Plum Rule",
+        "canonical": "#d8b4fe",
+        "tonalRamp": ["#260342", "#440f6e", "#6723a1", "#8845ca", "#a671e2", "#c19eef", "#decafa", "#f2eaff"]
+      },
+      "apricot-surface": {
+        "role": "semantic",
+        "displayName": "Apricot Surface",
+        "canonical": "#fff3e0",
+        "tonalRamp": ["#370700", "#5d1600", "#8a2b09", "#b24a2a", "#ce7358", "#e19e8a", "#f3cabd", "#fceae4"]
+      },
+      "rust-ink": {
+        "role": "semantic",
+        "displayName": "Rust Ink",
+        "canonical": "#9a3412",
+        "tonalRamp": ["#370700", "#5d1600", "#8a2b09", "#b24a2a", "#ce7358", "#e19e8a", "#f3cabd", "#fceae4"]
+      },
+      "apricot-rule": {
+        "role": "semantic",
+        "displayName": "Apricot Rule",
+        "canonical": "#fdba74",
+        "tonalRamp": ["#370700", "#5d1600", "#8a2b09", "#b24a2a", "#ce7358", "#e19e8a", "#f3cabd", "#fceae4"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Public hero and top-level listing headlines only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headers, CTA titles, and auth panel headlines."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Dashboard titles, panel headings, wizard steps, and KPI numerals."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lead descriptions, card copy, form fields, and table values."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, form labels, status pills, table column headers, and mobile tabs."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Order IDs, branch indexes, ticker tags, and structured metadata labels."
+      }
+    },
+    "shadows": [
+      { "name": "shadow-sm", "value": "0 2px 8px rgba(20, 20, 20, 0.05)", "purpose": "Subtle lift on auth forms, wizard cards, hovered KPI tiles, and selected locator items." },
+      { "name": "shadow-md", "value": "0 10px 26px rgba(20, 20, 20, 0.09)", "purpose": "Hero quality card, branch locator shell, floating map bars, and mobile navigation dropdown." },
+      { "name": "shadow-lg", "value": "0 22px 52px rgba(20, 20, 20, 0.24)", "purpose": "Modal dialogs, floating pin detail cards, and slide-over dashboard drawer." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Shared exponential ease-out curve for buttons, drawers, borders, and hover shifts." },
+      { "name": "duration-fast", "value": "150ms", "purpose": "Color, border, and focus transitions on interactive controls." },
+      { "name": "duration-drawer", "value": "240ms", "purpose": "Slide-over mobile sidebar drawer transition." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "380px" },
+      { "name": "sm", "value": "480px" },
+      { "name": "mobile", "value": "640px" },
+      { "name": "tablet", "value": "768px" },
+      { "name": "nav", "value": "900px" },
+      { "name": "ops", "value": "960px" },
+      { "name": "desktop", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary Signal Crimson CTA for booking, form submission, and confirmation actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><span>Book a Drop-off</span><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { background: var(--wmk-accent, #c81e1e); color: #ffffff; padding: 13px 18px; border: 0; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 9px; cursor: pointer; transition: background 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: var(--wmk-accent-hover, #a51818); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--wmk-accent, #c81e1e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary Studio White action button with Putty Rule border.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\">Track Order</button>",
+      "css": ".ds-btn-outline { background: #ffffff; color: #141414; border: 1px solid var(--wmk-border-strong, #cfcac0); padding: 12px 17px; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), background 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-outline:hover { border-color: #141414; background: var(--wmk-surface-muted, #f8f7f4); } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: 2px solid var(--wmk-accent, #c81e1e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation CTA",
+      "kind": "nav",
+      "refersTo": "nav-cta",
+      "description": "Carbon Ink header button flipping to Signal Crimson on hover.",
+      "html": "<button type=\"button\" class=\"ds-nav-cta\">Sign In</button>",
+      "css": ".ds-nav-cta { background: var(--wmk-dark, #141414); color: var(--wmk-dark-text, #f5f4f1); border: 0; border-radius: 6px; padding: 11px 16px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav-cta:hover { background: var(--wmk-accent, #c81e1e); } .ds-nav-cta:active { transform: translateY(1px); } .ds-nav-cta:focus-visible { outline: 2px solid var(--wmk-accent, #c81e1e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Field Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Standard form input using Putty Rule border and Signal Crimson focus ring.",
+      "html": "<input type=\"text\" class=\"ds-field-input\" placeholder=\"Order code (e.g. WMK-2041)\" />",
+      "css": ".ds-field-input { width: 100%; border: 1px solid var(--wmk-border-strong, #cfcac0); border-radius: 6px; padding: 11px 13px; background: #ffffff; color: #141414; caret-color: var(--wmk-accent, #c81e1e); font-family: 'DM Sans', sans-serif; font-size: 13.5px; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-field-input::placeholder { color: #656058; } .ds-field-input:hover { border-color: #656058; } .ds-field-input:focus { outline: none; border-color: var(--wmk-accent, #c81e1e); } .ds-field-input:focus-visible { outline: 2px solid var(--wmk-accent, #c81e1e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "status-badge-completed",
+      "description": "Semantic lifecycle pill paired with a 7px status dot instead of Unicode bullets.",
+      "html": "<span class=\"ds-status-pill\"><span class=\"ds-dot\" aria-hidden=\"true\"></span>Completed</span>",
+      "css": ".ds-status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; background: var(--wmk-success-bg, #ecfdf5); color: var(--wmk-success-text, #065f46); border: 1px solid var(--wmk-success-border, #a7f3d0); font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700; line-height: 1.3; } .ds-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }"
+    },
+    {
+      "name": "Interactive KPI Card",
+      "kind": "card",
+      "refersTo": "kpi-card",
+      "description": "Clickable dashboard KPI button displaying Archivo tabular numerals.",
+      "html": "<button type=\"button\" class=\"ds-kpi-btn\"><span class=\"ds-kpi-icon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/></svg></span><span><span class=\"ds-kpi-label\">Active Pairs</span><b class=\"ds-kpi-val\">24</b><small class=\"ds-kpi-sub\">Across 7 branches</small></span></button>",
+      "css": ".ds-kpi-btn { width: 100%; text-align: left; cursor: pointer; background: #ffffff; border: 1px solid var(--wmk-border, #e4e1da); border-radius: 14px; padding: 18px 20px; display: flex; align-items: flex-start; gap: 14px; font-family: 'DM Sans', sans-serif; transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-kpi-btn:hover { border-color: var(--wmk-accent-border, #f5c2c2); box-shadow: 0 2px 8px rgba(20, 20, 20, 0.05); transform: translateY(-1px); } .ds-kpi-btn:active { transform: translateY(0); } .ds-kpi-btn:focus-visible { outline: 2px solid var(--wmk-accent, #c81e1e); outline-offset: 2px; } .ds-kpi-icon { width: 38px; height: 38px; border-radius: 10px; background: #141414; color: #f5f4f1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; } .ds-kpi-label { display: block; font-size: 12px; color: #524e47; } .ds-kpi-val { display: block; font-family: 'Archivo', sans-serif; font-size: 24px; font-weight: 800; color: #141414; margin: 4px 0 2px; font-variant-numeric: tabular-nums; } .ds-kpi-sub { display: block; font-size: 11.5px; color: #656058; }"
+    },
+    {
+      "name": "Success Toast",
+      "kind": "custom",
+      "refersTo": "toast-success",
+      "description": "Dismissible inline confirmation banner used after mutations and status updates.",
+      "html": "<div class=\"ds-toast\" role=\"status\"><span>Order WMK-2041 marked Ready for Pickup.</span><button type=\"button\" class=\"ds-toast-close\" aria-label=\"Dismiss notification\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button></div>",
+      "css": ".ds-toast { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 10px; background: var(--wmk-success-bg, #ecfdf5); color: var(--wmk-success-text, #065f46); border: 1px solid var(--wmk-success-border, #a7f3d0); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; } .ds-toast-close { background: transparent; border: 0; color: #065f46; width: 28px; height: 28px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; } .ds-toast-close:hover { background: rgba(6, 95, 70, 0.12); } .ds-toast-close:focus-visible { outline: 2px solid var(--wmk-accent, #c81e1e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Booking Summary Bar",
+      "kind": "custom",
+      "description": "Signature recessed four-column summary readout used inside the booking wizard.",
+      "html": "<div class=\"ds-booking-summary\"><div><span>Branch</span><b>Pasig City</b></div><div><span>Service</span><b>Deep Clean</b></div><div><span>Date</span><b>Dec 22</b></div><div><span>Estimate</span><b>PHP 450</b></div></div>",
+      "css": ".ds-booking-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; background: var(--wmk-surface-muted, #f8f7f4); border-radius: 10px; padding: 14px 16px; font-family: 'DM Sans', sans-serif; } .ds-booking-summary span { display: block; font-family: 'DM Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #656058; } .ds-booking-summary b { display: block; font-size: 13px; color: #141414; margin-top: 3px; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sneaker Lab Bench",
+    "overview": "WashMyKicks treats sneaker cleaning and restoration like bench craft, not a glossy storefront. Every surface borrows from a working intake counter: warm stone paper underneath, bright white work sheets framed by crisp ash hairlines, carbon black sidebars for staff and admins, and one unified crimson signal for active calls to action, selected states, and branch pins.\n\nThe system splits cleanly between customer-facing warmth and operational precision. Public pages, booking steps, and branch lookup sit on warm stone and studio white with generous margins so photography of restored pairs carries the color. Staff and admin dashboards anchor navigation in carbon black while keeping tables, photo inspection stages, and inventory meters on clean white panels that read clearly under bright shop lighting.\n\nDecorative glass blur, gradient text, nested bordered cards, and eyebrow kickers above headings are excluded across every screen. Hierarchy comes from scale, weight, tabular numbers, and disciplined surface contrast rather than ornament.",
+    "keyCharacteristics": [
+      "Warm stone canvas paired with crisp studio white work panels and single-pixel ash rules.",
+      "Carbon black structural chrome for the staff sidebar, admin sidebar, ticker, quote card, and footer.",
+      "One unified crimson accent across public buttons, active nav states, focus rings, and branch markers.",
+      "Three-font editorial pairing: Archivo for tight display headings and KPI numbers, DM Sans for UI copy, and DM Mono for order codes, branch indexes, and timestamps.",
+      "Strictly accessible contrast on light and dark surfaces, with tabular numerals aligned across prices, stats, dates, and tables."
+    ],
+    "rules": [
+      {
+        "name": "The One Crimson Rule",
+        "body": "Keep all primary brand accents on Signal Crimson (#c81e1e) and its hover/tint siblings so buttons, active nav links, pins, and focus rings belong to one cohesive voice. Never mix legacy neon reds onto light surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Contrast Floor Rule",
+        "body": "Keep every piece of body, caption, and label text at 4.5:1 contrast or higher against its background. On carbon black (#141414), use Pebble on Dark (#c2beb7) for muted text and Signal Light (#fca5a5) for crimson accents rather than mid-grays.",
+        "section": "colors"
+      },
+      {
+        "name": "The Five-State Order Rule",
+        "body": "Reserve semantic blue, plum, apricot, forest green, and oxblood strictly for job lifecycle stages, open/closed availability, and alert feedback. Do not repurpose status tints as card decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Data Rule",
+        "body": "Apply font-variant-numeric: tabular-nums to prices, KPI counters, stat strips, calendar days, distances, table cells, and order codes so columns align vertically and never jitter when values update.",
+        "section": "typography"
+      },
+      {
+        "name": "The 10px Minimum Rule",
+        "body": "Never render readable interface copy below 10px. Keep navigation items at 13px, ticker and stat labels at 11px, table headers at 11.5px, and footer copy at 13px.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Mono-Costume Rule",
+        "body": "Use DM Mono only for codes, indexes, measurements, and short structured tags. Keep headings, body paragraphs, and button labels in Archivo and DM Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-Before-Shadow Rule",
+        "body": "Separate grouped data inside a white card using Chalk Muted inset surfaces (.wmk-inset-surface) and horizontal dividers instead of placing bordered cards inside bordered cards or piling shadows inside panels.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Crisp-Overlay Rule",
+        "body": "Floating map overlays and modal backdrops use solid opaque surfaces (#ffffff or rgba(20, 20, 20, 0.58)) with clear borders and offset shadows instead of decorative backdrop blur filters.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use semantic :root tokens (--wmk-accent, --wmk-ink, --wmk-paper, --wmk-dark-muted) rather than raw scattered hex values.",
+      "Do pair Archivo for display headings and KPI numbers with DM Sans for body copy and DM Mono for order codes, branch indexes, and timestamps.",
+      "Do apply font-variant-numeric: tabular-nums to all prices, stats, counts, calendar days, distances, and table cells.",
+      "Do render status indicators using Lucide icons or the 7px .wmk-dot element inside rounded full-border pills.",
+      "Do group nested details inside .dash-panel using borderless .wmk-inset-surface blocks rather than stacked bordered boxes.",
+      "Do honor @media (prefers-reduced-motion: reduce) and keep :focus-visible outlines (2px solid #c81e1e) visible on every interactive control.",
+      "Do wrap wide tables in .wmk-table-wrap so mobile viewports scroll horizontally without breaking page width."
+    ],
+    "donts": [
+      "Don't reference Inter, Arial Black, or unstyled system display faces in stylesheets or font imports.",
+      "Don't place eyebrow kickers above headings in modals, dashboards, or public sections.",
+      "Don't use Unicode glyphs (●, ✓, ★) or emoji dots in place of crisp icons or CSS indicators.",
+      "Don't drop readable copy below 10px or use mid-gray text (#777, #888, #9ca3af) that fails 4.5:1 contrast.",
+      "Don't add decorative backdrop-filter blur, gradient text, or one-sided accent bars down the edge of rounded cards.",
+      "Don't nest bordered cards inside bordered cards inside .dash-panel or .wmk-modal-card.",
+      "Don't mix legacy red hexes (#ef2620, #dc2626, #ef4444, #d32f2f) with Signal Crimson (#c81e1e)."
+    ]
+  }
+}

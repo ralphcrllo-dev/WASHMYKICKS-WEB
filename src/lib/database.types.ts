@@ -1,5 +1,5 @@
 /* ============================================================================
-   WASHMYKICKS — COMPLETE TYPESCRIPT ERD SCHEMA DEFINITIONS (26 TABLES + 4 VIEWS)
+   WASHMYKICKS - COMPLETE TYPESCRIPT ERD SCHEMA DEFINITIONS (26 TABLES + 4 VIEWS)
    Source of Truth: Uploaded WashMyKicks Entity-Relationship Diagram (ERD)
    ============================================================================ */
 

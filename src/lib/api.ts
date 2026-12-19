@@ -1,5 +1,5 @@
 /* ============================================================================
-   WASHMYKICKS — ENTERPRISE API, AUTH, STORAGE, RBAC & NOTIFICATION LAYER
+   WASHMYKICKS - ENTERPRISE API, AUTH, STORAGE, RBAC & NOTIFICATION LAYER
    Implements all 7 ERD Modules with Supabase PostgreSQL, Auth, Storage & SMTP
    ============================================================================ */
 
@@ -222,6 +222,14 @@ export function saveLiveProductionInventory(inventory: any[]): void {
   } catch {}
 }
 
+function normalizeBranchKey(name?: string): string {
+  return String(name || '')
+    .replace(/^wash\s*my\s*kicks\s*[\u2013-]\s*/i, '')
+    .replace(/,/g, '')
+    .trim()
+    .toLowerCase()
+}
+
 function isNetworkFetchError(err: any): boolean {
   const msg = String(err?.message || err || '').toLowerCase()
   return (
@@ -370,7 +378,7 @@ export async function signInWithRole(input: {
         }
         if (input.expectedRole === 'STAFF' && input.branchName) {
           const assignedBranch = dbBranch || String(data.user.user_metadata?.branch_name || '')
-          if (assignedBranch && assignedBranch !== input.branchName) {
+          if (assignedBranch && normalizeBranchKey(assignedBranch) !== normalizeBranchKey(input.branchName)) {
             await supabase.auth.signOut()
             throw new Error(`Branch access denied: your staff account is provisioned for ${assignedBranch}.`)
           }
@@ -411,7 +419,12 @@ export async function signInWithRole(input: {
     throw new Error(`Access denied: this account is registered as ${match.role}, not ${input.expectedRole}.`)
   }
 
-  if (input.expectedRole === 'STAFF' && input.branchName && match.branchName && match.branchName !== input.branchName) {
+  if (
+    input.expectedRole === 'STAFF' &&
+    input.branchName &&
+    match.branchName &&
+    normalizeBranchKey(match.branchName) !== normalizeBranchKey(input.branchName)
+  ) {
     throw new Error(`Branch access denied: your staff account is provisioned for ${match.branchName}.`)
   }
 
@@ -1339,7 +1352,7 @@ export async function fetchLiveProductionData(customerEmailFilter?: string) {
       const email = embeddedEmail || uaEmail
       if (DEMO_SEED_EMAILS.has(email)) return
 
-      const shoeTitle = rawReq.split('—')[0]?.trim() || 'Sneaker Pair'
+      const shoeTitle = rawReq.split(/\s*[\u2014\u2013]\s*|\s+-\s+/)[0]?.trim() || 'Sneaker Pair'
       const rawFullName = cp ? `${cp.first_name || ''} ${cp.last_name || ''}`.trim() : ''
       const fullName =
         embeddedEmail && uaEmail && embeddedEmail !== uaEmail
@@ -1362,7 +1375,7 @@ export async function fetchLiveProductionData(customerEmailFilter?: string) {
           email: email || '',
           shoe: shoeTitle,
           service: ss?.service_name || 'Deep Cleaning',
-          branch: br?.branch_name || 'Wash My Kicks – Pasig City',
+          branch: br?.branch_name || 'WashMyKicks - Pasig City',
           date: dateStr,
           time: timeStr,
           price: `₱${priceNum.toLocaleString()}`,
@@ -1412,7 +1425,7 @@ export async function fetchLiveProductionData(customerEmailFilter?: string) {
       id: `inv-${r.branch_inventory_id}`,
       name: String(r.item_name || 'Inventory Item'),
       category: (r.category || 'Cleaning Chemicals') as any,
-      branch: String(r.branch_name || 'Wash My Kicks – Pasig City'),
+      branch: String(r.branch_name || 'WashMyKicks - Pasig City'),
       stock: Number(r.current_stock ?? 0),
       target: Math.max(10, Number(r.reorder_level ?? 10) * 2),
     }))
@@ -1457,7 +1470,7 @@ export async function fetchLiveProductionData(customerEmailFilter?: string) {
         name: String(ord.customer || 'Customer'),
         email: ord.email,
         role: 'CUSTOMER',
-        branch: String(ord.branch || 'Wash My Kicks – Pasig City'),
+        branch: String(ord.branch || 'WashMyKicks - Pasig City'),
         active: true,
       })
     }

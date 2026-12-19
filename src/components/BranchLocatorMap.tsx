@@ -40,7 +40,7 @@ export type BranchLocation = {
 export const BRANCH_LOCATIONS: BranchLocation[] = [
   {
     id: 1,
-    name: 'Wash My Kicks – Pasig City',
+    name: 'WashMyKicks - Pasig City',
     shortName: 'Pasig City (Flagship)',
     address: 'West Capitol Dr., Brgy. Kapitolyo, Pasig City',
     city: 'Pasig City, Metro Manila',
@@ -49,14 +49,14 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     phone: '+63 917 801 1001',
     openHour: 10,
     closeHour: 20,
-    hoursLabel: 'Mon – Sun · 10:00 AM – 8:00 PM',
+    hoursLabel: 'Mon - Sun · 10:00 AM - 8:00 PM',
     services: ['Basic Cleaning', 'Deep Cleaning', 'Restoration', 'Shoe Repair', 'Shoe Protection'],
     landmark: 'Flagship Store · Minutes from Ortigas Center, Capitol Commons, and Shaw Blvd.',
-    turnaroundNote: 'WashMyKicks Flagship Store — Full sneaker care, suede revival, and custom repainting specialists.',
+    turnaroundNote: 'WashMyKicks Flagship Store: Full sneaker care, suede revival, and custom repainting.',
   },
   {
     id: 2,
-    name: 'Wash My Kicks – San Juan City',
+    name: 'WashMyKicks - San Juan City',
     shortName: 'San Juan City',
     address: '300 Col. Bonny Serrano Ave., San Juan City',
     city: 'San Juan City, Metro Manila',
@@ -65,14 +65,14 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     phone: '+63 917 801 1002',
     openHour: 10,
     closeHour: 20,
-    hoursLabel: 'Mon – Sun · 10:00 AM – 8:00 PM',
+    hoursLabel: 'Mon - Sun · 10:00 AM - 8:00 PM',
     services: ['Basic Cleaning', 'Deep Cleaning', 'Restoration', 'Shoe Repair', 'Shoe Protection'],
-    landmark: 'Along Col. Bonny Serrano Ave. near Katipunan / Santolan corridor',
-    turnaroundNote: 'Express 24-hour Shoe Protection & full Restoration lab available on-site.',
+    landmark: 'Along Col. Bonny Serrano Ave. near Katipunan / Santolan corridor.',
+    turnaroundNote: 'Express 24-hour Shoe Protection and full Restoration lab available on-site.',
   },
   {
     id: 3,
-    name: 'Wash My Kicks – Quezon City',
+    name: 'WashMyKicks - Quezon City',
     shortName: 'Quezon City',
     address: 'Tomas Morato Ave. cor. Scout Lozano, Quezon City',
     city: 'Quezon City, Metro Manila',
@@ -81,14 +81,14 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     phone: '+63 917 801 1003',
     openHour: 10,
     closeHour: 20,
-    hoursLabel: 'Mon – Sun · 10:00 AM – 8:00 PM',
+    hoursLabel: 'Mon - Sun · 10:00 AM - 8:00 PM',
     services: ['Basic Cleaning', 'Deep Cleaning', 'Restoration', 'Shoe Repair', 'Shoe Protection'],
     landmark: 'Tomas Morato commercial strip, accessible from Timog & Quezon Ave.',
-    turnaroundNote: 'High-capacity deep cleaning & UV midsole de-yellowing chamber.',
+    turnaroundNote: 'High-capacity deep cleaning and UV midsole de-yellowing chamber.',
   },
   {
     id: 4,
-    name: 'Wash My Kicks – Pateros',
+    name: 'WashMyKicks - Pateros',
     shortName: 'Pateros',
     address: '402 G. De Borja St., Brgy. Aguho, Pateros',
     city: 'Pateros, Metro Manila',
@@ -97,14 +97,14 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     phone: '+63 917 801 1004',
     openHour: 10,
     closeHour: 20,
-    hoursLabel: 'Mon – Sun · 10:00 AM – 8:00 PM',
+    hoursLabel: 'Mon - Sun · 10:00 AM - 8:00 PM',
     services: ['Basic Cleaning', 'Deep Cleaning', 'Restoration', 'Shoe Repair', 'Shoe Protection'],
-    landmark: '402 G. De Borja St., Brgy. Aguho — convenient to BGC, Taguig & Makati.',
+    landmark: '402 G. De Borja St., Brgy. Aguho, convenient to BGC, Taguig & Makati.',
     turnaroundNote: 'Dedicated drop-off counter with photo-documented 5-point quality check.',
   },
   {
     id: 5,
-    name: 'Wash My Kicks – Montalban, Rizal',
+    name: 'WashMyKicks - Montalban, Rizal',
     shortName: 'Montalban, Rizal',
     address: 'E. Rodriguez Hwy, Brgy. San Jose, Montalban, Rizal',
     city: 'Rodriguez (Montalban), Rizal',
@@ -113,14 +113,14 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     phone: '+63 917 801 1005',
     openHour: 10,
     closeHour: 20,
-    hoursLabel: 'Mon – Sun · 10:00 AM – 8:00 PM',
+    hoursLabel: 'Mon - Sun · 10:00 AM - 8:00 PM',
     services: ['Basic Cleaning', 'Deep Cleaning', 'Restoration', 'Shoe Protection'],
     landmark: 'Main E. Rodriguez Highway commercial center, Montalban.',
     turnaroundNote: 'Serving northern Rizal, San Mateo, and nearby Quezon City communities.',
   },
   {
     id: 6,
-    name: 'Wash My Kicks – Morong, Rizal',
+    name: 'WashMyKicks - Morong, Rizal',
     shortName: 'Morong, Rizal',
     address: '2nd Floor A5R Commercial Space Rental, Manila East Road, Morong, Rizal',
     city: 'Morong, Rizal',
@@ -129,14 +129,14 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     phone: '+63 917 801 1006',
     openHour: 10,
     closeHour: 20,
-    hoursLabel: 'Mon – Sun · 10:00 AM – 8:00 PM',
+    hoursLabel: 'Mon - Sun · 10:00 AM - 8:00 PM',
     services: ['Basic Cleaning', 'Deep Cleaning', 'Restoration', 'Shoe Repair', 'Shoe Protection'],
     landmark: '2nd Floor A5R Commercial Space Rental along Manila East Road.',
     turnaroundNote: 'Easy highway parking and drop-off for East Rizal sneakerheads.',
   },
   {
     id: 7,
-    name: 'Wash My Kicks – Bacoor, Cavite',
+    name: 'WashMyKicks - Bacoor, Cavite',
     shortName: 'Bacoor, Cavite',
     address: 'Cerritos Trails Molino 3, Bacoor, Cavite',
     city: 'Bacoor, Cavite',
@@ -145,9 +145,9 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     phone: '+63 917 801 1007',
     openHour: 10,
     closeHour: 20,
-    hoursLabel: 'Mon – Sun · 10:00 AM – 8:00 PM',
+    hoursLabel: 'Mon - Sun · 10:00 AM - 8:00 PM',
     services: ['Basic Cleaning', 'Deep Cleaning', 'Restoration', 'Shoe Repair', 'Shoe Protection'],
-    landmark: 'Cerritos Trails, Molino 3 — accessible via Molino Blvd & Daang Hari.',
+    landmark: 'Cerritos Trails, Molino 3, accessible via Molino Blvd & Daang Hari.',
     turnaroundNote: 'South hub serving Bacoor, Imus, Las Piñas, and Alabang.',
   },
 ]
@@ -298,6 +298,24 @@ export function BranchLocatorMap({
     [branchesWithMeta, selectedBranchId]
   )
 
+  const detailsModalStatus = useMemo(
+    () =>
+      detailsModalBranch
+        ? getBranchOpenStatus(detailsModalBranch.openHour, detailsModalBranch.closeHour)
+        : null,
+    [detailsModalBranch]
+  )
+
+  // Close Branch Details modal on Escape
+  useEffect(() => {
+    if (!detailsModalBranch) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDetailsModalBranch(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [detailsModalBranch])
+
   // Initialize Leaflet Map
   useEffect(() => {
     let cancelled = false
@@ -377,7 +395,7 @@ export function BranchLocatorMap({
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         {
           maxZoom: 19,
-          attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
+          attribution: 'Tiles &copy; Esri - Source: Esri, Maxar, Earthstar Geographics',
         }
       ).addTo(map)
       tileLayersRef.current.push(sat)
@@ -386,7 +404,7 @@ export function BranchLocatorMap({
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         {
           maxZoom: 19,
-          attribution: 'Tiles &copy; Esri &mdash; Satellite Hybrid',
+          attribution: 'Tiles &copy; Esri - Satellite Hybrid',
         }
       ).addTo(map)
       const roads = L.tileLayer(
@@ -403,7 +421,7 @@ export function BranchLocatorMap({
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
         {
           maxZoom: 19,
-          attribution: 'Tiles &copy; Esri &mdash; Standard Street View',
+          attribution: 'Tiles &copy; Esri - Standard Street View',
         }
       ).addTo(map)
       tileLayersRef.current.push(standard)
@@ -418,7 +436,7 @@ export function BranchLocatorMap({
     const group = markersLayerRef.current
     group.clearLayers()
 
-    // Cluster only when zoomed far out (zoom <= 9) so branches 01–07 stay individually visible across Metro Manila
+    // Cluster only when zoomed far out (zoom <= 9) so branches 01-07 stay individually visible across Metro Manila
     const shouldCluster = currentZoom <= 9
     type ClusterBucket = { latSum: number; lngSum: number; items: typeof branchesWithMeta }
     const buckets: ClusterBucket[] = []
@@ -480,7 +498,7 @@ export function BranchLocatorMap({
                 <span class="wmk-map-pin-dot">0${branch.id}</span>
               </div>
               <div class="wmk-map-pin-label ${mapMode === 'standard' ? 'light-mode' : ''}">
-                ${isNearest ? '<em class="wmk-nearest-dot">★</em>' : ''}${escapeHtml(branch.shortName)}
+                ${isNearest ? '<em class="wmk-nearest-dot" style="display:inline-flex;align-items:center;vertical-align:middle"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></em>' : ''}${escapeHtml(branch.shortName)}
               </div>
             </div>
           `,
@@ -530,7 +548,7 @@ export function BranchLocatorMap({
           [nearestBranch.lat, nearestBranch.lng],
         ],
         {
-          color: '#ef2620',
+          color: '#c81e1e',
           weight: 2.5,
           dashArray: '6, 8',
           opacity: 0.9,
@@ -589,7 +607,7 @@ export function BranchLocatorMap({
       () => {
         setIsLocating(false)
         // Helpful fallback if user denies browser prompt or runs via restricted file context
-        setGeoStatusMsg('Location permission declined — type your city/street in the search box to calculate distance.')
+        setGeoStatusMsg('Location permission declined. Type your city or street in the search box to calculate distance.')
       },
       { enableHighAccuracy: true, timeout: 9000 }
     )
@@ -680,7 +698,7 @@ export function BranchLocatorMap({
         {/* 1. SEARCH BAR & NEAREST BRANCH HEADER (Order 1 on Mobile, Left-Top on Desktop) */}
         <div className="wmk-locator-search-pane">
           <form className="wmk-locator-search-form" onSubmit={handleLocationSearch}>
-            <Search size={16} className="wmk-search-icon" />
+            <Search size={16} className="wmk-search-icon" aria-hidden="true" />
             <input
               type="text"
               value={searchQuery}
@@ -695,7 +713,7 @@ export function BranchLocatorMap({
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
               >
-                <X size={14} />
+                <X size={14} aria-hidden="true" />
               </button>
             )}
             <button type="submit" className="wmk-search-go" disabled={isSearchingGeo}>
@@ -710,11 +728,11 @@ export function BranchLocatorMap({
               onClick={handleDetectLocation}
               disabled={isLocating}
             >
-              <LocateFixed size={14} />
+              <LocateFixed size={14} aria-hidden="true" />
               <span>{isLocating ? 'Locating...' : userCoords ? 'Update My Location' : 'Use My Location'}</span>
             </button>
             <button type="button" className="wmk-reset-view-pill" onClick={handleResetOverview}>
-              <Compass size={14} /> All 7 Branches
+              <Compass size={14} aria-hidden="true" /> All 7 Branches
             </button>
           </div>
 
@@ -722,10 +740,21 @@ export function BranchLocatorMap({
 
           {/* Real-Time Nearest Branch Banner when customer location is detected */}
           {nearestBranch && userCoords && (
-            <div className="wmk-nearest-banner" onClick={() => focusBranch(nearestBranch, 15)}>
+            <div
+              className="wmk-nearest-banner"
+              role="button"
+              tabIndex={0}
+              onClick={() => focusBranch(nearestBranch, 15)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  focusBranch(nearestBranch, 15)
+                }
+              }}
+            >
               <div className="wmk-nearest-top">
                 <span className="wmk-nearest-tag">
-                  <Sparkles size={11} /> {userCoords.label.toUpperCase()}
+                  <Sparkles size={11} aria-hidden="true" /> {userCoords.label.toUpperCase()}
                 </span>
                 <span className="wmk-nearest-dist">{nearestBranch.distanceKm} km</span>
               </div>
@@ -739,7 +768,7 @@ export function BranchLocatorMap({
         <div className="wmk-locator-map-pane">
           {/* Top-Left Map Mode Switcher: Satellite (Default) | Hybrid | Standard */}
           <div className="wmk-map-mode-bar" role="group" aria-label="Map view mode">
-            <Layers size={14} className="wmk-mode-icon" />
+            <Layers size={14} className="wmk-mode-icon" aria-hidden="true" />
             {(
               [
                 ['satellite', 'Satellite'],
@@ -751,6 +780,7 @@ export function BranchLocatorMap({
                 key={mode}
                 type="button"
                 className={mapMode === mode ? 'active' : ''}
+                aria-pressed={mapMode === mode}
                 onClick={() => setMapMode(mode)}
               >
                 {label}
@@ -763,38 +793,43 @@ export function BranchLocatorMap({
             <button
               type="button"
               title="Show My Location"
+              aria-label="Show My Location"
               onClick={handleDetectLocation}
               className={userCoords ? 'active-loc' : ''}
             >
-              <Crosshair size={17} />
+              <Crosshair size={17} aria-hidden="true" />
             </button>
             <button
               type="button"
               title="Zoom In"
+              aria-label="Zoom In"
               onClick={() => mapInstanceRef.current?.zoomIn()}
             >
-              <Plus size={17} />
+              <Plus size={17} aria-hidden="true" />
             </button>
             <button
               type="button"
               title="Zoom Out"
+              aria-label="Zoom Out"
               onClick={() => mapInstanceRef.current?.zoomOut()}
             >
-              <Minus size={17} />
+              <Minus size={17} aria-hidden="true" />
             </button>
             <button
               type="button"
               title="Focus on Selected Branch"
+              aria-label="Focus on Selected Branch"
               onClick={() => focusBranch(selectedBranch, 16)}
             >
-              <MapPin size={16} />
+              <MapPin size={16} aria-hidden="true" />
             </button>
             <button
               type="button"
               title="View All Branches"
+              aria-label="View All Branches"
               onClick={handleResetOverview}
             >
-              <Compass size={16} />
+              <Compass size={16} aria-hidden="true" />
             </button>
           </div>
 
@@ -814,11 +849,14 @@ export function BranchLocatorMap({
               </button>
 
               <div className="wmk-pin-card-badges">
-                <span className="wmk-dist-pill" style={{ background: '#151515', color: '#fff' }}>
+                <span className="wmk-dist-pill" style={{ background: '#141414', color: '#fff' }}>
                   0{selectedBranch.id}
                 </span>
-                <span className={`wmk-open-pill ${selectedBranch.isOpen ? 'open' : 'closed'}`}>
-                  ● {selectedBranch.statusText}
+                <span
+                  className={`wmk-open-pill ${selectedBranch.isOpen ? 'open' : 'closed'}`}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                >
+                  <span className="wmk-dot" aria-hidden="true" /> {selectedBranch.statusText}
                 </span>
                 {selectedBranch.distanceKm !== null && (
                   <span className="wmk-dist-pill">{selectedBranch.distanceKm} km away</span>
@@ -893,7 +931,16 @@ export function BranchLocatorMap({
                 <article
                   key={branch.id}
                   className={`wmk-locator-item ${isSelected ? 'selected' : ''}`}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => focusBranch(branch, 15)}
+                  onKeyDown={(e) => {
+                    if (e.target !== e.currentTarget) return
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      focusBranch(branch, 15)
+                    }
+                  }}
                 >
                   <div className="wmk-item-top">
                     <span className="wmk-item-idx">0{branch.id}</span>
@@ -909,8 +956,11 @@ export function BranchLocatorMap({
                   <p>{branch.address}</p>
 
                   <div className="wmk-item-status-row">
-                    <span className={branch.isOpen ? 'open-txt' : 'closed-txt'}>
-                      ● {branch.statusText}
+                    <span
+                      className={branch.isOpen ? 'open-txt' : 'closed-txt'}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                    >
+                      <span className="wmk-dot" aria-hidden="true" /> {branch.statusText}
                     </span>
                   </div>
 
@@ -920,7 +970,7 @@ export function BranchLocatorMap({
                       className="primary wmk-mini-cta"
                       onClick={() => onBookBranch(branch.name, branch.id)}
                     >
-                      Book Appointment <ArrowRight size={12} />
+                      Book Appointment <ArrowRight size={12} aria-hidden="true" />
                     </button>
                     <a
                       href={getDirectionsUrl(branch)}
@@ -928,7 +978,7 @@ export function BranchLocatorMap({
                       rel="noopener noreferrer"
                       className="wmk-mini-link"
                     >
-                      Directions <ExternalLink size={11} />
+                      Directions <ExternalLink size={11} aria-hidden="true" />
                     </a>
                     <button
                       type="button"
@@ -948,28 +998,41 @@ export function BranchLocatorMap({
       {/* BRANCH FULL DETAILS MODAL */}
       {detailsModalBranch && (
         <div className="wmk-modal-backdrop" onClick={() => setDetailsModalBranch(null)}>
-          <div className="wmk-modal-card" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="wmk-modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="wmk-branch-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
-              <div>
-                <span className="eyebrow">BRANCH 0{detailsModalBranch.id} · WASHMYKICKS NETWORK</span>
-                <h2 style={{ fontSize: 24, margin: '6px 0', letterSpacing: '-0.8px' }}>
-                  {detailsModalBranch.name}
-                </h2>
-              </div>
-              <button type="button" onClick={() => setDetailsModalBranch(null)} aria-label="Close modal">
-                <X size={20} />
+              <h2
+                id="wmk-branch-modal-title"
+                style={{ fontSize: 24, margin: '0 0 4px', letterSpacing: '-0.8px' }}
+              >
+                {detailsModalBranch.name}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setDetailsModalBranch(null)}
+                aria-label="Close modal"
+                className="wmk-icon-btn"
+              >
+                <X size={20} aria-hidden="true" />
               </button>
             </div>
 
-            <div style={{ margin: '10px 0 18px', display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <div style={{ margin: '10px 0 18px', display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+              <span className="wmk-dist-pill" style={{ background: '#141414', color: '#fff' }}>
+                0{detailsModalBranch.id}
+              </span>
               <span
                 className={`wmk-open-pill ${
-                  getBranchOpenStatus(detailsModalBranch.openHour, detailsModalBranch.closeHour).isOpen
-                    ? 'open'
-                    : 'closed'
+                  detailsModalStatus?.isOpen ? 'open' : 'closed'
                 }`}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
               >
-                ● {getBranchOpenStatus(detailsModalBranch.openHour, detailsModalBranch.closeHour).statusText}
+                <span className="wmk-dot" aria-hidden="true" /> {detailsModalStatus?.statusText}
               </span>
               <span className="wmk-dist-pill">{detailsModalBranch.city}</span>
             </div>
@@ -987,7 +1050,7 @@ export function BranchLocatorMap({
                 <div>
                   <b>Contact Number</b>
                   <p>
-                    <a href={`tel:${detailsModalBranch.phone.replace(/\s+/g, '')}`} style={{ color: '#dc2626', fontWeight: 700 }}>
+                    <a href={`tel:${detailsModalBranch.phone.replace(/\s+/g, '')}`} style={{ color: '#c81e1e', fontWeight: 700 }}>
                       {detailsModalBranch.phone}
                     </a>
                   </p>

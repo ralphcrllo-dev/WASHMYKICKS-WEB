@@ -103,7 +103,7 @@ export type StatusColorMeta = {
   bg: string
   text: string
   border: string
-  indicator: string
+  indicator?: string
   purpose: string
   meaning: string
   stageIndex: number
@@ -114,9 +114,8 @@ export const SERVICE_STATUS_FLOW: StatusColorMeta[] = [
     canonical: 'Pending Assessment',
     cssClass: 'status-pending',
     bg: '#FDEAEA',
-    text: '#D32F2F',
+    text: '#C62828',
     border: '#EF5350',
-    indicator: '🔴',
     purpose: 'Waiting for assessment by staff.',
     meaning: 'Requires immediate attention.',
     stageIndex: 0,
@@ -125,9 +124,8 @@ export const SERVICE_STATUS_FLOW: StatusColorMeta[] = [
     canonical: 'In Progress',
     cssClass: 'status-progress',
     bg: '#E3F2FD',
-    text: '#1976D2',
+    text: '#1565C0',
     border: '#64B5F6',
-    indicator: '🔵',
     purpose: 'Service is currently being performed.',
     meaning: 'Active service process.',
     stageIndex: 1,
@@ -138,7 +136,6 @@ export const SERVICE_STATUS_FLOW: StatusColorMeta[] = [
     bg: '#F3E5F5',
     text: '#7B1FA2',
     border: '#BA68C8',
-    indicator: '🟣',
     purpose: 'Service completed and under inspection.',
     meaning: 'Verification stage.',
     stageIndex: 2,
@@ -147,9 +144,8 @@ export const SERVICE_STATUS_FLOW: StatusColorMeta[] = [
     canonical: 'Ready for Pickup',
     cssClass: 'status-ready',
     bg: '#FFF3E0',
-    text: '#F57C00',
+    text: '#B45309',
     border: '#FFB74D',
-    indicator: '🟠',
     purpose: 'Ready for release to customer.',
     meaning: 'Waiting for customer collection.',
     stageIndex: 3,
@@ -160,9 +156,8 @@ export const SERVICE_STATUS_FLOW: StatusColorMeta[] = [
     bg: '#E8F5E9',
     text: '#2E7D32',
     border: '#66BB6A',
-    indicator: '🟢',
     purpose: 'Order fully completed.',
-    meaning: 'Successfully completed.',
+    meaning: 'Order released.',
     stageIndex: 4,
   },
 ]
@@ -278,14 +273,14 @@ export function ServiceStatusTimeline({ currentStatus }: { currentStatus: string
                   fontWeight: 800,
                   letterSpacing: '0.6px',
                   textTransform: 'uppercase',
-                  color: isReached ? step.text : '#9ca3af',
+                  color: isReached ? step.text : '#6b7280',
                 }}
               >
                 STAGE 0{index + 1}
               </span>
             </div>
             <b style={{ color: isReached ? step.text : '#374151' }}>{step.canonical}</b>
-            <small style={{ color: isReached ? step.text : '#6b7280' }}>{step.meaning}</small>
+            <small style={{ color: isReached ? step.text : '#525252' }}>{step.meaning}</small>
           </div>
         )
       })}
@@ -342,6 +337,15 @@ export function BeforeAfterDocumentationModule({
   const [statusModalOpen, setStatusModalOpen] = useState(false)
 
   const fileInputRef = useRef<HTMLInputElement | null>(null)
+
+  useEffect(() => {
+    if (!statusModalOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setStatusModalOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [statusModalOpen])
 
   const activeOrder = orders.find((o) => o.id === selectedOrderId) || orders[0]
   const currentDocs = sanitizeOrderDocumentation(activeOrder?.docs)
@@ -409,8 +413,7 @@ export function BeforeAfterDocumentationModule({
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap', marginBottom: 22 }}>
         <div>
-          <span className="eyebrow">BRANCH OPERATIONS</span>
-          <h1 style={{ margin: '6px 0 4px' }}>Before &amp; after documentation</h1>
+          <h1 style={{ margin: '0 0 4px' }}>Before &amp; after documentation</h1>
           <p style={{ margin: 0, fontSize: 13, color: '#6b7280' }}>
             Compare, document, and approve completed work across Left Side, Right Side, Toe, and Sole.
           </p>
@@ -582,7 +585,16 @@ export function BeforeAfterDocumentationModule({
                 <div
                   key={item.key}
                   className={`wmk-doc-set-row ${activeAngle === item.key ? 'focused' : ''}`}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => setActiveAngle(item.key)}
+                  onKeyDown={(e) => {
+                    if (e.target !== e.currentTarget) return
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      setActiveAngle(item.key)
+                    }
+                  }}
                 >
                   <div className={`wmk-doc-icon-badge ${bothDone ? 'done' : 'pending'}`}>
                     {bothDone ? <Check size={15} /> : <Camera size={15} />}
@@ -639,7 +651,7 @@ export function BeforeAfterDocumentationModule({
           </div>
 
           <div className="wmk-doc-set-footer">
-            <small style={{ display: 'block', textAlign: 'center', color: '#9ca3af', fontSize: 11, marginBottom: 10 }}>
+            <small style={{ display: 'block', textAlign: 'center', color: '#6b7280', fontSize: 11, marginBottom: 10 }}>
               {completedAnglesCount} of 4 shoe angles complete
             </small>
             <button
@@ -656,14 +668,27 @@ export function BeforeAfterDocumentationModule({
       {/* Update Service Status Modal */}
       {statusModalOpen && (
         <div className="wmk-modal-backdrop" onClick={() => setStatusModalOpen(false)}>
-          <div className="wmk-modal-card" style={{ maxWidth: 420 }} onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="eyebrow">DOCUMENTATION APPROVAL</span>
-              <button type="button" onClick={() => setStatusModalOpen(false)}>
-                <X size={18} />
+          <div
+            className="wmk-modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="wmk-doc-status-modal-title"
+            style={{ maxWidth: 420 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
+              <h3 id="wmk-doc-status-modal-title" style={{ fontSize: 20, margin: '0 0 6px' }}>
+                Update service status
+              </h3>
+              <button
+                type="button"
+                aria-label="Close modal"
+                onClick={() => setStatusModalOpen(false)}
+                className="wmk-icon-btn"
+              >
+                <X size={18} aria-hidden="true" />
               </button>
             </div>
-            <h3 style={{ fontSize: 20, margin: '8px 0 6px' }}>Update service status</h3>
             <p style={{ fontSize: 12.5, color: '#6b7280', marginBottom: 16 }}>
               Approve documentation for <b>{activeOrder.id}</b> ({activeOrder.shoe}) and move order forward:
             </p>
@@ -833,10 +858,10 @@ export function StaffShoeAssessmentModule({
 
   const recommended =
     checked.includes('Sole separation') || checked.includes('Torn upper')
-      ? { service: 'Shoe Repair + Deep Clean', total: '₱1,450', days: '5–10 days' }
+      ? { service: 'Shoe Repair + Deep Clean', total: '₱1,450', days: '5-10 days' }
       : checked.includes('Yellowed midsole') || checked.includes('Faded color')
-      ? { service: 'Restoration + Deep Clean', total: '₱1,850', days: '7–10 days' }
-      : { service: 'Deep Cleaning', total: '₱650', days: '3–5 days' }
+      ? { service: 'Restoration + Deep Clean', total: '₱1,850', days: '7-10 days' }
+      : { service: 'Deep Cleaning', total: '₱650', days: '3-5 days' }
 
   if (!activeOrder) {
     return (
@@ -879,8 +904,7 @@ export function StaffShoeAssessmentModule({
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap', marginBottom: 22 }}>
         <div>
-          <span className="eyebrow">BRANCH OPERATIONS</span>
-          <h1 style={{ margin: '6px 0 4px' }}>Shoe assessment</h1>
+          <h1 style={{ margin: '0 0 4px' }}>Shoe assessment</h1>
           <p style={{ margin: 0, fontSize: 13, color: '#6b7280' }}>
             {activeOrder.id} · {activeOrder.customer}
           </p>
@@ -1052,9 +1076,9 @@ export function StaffShoeAssessmentModule({
                 color: '#6b7280',
               }}
             >
-              <Camera size={24} color="#9ca3af" />
+              <Camera size={24} color="#6b7280" aria-hidden="true" />
               <b style={{ fontSize: 12.5, color: '#374151' }}>No photo uploaded yet</b>
-              <small style={{ fontSize: 11.5 }}>Use the buttons below to upload the actual pair at drop-off.</small>
+              <small style={{ fontSize: 11.5 }}>Upload photos of the pair at drop-off.</small>
             </div>
           )}
 
@@ -1078,13 +1102,15 @@ export function StaffShoeAssessmentModule({
           </div>
 
           <div className="wmk-dark-quote-card">
-            <span className="wmk-dark-eyebrow">RECOMMENDED SERVICE</span>
-            <strong>{recommended.service}</strong>
-            <div className="wmk-dark-row">
+            <div className="wmk-dark-row" style={{ borderTop: 0, paddingTop: 0, gap: 12 }}>
+              <span style={{ flexShrink: 0 }}>Recommended</span>
+              <b style={{ textAlign: 'right' }}>{recommended.service}</b>
+            </div>
+            <div className="wmk-dark-row" style={{ gap: 12 }}>
               <span>Estimated total</span>
               <b>{recommended.total}</b>
             </div>
-            <div className="wmk-dark-row">
+            <div className="wmk-dark-row" style={{ paddingBottom: 0, gap: 12 }}>
               <span>Turnaround</span>
               <b>{recommended.days}</b>
             </div>
@@ -1117,13 +1143,18 @@ export function StaffAssignedServicesModule({
   const activeOrder = orders.find((o) => o.id === selectedOrderId) || orders[0]
   const [statusChoice, setStatusChoice] = useState<string>(activeOrder?.status || 'In Progress')
 
+  useEffect(() => {
+    if (activeOrder?.status) setStatusChoice(activeOrder.status)
+  }, [activeOrder?.id, activeOrder?.status])
+
   if (!activeOrder) {
     return (
       <div>
-        <span className="eyebrow">BRANCH OPERATIONS</span>
         <h1>Assigned services</h1>
-        <div className="dash-panel" style={{ padding: 28, textAlign: 'center', color: '#6b7280' }}>
-          No live job orders in Supabase yet. Once a customer books an appointment, it will appear here automatically.
+        <div className="dash-panel">
+          <div className="wmk-empty-state">
+            No job orders yet. New bookings appear here once customers schedule a drop-off.
+          </div>
         </div>
       </div>
     )
@@ -1138,8 +1169,7 @@ export function StaffAssignedServicesModule({
         <span>&gt;</span>
         <span>Assigned services</span>
       </div>
-      <span className="eyebrow">BRANCH OPERATIONS</span>
-      <h1 style={{ margin: '6px 0 4px' }}>Assigned services</h1>
+      <h1 style={{ margin: '0 0 4px' }}>Assigned services</h1>
       <p style={{ marginBottom: 24 }}>Update progress for work assigned to you.</p>
 
       <div className="wmk-assess-layout" style={{ marginBottom: 20 }}>
@@ -1207,52 +1237,70 @@ export function StaffAssignedServicesModule({
 
       {/* Clean Service-History-Style Table for Selecting Assigned Orders */}
       <div className="dash-panel">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Job Order</th>
-              <th>Customer</th>
-              <th>Sneaker Pair</th>
-              <th>Service</th>
-              <th>Branch</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {orders.map((o) => {
-              const isCurrent = o.id === activeOrder.id
-              return (
-                <tr key={o.id} style={isCurrent ? { background: '#fef2f2' } : undefined}>
-                  <td>
-                    <b>{o.id}</b>
-                  </td>
-                  <td>{o.customer}</td>
-                  <td>{o.shoe}</td>
-                  <td>{o.service}</td>
-                  <td>{o.branch}</td>
-                  <td>
-                    <StatusBadge status={o.status} />
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      className="confirm-change"
-                      style={isCurrent ? { fontWeight: 800, textDecoration: 'underline' } : undefined}
-                      onClick={() => {
-                        onSelectOrder(o.id)
-                        setStatusChoice(o.status)
-                        window.scrollTo({ top: 0, behavior: 'smooth' })
-                      }}
-                    >
-                      {isCurrent ? 'Selected ✓' : 'Select / Update'}
-                    </button>
+        <div className="wmk-table-wrap">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Job Order</th>
+                <th>Customer</th>
+                <th>Sneaker Pair</th>
+                <th>Service</th>
+                <th>Branch</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {orders.length === 0 ? (
+                <tr>
+                  <td colSpan={7}>
+                    <div className="wmk-empty-state">
+                      No job orders yet. New bookings appear here once customers schedule a drop-off.
+                    </div>
                   </td>
                 </tr>
-              )
-            })}
-          </tbody>
-        </table>
+              ) : (
+                orders.map((o) => {
+                  const isCurrent = o.id === activeOrder.id
+                  return (
+                    <tr key={o.id} style={isCurrent ? { background: '#fef2f2' } : undefined}>
+                      <td>
+                        <b>{o.id}</b>
+                      </td>
+                      <td>{o.customer}</td>
+                      <td>{o.shoe}</td>
+                      <td>{o.service}</td>
+                      <td>{o.branch}</td>
+                      <td>
+                        <StatusBadge status={o.status} />
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="confirm-change"
+                          style={isCurrent ? { fontWeight: 800, textDecoration: 'underline' } : undefined}
+                          onClick={() => {
+                            onSelectOrder(o.id)
+                            setStatusChoice(o.status)
+                            window.scrollTo({ top: 0, behavior: 'smooth' })
+                          }}
+                        >
+                          {isCurrent ? (
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                              <Check size={13} aria-hidden="true" /> Selected
+                            </span>
+                          ) : (
+                            'Select / Update'
+                          )}
+                        </button>
+                      </td>
+                    </tr>
+                  )
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   )
@@ -1265,7 +1313,6 @@ export function StaffAssignedServicesModule({
 type InventoryModalAction = 'add' | 'reduce' | 'transfer' | 'update' | null
 
 export function InventoryManagementModule({
-  roleLabel,
   branches,
   defaultBranch,
   inventory,
@@ -1286,13 +1333,22 @@ export function InventoryManagementModule({
   const [branchFilter, setBranchFilter] = useState('All branches')
   const [onlyLowAlerts, setOnlyLowAlerts] = useState(false)
 
-  // Modal state (matches Screenshot 5)
+  // Modal state
   const [modalMode, setModalMode] = useState<InventoryModalAction>(null)
   const [modalItemName, setModalItemName] = useState('Premium Cleaner 1L')
   const [modalCategory, setModalCategory] = useState<InventoryRecord['category']>('Cleaning Chemicals')
   const [modalBranch, setModalBranch] = useState(defaultBranch || branches[0])
   const [modalDestBranch, setModalDestBranch] = useState(branches[1] || branches[0])
   const [modalQty, setModalQty] = useState<number>(5)
+
+  useEffect(() => {
+    if (!modalMode) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setModalMode(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [modalMode])
 
   const categories: InventoryRecord['category'][] = [
     'Cleaning Chemicals',
@@ -1431,8 +1487,7 @@ export function InventoryManagementModule({
       {/* Header Row with + Add stock CTA */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap', marginBottom: 24 }}>
         <div>
-          <span className="eyebrow">{roleLabel === 'STAFF' ? 'BRANCH OPERATIONS' : 'ADMINISTRATION'}</span>
-          <h1 style={{ margin: '6px 0 4px' }}>Inventory management</h1>
+          <h1 style={{ margin: '0 0 4px' }}>Inventory management</h1>
           <p style={{ margin: 0, fontSize: 13, color: '#6b7280' }}>
             Stock visibility across Pasig (Flagship), San Juan, Quezon City, Pateros, Montalban, Morong, and Bacoor.
           </p>
@@ -1575,7 +1630,7 @@ export function InventoryManagementModule({
                 <div>
                   <b>{item.name}</b>
                   <small>
-                    {item.category} · {item.branch.replace('Wash My Kicks – ', '')}
+                    {item.category} · {item.branch.replace(/^wash\s*my\s*kicks\s*[\u2013-]\s*/i, '')}
                   </small>
                 </div>
               </div>
@@ -1608,12 +1663,12 @@ export function InventoryManagementModule({
         })}
 
         {filtered.length === 0 && (
-          <div style={{ padding: 28, textAlign: 'center', color: '#6b7280', fontSize: 13 }}>
+          <div className="wmk-empty-state">
             No inventory items match the selected filter.
           </div>
         )}
 
-        {/* Bottom Action Buttons matching Screenshot 4 */}
+        {/* Bottom Action Buttons */}
         <div className="wmk-inv-footer-actions">
           <button type="button" className="outline" onClick={() => openModal('reduce')}>
             Reduce stock
@@ -1631,42 +1686,35 @@ export function InventoryManagementModule({
         </div>
       </div>
 
-      {/* INVENTORY ACTION MODAL (MATCHING SCREENSHOT 5) */}
+      {/* INVENTORY ACTION MODAL */}
       {modalMode && (
         <div className="wmk-modal-backdrop" onClick={() => setModalMode(null)}>
           <form
             className="wmk-modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="wmk-inv-modal-title"
             style={{ maxWidth: 460 }}
             onClick={(e) => e.stopPropagation()}
             onSubmit={handleConfirmModal}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-              <div>
-                <span className="eyebrow">INVENTORY ACTION</span>
-                <h3 style={{ fontSize: 20, margin: '4px 0 14px' }}>
-                  {modalMode === 'reduce'
-                    ? 'Reduce stock'
-                    : modalMode === 'add'
-                    ? 'Add stock'
-                    : modalMode === 'transfer'
-                    ? 'Transfer stock'
-                    : 'Update stock count'}
-                </h3>
-              </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
+              <h3 id="wmk-inv-modal-title" style={{ fontSize: 20, margin: '0 0 14px' }}>
+                {modalMode === 'reduce'
+                  ? 'Reduce stock'
+                  : modalMode === 'add'
+                  ? 'Add stock'
+                  : modalMode === 'transfer'
+                  ? 'Transfer stock'
+                  : 'Update stock count'}
+              </h3>
               <button
                 type="button"
+                aria-label="Close modal"
+                className="wmk-icon-btn"
                 onClick={() => setModalMode(null)}
-                style={{
-                  width: 32,
-                  height: 32,
-                  borderRadius: '50%',
-                  background: '#f3f4f6',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
               >
-                <X size={16} />
+                <X size={16} aria-hidden="true" />
               </button>
             </div>
 

@@ -73,7 +73,7 @@ function buildEmailContent(body: {
   const ref = escapeHtml(body.reference || 'WMK-2026-0046')
   const pair = escapeHtml(body.shoeName || 'your sneakers')
   const svc = escapeHtml(body.serviceName || 'Sneaker Care Service')
-  const branch = escapeHtml(body.branchName || 'Wash My Kicks Branch')
+  const branch = escapeHtml(body.branchName || 'WashMyKicks Branch')
   const address = escapeHtml(resolveBranchAddress(body.branchName, body.branchAddress))
   const scheduled = escapeHtml(body.scheduledAt || '')
   const price = escapeHtml(body.price || '')
@@ -82,10 +82,10 @@ function buildEmailContent(body: {
   switch (body.eventType) {
     case 'BOOKING_CONFIRMATION':
       return {
-        subject: `Wash My Kicks — Booking Confirmed (${String(body.reference || 'WMK-2026')})`,
+        subject: `WashMyKicks - Booking Confirmed (${String(body.reference || 'WMK-2026')})`,
         html: `
-          <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
-            <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#dc2626;">WASH MY KICKS · DROP-OFF CONFIRMED</div>
+          <div style="font-family:'DM Sans',Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#c81e1e;">WASHMYKICKS · DROP-OFF CONFIRMED</div>
             <h2 style="margin:8px 0 12px;color:#111827;">Hi ${name}, your drop-off is booked.</h2>
             <p style="color:#4b5563;font-size:14px;line-height:1.6;">
               Job Order: <b>${ref}</b><br/>
@@ -102,10 +102,10 @@ function buildEmailContent(body: {
       }
     case 'BOOKING_UPDATE':
       return {
-        subject: `Wash My Kicks — Booking Updated (${String(body.reference || 'WMK-2026')})`,
+        subject: `WashMyKicks - Booking Updated (${String(body.reference || 'WMK-2026')})`,
         html: `
-          <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
-            <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#dc2626;">WASH MY KICKS · BOOKING UPDATE</div>
+          <div style="font-family:'DM Sans',Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#c81e1e;">WASHMYKICKS · BOOKING UPDATE</div>
             <h2 style="margin:8px 0 12px;color:#111827;">Your appointment details were updated</h2>
             <p style="color:#4b5563;font-size:14px;line-height:1.6;">
               Job Order <b>${ref}</b> (${svc}) at <b>${branch}</b> has been updated.
@@ -116,10 +116,10 @@ function buildEmailContent(body: {
       }
     case 'READY_FOR_PICKUP':
       return {
-        subject: `Wash My Kicks — Ready for Pickup at ${String(body.branchName || 'Branch').replace('Wash My Kicks – ', '')} (${String(body.reference || 'WMK-2026')})`,
+        subject: `WashMyKicks - Ready for Pickup at ${String(body.branchName || 'Branch').replace(/^wash\s*my\s*kicks\s*[\u2013-]\s*/i, '').trim()} (${String(body.reference || 'WMK-2026')})`,
         html: `
-          <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
-            <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#F57C00;">WASH MY KICKS · READY FOR PICKUP</div>
+          <div style="font-family:'DM Sans',Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#F57C00;">WASHMYKICKS · READY FOR PICKUP</div>
             <h2 style="margin:8px 0 12px;color:#111827;">Hi ${name}, your pair is ready for pickup.</h2>
             <p style="color:#4b5563;font-size:14px;line-height:1.6;">
               We finished checking your <b>${pair}</b> and it is ready at your preferred branch:
@@ -129,7 +129,7 @@ function buildEmailContent(body: {
               <div><b>Service:</b> ${svc}${price ? ` (${price})` : ''}</div>
               <div><b>Pickup Branch:</b> ${branch}</div>
               ${address ? `<div><b>Address:</b> ${address}</div>` : ''}
-              <div><b>Store Hours:</b> Open daily, 10:00 AM – 8:00 PM</div>
+              <div><b>Store Hours:</b> Open daily, 10:00 AM - 8:00 PM</div>
             </div>
             <p style="color:#4b5563;font-size:13px;line-height:1.6;margin:0 0 14px;">
               Show your Job Order number (<b>${ref}</b>) at the counter. You can settle payment at the branch when you claim your pair.
@@ -142,9 +142,9 @@ function buildEmailContent(body: {
       }
     case 'ORDER_COMPLETED':
       return {
-        subject: `WashMyKicks — Order Completed (${String(body.reference || 'WMK-2026')})`,
+        subject: `WashMyKicks - Order Completed (${String(body.reference || 'WMK-2026')})`,
         html: `
-          <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
+          <div style="font-family:'DM Sans',Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
             <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#2E7D32;">WASHMYKICKS · COMPLETED</div>
             <h2 style="margin:8px 0 12px;color:#111827;">Thank you for trusting WashMyKicks!</h2>
             <p style="color:#4b5563;font-size:14px;line-height:1.6;">
@@ -158,10 +158,10 @@ function buildEmailContent(body: {
       }
     case 'PASSWORD_RESET':
       return {
-        subject: 'WashMyKicks — Password Reset Request',
+        subject: 'WashMyKicks - Password Reset Request',
         html: `
-          <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
-            <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#dc2626;">WASHMYKICKS · ACCOUNT SECURITY</div>
+          <div style="font-family:'DM Sans',Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#c81e1e;">WASHMYKICKS · ACCOUNT SECURITY</div>
             <h2 style="margin:8px 0 12px;color:#111827;">Reset your WashMyKicks password</h2>
             <p style="color:#4b5563;font-size:14px;line-height:1.6;">
               We received a request to reset the password for your WashMyKicks account. If you did not request this, you can safely ignore this email.
@@ -171,9 +171,9 @@ function buildEmailContent(body: {
       }
     default:
       return {
-        subject: `WashMyKicks — Order Status Update (${String(body.reference || 'WMK-2026')})`,
+        subject: `WashMyKicks - Order Status Update (${String(body.reference || 'WMK-2026')})`,
         html: `
-          <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
+          <div style="font-family:'DM Sans',Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
             <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#1976D2;">WASHMYKICKS · ORDER STATUS UPDATE</div>
             <h2 style="margin:8px 0 12px;color:#111827;">Update on Job Order ${ref}</h2>
             <p style="color:#4b5563;font-size:14px;line-height:1.6;">

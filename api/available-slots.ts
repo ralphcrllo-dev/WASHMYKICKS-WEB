@@ -26,7 +26,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(429).json({ ok: false, error: 'Too many requests.' })
   }
 
-  const branchName = String(req.query.branch || 'Wash My Kicks – Pasig City')
+  const branchName = String(req.query.branch || 'WashMyKicks - Pasig City')
   const dateLabel = String(req.query.date || '')
 
   const { adminClient, hasServiceRole } = getSupabaseServerClient()

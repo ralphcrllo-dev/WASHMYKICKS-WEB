@@ -7280,10 +7280,10 @@
   });
 
   // src/main.tsx
-  var import_react5 = __toESM(require_react(), 1);
+  var import_react12 = __toESM(require_react(), 1);
   var import_client = __toESM(require_client(), 1);
 
-  // src/components/BranchLocatorMap.tsx
+  // src/components/LayoutChrome.tsx
   var import_react3 = __toESM(require_react(), 1);
 
   // node_modules/.pnpm/lucide-react@0.468.0_react@18.3.1/node_modules/lucide-react/dist/esm/createLucideIcon.js
@@ -7497,6 +7497,13 @@
     ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
     ["polyline", { points: "7 10 12 15 17 10", key: "2ggqvy" }],
     ["line", { x1: "12", x2: "12", y1: "15", y2: "3", key: "1vk2je" }]
+  ]);
+
+  // node_modules/.pnpm/lucide-react@0.468.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.js
+  var Ellipsis = createLucideIcon("Ellipsis", [
+    ["circle", { cx: "12", cy: "12", r: "1", key: "41hilf" }],
+    ["circle", { cx: "19", cy: "12", r: "1", key: "1wjl8i" }],
+    ["circle", { cx: "5", cy: "12", r: "1", key: "1pcz8c" }]
   ]);
 
   // node_modules/.pnpm/lucide-react@0.468.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/external-link.js
@@ -7756,946 +7763,1811 @@
     ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
   ]);
 
-  // src/components/BranchLocatorMap.tsx
+  // src/components/LayoutChrome.tsx
   var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
-  var BRANCH_LOCATIONS = [
+  function Brand({ onClick }) {
+    const logoBase = typeof window !== "undefined" && window.location.pathname.startsWith("/WASHMYKICKS-WEB") ? "/WASHMYKICKS-WEB" : "";
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { className: "brand", type: "button", onClick, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        "img",
+        {
+          className: "brand-logo",
+          src: `${logoBase}/washmykicks-logo.jpg`,
+          alt: ""
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: "WASHMYKICKS" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: "SNEAKER CLEANING & RESTORATION" })
+      ] })
+    ] });
+  }
+  function Header({
+    page,
+    setPage,
+    activeRole
+  }) {
+    const [open, setOpen] = (0, import_react3.useState)(false);
+    (0, import_react3.useEffect)(() => {
+      if (!open) return;
+      const handleKeyDown = (e) => {
+        if (e.key === "Escape") setOpen(false);
+      };
+      window.addEventListener("keydown", handleKeyDown);
+      return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [open]);
+    const go = (target) => {
+      setPage(target);
+      setOpen(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", { className: "header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Brand, { onClick: () => go("home") }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        "button",
+        {
+          type: "button",
+          className: "menu",
+          onClick: () => setOpen((prev) => !prev),
+          "aria-label": "Toggle navigation",
+          "aria-expanded": open,
+          "aria-controls": "primary-nav",
+          children: open ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Menu, { "aria-hidden": "true" })
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", { id: "primary-nav", className: open ? "nav nav-open" : "nav", "aria-label": "Primary navigation", children: [
+        [
+          ["home", "Home"],
+          ["services", "Services"],
+          ["track", "Track Shoes"],
+          ["branches", "Branches"],
+          ["reviews", "Reviews"],
+          ["about", "About"]
+        ].map(([key, label]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+          "button",
+          {
+            type: "button",
+            className: page === key ? "active" : "",
+            "aria-current": page === key ? "page" : void 0,
+            onClick: () => go(key),
+            children: label
+          },
+          key
+        )),
+        activeRole ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: "nav-cta", onClick: () => go(`dashboard-${activeRole}`), children: [
+          "Return to ",
+          activeRole[0].toUpperCase() + activeRole.slice(1),
+          " Dashboard"
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "nav-cta", onClick: () => go("login-customer"), children: "Log in" })
+      ] })
+    ] });
+  }
+  function ServiceCard({ service, onClick }) {
+    const cardContent = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "service-id", children: service.id }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: service.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: service.copy })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "service-meta", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: service.price }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock3, { size: 14, "aria-hidden": "true" }),
+          service.duration
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { "aria-hidden": "true" })
+    ] });
+    if (onClick) {
+      return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "service-card", onClick, children: cardContent });
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("article", { className: "service-card", children: cardContent });
+  }
+  function Footer({ setPage }) {
+    const go = (target) => {
+      setPage(target);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "footer-brand", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Brand, { onClick: () => go("home") }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "We clean, reglue, and restore sneakers across 7 branches in Metro Manila, Rizal, and Cavite." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: "Explore" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick: () => go("services"), children: "Services" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick: () => go("track"), children: "Track Shoes" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick: () => go("branches"), children: "Branches" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick: () => go("reviews"), children: "Reviews" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: "Account" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick: () => go("login-customer"), children: "Customer Login" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick: () => go("book"), children: "Book Appointment" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick: () => go("about"), children: "About" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { className: "copyright", children: "\xA9 2026 WashMyKicks. All rights reserved." })
+    ] });
+  }
+
+  // src/components/OperationsModules.tsx
+  var import_react4 = __toESM(require_react(), 1);
+
+  // src/lib/excelExport.ts
+  var encoder = new TextEncoder();
+  var CRC_TABLE = (() => {
+    const table = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+      table[n] = c >>> 0;
+    }
+    return table;
+  })();
+  function crc32(bytes) {
+    let c = 4294967295;
+    for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 255] ^ c >>> 8;
+    return (c ^ 4294967295) >>> 0;
+  }
+  function zipStore(files) {
+    const parts = [];
+    const central = [];
+    let offset = 0;
+    const now = /* @__PURE__ */ new Date();
+    const dosTime = now.getHours() << 11 | now.getMinutes() << 5 | Math.floor(now.getSeconds() / 2);
+    const dosDate = now.getFullYear() - 1980 << 9 | now.getMonth() + 1 << 5 | now.getDate();
+    for (const file of files) {
+      const name = encoder.encode(file.name);
+      const crc = crc32(file.data);
+      const size = file.data.length;
+      const local = new Uint8Array(30 + name.length);
+      const lv = new DataView(local.buffer);
+      lv.setUint32(0, 67324752, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 2048, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, size, true);
+      lv.setUint32(22, size, true);
+      lv.setUint16(26, name.length, true);
+      lv.setUint16(28, 0, true);
+      local.set(name, 30);
+      parts.push(local, file.data);
+      const cen = new Uint8Array(46 + name.length);
+      const cv = new DataView(cen.buffer);
+      cv.setUint32(0, 33639248, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 2048, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, size, true);
+      cv.setUint32(24, size, true);
+      cv.setUint16(28, name.length, true);
+      cv.setUint32(42, offset, true);
+      cen.set(name, 46);
+      central.push(cen);
+      offset += local.length + size;
+    }
+    const centralSize = central.reduce((sum, c) => sum + c.length, 0);
+    const end = new Uint8Array(22);
+    const ev = new DataView(end.buffer);
+    ev.setUint32(0, 101010256, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    const all = [...parts, ...central, end];
+    const out = new Uint8Array(all.reduce((sum, p) => sum + p.length, 0));
+    let pos = 0;
+    for (const p of all) {
+      out.set(p, pos);
+      pos += p.length;
+    }
+    return out;
+  }
+  function escapeXml(value) {
+    return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function columnLetter(index) {
+    let n = index + 1;
+    let letters = "";
+    while (n > 0) {
+      const rem = (n - 1) % 26;
+      letters = String.fromCharCode(65 + rem) + letters;
+      n = Math.floor((n - 1) / 26);
+    }
+    return letters;
+  }
+  function safeSheetName(name, used) {
+    let base = name.replace(/[\[\]:*?/\\]/g, " ").trim().slice(0, 31) || "Sheet";
+    let candidate = base;
+    let i = 2;
+    while (used.has(candidate.toLowerCase())) {
+      const suffix = ` (${i++})`;
+      candidate = base.slice(0, 31 - suffix.length) + suffix;
+    }
+    used.add(candidate.toLowerCase());
+    return candidate;
+  }
+  function cellXml(value, ref, styleId) {
+    const s = styleId ? ` s="${styleId}"` : "";
+    if (value === null || value === void 0 || value === "") return `<c r="${ref}"${s}/>`;
+    if (typeof value === "number" && Number.isFinite(value)) return `<c r="${ref}"${s}><v>${value}</v></c>`;
+    if (typeof value === "boolean") return `<c r="${ref}"${s} t="b"><v>${value ? 1 : 0}</v></c>`;
+    const raw = String(value);
+    const sanitized = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+    return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${escapeXml(sanitized)}</t></is></c>`;
+  }
+  function sheetXml(sheet) {
+    const allRows = [sheet.headers, ...sheet.rows];
+    const widths = sheet.headers.map(
+      (_, col) => Math.min(
+        60,
+        Math.max(10, ...allRows.map((row) => String(row[col] ?? "").length + 2))
+      )
+    );
+    const cols = widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("");
+    const rows = allRows.map((row, r) => {
+      const cells = sheet.headers.map((_, c) => cellXml(row[c], `${columnLetter(c)}${r + 1}`, r === 0 ? 1 : 0)).join("");
+      return `<row r="${r + 1}">${cells}</row>`;
+    }).join("");
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>${rows}</sheetData></worksheet>`;
+  }
+  var STYLES_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF111111"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  function buildXlsx(sheets) {
+    const used = /* @__PURE__ */ new Set();
+    const names = sheets.map((s) => safeSheetName(s.name, used));
+    const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + sheets.map(
+      (_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
+    ).join("") + "</Types>";
+    const rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    const workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + names.map((n, i) => `<sheet name="${escapeXml(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("") + "</sheets></workbook>";
+    const workbookRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map(
+      (_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`
+    ).join("") + `<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+    return zipStore([
+      { name: "[Content_Types].xml", data: encoder.encode(contentTypes) },
+      { name: "_rels/.rels", data: encoder.encode(rootRels) },
+      { name: "xl/workbook.xml", data: encoder.encode(workbook) },
+      { name: "xl/_rels/workbook.xml.rels", data: encoder.encode(workbookRels) },
+      { name: "xl/styles.xml", data: encoder.encode(STYLES_XML) },
+      ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: encoder.encode(sheetXml(s)) }))
+    ]);
+  }
+  function downloadExcel(fileName, sheets) {
+    const bytes = buildXlsx(sheets);
+    const blob = new Blob([bytes], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = fileName.endsWith(".xlsx") ? fileName : `${fileName}.xlsx`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  function pesoToNumber(value) {
+    if (typeof value === "number") return value;
+    const n = Number(String(value ?? "").replace(/[^0-9.]/g, ""));
+    return Number.isFinite(n) ? n : 0;
+  }
+  function exportDateStamp(d = /* @__PURE__ */ new Date()) {
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  // src/components/OperationsModules.tsx
+  var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
+  var ANGLE_META = [
+    { key: "left", tabLabel: "LEFT SIDE", setTitle: "Left profile", shortLabel: "Left side" },
+    { key: "right", tabLabel: "RIGHT SIDE", setTitle: "Right profile", shortLabel: "Right side" },
+    { key: "toe", tabLabel: "TOE BOX", setTitle: "Toe box", shortLabel: "Toe box" },
+    { key: "sole", tabLabel: "SOLE", setTitle: "Outsole", shortLabel: "Sole" }
+  ];
+  function isStockPlaceholderPhoto(url) {
+    if (!url) return true;
+    return url.includes("images.unsplash.com");
+  }
+  function sanitizeOrderDocumentation(docs) {
+    const cleanSide = (val) => val && !isStockPlaceholderPhoto(val) ? val : null;
+    return {
+      left: { before: cleanSide(docs?.left?.before), after: cleanSide(docs?.left?.after) },
+      right: { before: cleanSide(docs?.right?.before), after: cleanSide(docs?.right?.after) },
+      toe: { before: cleanSide(docs?.toe?.before), after: cleanSide(docs?.toe?.after) },
+      sole: { before: cleanSide(docs?.sole?.before), after: cleanSide(docs?.sole?.after) }
+    };
+  }
+  function createDefaultDocumentation() {
+    return {
+      left: { before: null, after: null },
+      right: { before: null, after: null },
+      toe: { before: null, after: null },
+      sole: { before: null, after: null }
+    };
+  }
+  var INITIAL_INVENTORY_RECORDS = [];
+  function getInventoryStatus(stock, target) {
+    if (stock <= 0) return "Out of Stock";
+    const ratio = stock / Math.max(target, 1);
+    if (ratio <= 0.3) return "Critical";
+    if (ratio < 0.9) return "Low";
+    return "Healthy";
+  }
+  var SERVICE_STATUS_FLOW = [
     {
-      id: 1,
-      name: "Wash My Kicks \u2013 Pasig City",
-      shortName: "Pasig City (Flagship)",
-      address: "West Capitol Dr., Brgy. Kapitolyo, Pasig City",
-      city: "Pasig City, Metro Manila",
-      lat: 14.5714,
-      lng: 121.0615,
-      phone: "+63 917 801 1001",
-      openHour: 10,
-      closeHour: 20,
-      hoursLabel: "Mon \u2013 Sun \xB7 10:00 AM \u2013 8:00 PM",
-      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Repair", "Shoe Protection"],
-      landmark: "Flagship Store \xB7 Minutes from Ortigas Center, Capitol Commons, and Shaw Blvd.",
-      turnaroundNote: "WashMyKicks Flagship Store \u2014 Full sneaker care, suede revival, and custom repainting specialists."
+      canonical: "Pending Assessment",
+      cssClass: "status-pending",
+      bg: "#FDEAEA",
+      text: "#C62828",
+      border: "#EF5350",
+      purpose: "Waiting for assessment by staff.",
+      meaning: "Requires immediate attention.",
+      stageIndex: 0
     },
     {
-      id: 2,
-      name: "Wash My Kicks \u2013 San Juan City",
-      shortName: "San Juan City",
-      address: "300 Col. Bonny Serrano Ave., San Juan City",
-      city: "San Juan City, Metro Manila",
-      lat: 14.6084,
-      lng: 121.0435,
-      phone: "+63 917 801 1002",
-      openHour: 10,
-      closeHour: 20,
-      hoursLabel: "Mon \u2013 Sun \xB7 10:00 AM \u2013 8:00 PM",
-      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Repair", "Shoe Protection"],
-      landmark: "Along Col. Bonny Serrano Ave. near Katipunan / Santolan corridor",
-      turnaroundNote: "Express 24-hour Shoe Protection & full Restoration lab available on-site."
+      canonical: "In Progress",
+      cssClass: "status-progress",
+      bg: "#E3F2FD",
+      text: "#1565C0",
+      border: "#64B5F6",
+      purpose: "Service is currently being performed.",
+      meaning: "Active service process.",
+      stageIndex: 1
     },
     {
-      id: 3,
-      name: "Wash My Kicks \u2013 Quezon City",
-      shortName: "Quezon City",
-      address: "Tomas Morato Ave. cor. Scout Lozano, Quezon City",
-      city: "Quezon City, Metro Manila",
-      lat: 14.6328,
-      lng: 121.0349,
-      phone: "+63 917 801 1003",
-      openHour: 10,
-      closeHour: 20,
-      hoursLabel: "Mon \u2013 Sun \xB7 10:00 AM \u2013 8:00 PM",
-      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Repair", "Shoe Protection"],
-      landmark: "Tomas Morato commercial strip, accessible from Timog & Quezon Ave.",
-      turnaroundNote: "High-capacity deep cleaning & UV midsole de-yellowing chamber."
+      canonical: "Quality Check",
+      cssClass: "status-qc",
+      bg: "#F3E5F5",
+      text: "#7B1FA2",
+      border: "#BA68C8",
+      purpose: "Service completed and under inspection.",
+      meaning: "Verification stage.",
+      stageIndex: 2
     },
     {
-      id: 4,
-      name: "Wash My Kicks \u2013 Pateros",
-      shortName: "Pateros",
-      address: "402 G. De Borja St., Brgy. Aguho, Pateros",
-      city: "Pateros, Metro Manila",
-      lat: 14.5446,
-      lng: 121.0667,
-      phone: "+63 917 801 1004",
-      openHour: 10,
-      closeHour: 20,
-      hoursLabel: "Mon \u2013 Sun \xB7 10:00 AM \u2013 8:00 PM",
-      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Repair", "Shoe Protection"],
-      landmark: "402 G. De Borja St., Brgy. Aguho \u2014 convenient to BGC, Taguig & Makati.",
-      turnaroundNote: "Dedicated drop-off counter with photo-documented 5-point quality check."
+      canonical: "Ready for Pickup",
+      cssClass: "status-ready",
+      bg: "#FFF3E0",
+      text: "#B45309",
+      border: "#FFB74D",
+      purpose: "Ready for release to customer.",
+      meaning: "Waiting for customer collection.",
+      stageIndex: 3
     },
     {
-      id: 5,
-      name: "Wash My Kicks \u2013 Montalban, Rizal",
-      shortName: "Montalban, Rizal",
-      address: "E. Rodriguez Hwy, Brgy. San Jose, Montalban, Rizal",
-      city: "Rodriguez (Montalban), Rizal",
-      lat: 14.7305,
-      lng: 121.1424,
-      phone: "+63 917 801 1005",
-      openHour: 10,
-      closeHour: 20,
-      hoursLabel: "Mon \u2013 Sun \xB7 10:00 AM \u2013 8:00 PM",
-      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Protection"],
-      landmark: "Main E. Rodriguez Highway commercial center, Montalban.",
-      turnaroundNote: "Serving northern Rizal, San Mateo, and nearby Quezon City communities."
-    },
-    {
-      id: 6,
-      name: "Wash My Kicks \u2013 Morong, Rizal",
-      shortName: "Morong, Rizal",
-      address: "2nd Floor A5R Commercial Space Rental, Manila East Road, Morong, Rizal",
-      city: "Morong, Rizal",
-      lat: 14.5142,
-      lng: 121.2386,
-      phone: "+63 917 801 1006",
-      openHour: 10,
-      closeHour: 20,
-      hoursLabel: "Mon \u2013 Sun \xB7 10:00 AM \u2013 8:00 PM",
-      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Repair", "Shoe Protection"],
-      landmark: "2nd Floor A5R Commercial Space Rental along Manila East Road.",
-      turnaroundNote: "Easy highway parking and drop-off for East Rizal sneakerheads."
-    },
-    {
-      id: 7,
-      name: "Wash My Kicks \u2013 Bacoor, Cavite",
-      shortName: "Bacoor, Cavite",
-      address: "Cerritos Trails Molino 3, Bacoor, Cavite",
-      city: "Bacoor, Cavite",
-      lat: 14.3986,
-      lng: 120.9778,
-      phone: "+63 917 801 1007",
-      openHour: 10,
-      closeHour: 20,
-      hoursLabel: "Mon \u2013 Sun \xB7 10:00 AM \u2013 8:00 PM",
-      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Repair", "Shoe Protection"],
-      landmark: "Cerritos Trails, Molino 3 \u2014 accessible via Molino Blvd & Daang Hari.",
-      turnaroundNote: "South hub serving Bacoor, Imus, Las Pi\xF1as, and Alabang."
+      canonical: "Completed",
+      cssClass: "status-completed",
+      bg: "#E8F5E9",
+      text: "#2E7D32",
+      border: "#66BB6A",
+      purpose: "Order fully completed.",
+      meaning: "Order released.",
+      stageIndex: 4
     }
   ];
-  var leafletPromise = null;
-  function loadLeaflet() {
-    if (typeof window !== "undefined" && window.L) {
-      return Promise.resolve(window.L);
+  function getStatusColorMeta(status) {
+    const s = (status || "").trim().toLowerCase();
+    if (s === "completed" || s === "active" || s === "healthy") {
+      return SERVICE_STATUS_FLOW[4];
     }
-    if (leafletPromise) return leafletPromise;
-    leafletPromise = new Promise((resolve, reject) => {
-      if (!document.getElementById("wmk-leaflet-css")) {
-        const link = document.createElement("link");
-        link.id = "wmk-leaflet-css";
-        link.rel = "stylesheet";
-        link.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
-        document.head.appendChild(link);
-      }
-      const script = document.createElement("script");
-      script.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
-      script.async = true;
-      script.onload = () => resolve(window.L);
-      script.onerror = () => {
-        const backup = document.createElement("script");
-        backup.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-        backup.async = true;
-        backup.onload = () => resolve(window.L);
-        backup.onerror = reject;
-        document.body.appendChild(backup);
-      };
-      document.body.appendChild(script);
-    });
-    return leafletPromise;
-  }
-  function calculateDistanceKm(lat1, lon1, lat2, lon2) {
-    const R = 6371;
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    return Math.round(R * c * 10) / 10;
-  }
-  function escapeHtml(value) {
-    return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  }
-  function getBranchOpenStatus(openHour, closeHour) {
-    try {
-      const nowManila = new Date((/* @__PURE__ */ new Date()).toLocaleString("en-US", { timeZone: "Asia/Manila" }));
-      const hour = nowManila.getHours();
-      const isOpen = hour >= openHour && hour < closeHour;
-      return {
-        isOpen,
-        statusText: isOpen ? "Open \xB7 Closes 8:00 PM" : "Closed \xB7 Opens 10:00 AM"
-      };
-    } catch {
-      const hour = (/* @__PURE__ */ new Date()).getHours();
-      const isOpen = hour >= openHour && hour < closeHour;
-      return {
-        isOpen,
-        statusText: isOpen ? "Open \xB7 Closes 8:00 PM" : "Closed \xB7 Opens 10:00 AM"
-      };
+    if (s === "ready for pickup" || s === "ready") {
+      return SERVICE_STATUS_FLOW[3];
     }
+    if (s === "quality check") {
+      return SERVICE_STATUS_FLOW[2];
+    }
+    if (s === "in progress" || s === "in service") {
+      return SERVICE_STATUS_FLOW[1];
+    }
+    return SERVICE_STATUS_FLOW[0];
   }
-  function BranchLocatorMap({
-    onBookBranch
+  function StatusBadge({
+    status,
+    displayLabel
   }) {
-    const mapContainerRef = (0, import_react3.useRef)(null);
-    const mapInstanceRef = (0, import_react3.useRef)(null);
-    const tileLayersRef = (0, import_react3.useRef)([]);
-    const markersLayerRef = (0, import_react3.useRef)(null);
-    const userLayerRef = (0, import_react3.useRef)(null);
-    const [mapMode, setMapMode] = (0, import_react3.useState)("satellite");
-    const [selectedBranchId, setSelectedBranchId] = (0, import_react3.useState)(1);
-    const [showPinCard, setShowPinCard] = (0, import_react3.useState)(true);
-    const [detailsModalBranch, setDetailsModalBranch] = (0, import_react3.useState)(null);
-    const [searchQuery, setSearchQuery] = (0, import_react3.useState)("");
-    const [isSearchingGeo, setIsSearchingGeo] = (0, import_react3.useState)(false);
-    const [userCoords, setUserCoords] = (0, import_react3.useState)(null);
-    const [geoStatusMsg, setGeoStatusMsg] = (0, import_react3.useState)("");
-    const [isLocating, setIsLocating] = (0, import_react3.useState)(false);
-    const [mapReady, setMapReady] = (0, import_react3.useState)(false);
-    const [currentZoom, setCurrentZoom] = (0, import_react3.useState)(11);
-    const branchesWithMeta = (0, import_react3.useMemo)(() => {
-      return BRANCH_LOCATIONS.map((b) => {
-        const dist = userCoords ? calculateDistanceKm(userCoords.lat, userCoords.lng, b.lat, b.lng) : null;
-        const status = getBranchOpenStatus(b.openHour, b.closeHour);
-        return { ...b, distanceKm: dist, ...status };
-      }).sort((a, b) => a.id - b.id);
-    }, [userCoords]);
-    const nearestBranch = (0, import_react3.useMemo)(() => {
-      if (!userCoords || branchesWithMeta.length === 0) return null;
-      return [...branchesWithMeta].sort((a, b) => (a.distanceKm ?? 9999) - (b.distanceKm ?? 9999))[0] || null;
-    }, [userCoords, branchesWithMeta]);
-    const filteredBranches = (0, import_react3.useMemo)(() => {
-      const q = searchQuery.trim().toLowerCase();
-      if (!q) return branchesWithMeta;
-      const matches = branchesWithMeta.filter(
-        (b) => b.name.toLowerCase().includes(q) || b.address.toLowerCase().includes(q) || b.city.toLowerCase().includes(q) || b.landmark.toLowerCase().includes(q)
-      );
-      return matches.length > 0 ? matches : branchesWithMeta;
-    }, [branchesWithMeta, searchQuery]);
-    const selectedBranch = (0, import_react3.useMemo)(
-      () => branchesWithMeta.find((b) => b.id === selectedBranchId) || branchesWithMeta[0],
-      [branchesWithMeta, selectedBranchId]
+    const meta = getStatusColorMeta(status);
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      "span",
+      {
+        className: `wmk-status-badge ${meta.cssClass}`,
+        style: {
+          backgroundColor: meta.bg,
+          color: meta.text,
+          border: `1px solid ${meta.border}`
+        },
+        title: `${meta.canonical}: ${meta.meaning}`,
+        children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: displayLabel || status })
+      }
     );
-    (0, import_react3.useEffect)(() => {
-      let cancelled = false;
-      loadLeaflet().then((L) => {
-        if (cancelled || !mapContainerRef.current || mapInstanceRef.current) return;
-        const map = L.map(mapContainerRef.current, {
-          center: [14.565, 121.105],
-          zoom: 11,
-          zoomControl: false,
-          attributionControl: true
-        });
-        markersLayerRef.current = L.layerGroup().addTo(map);
-        userLayerRef.current = L.layerGroup().addTo(map);
-        map.on("zoomend", () => {
-          setCurrentZoom(map.getZoom());
-        });
-        mapInstanceRef.current = map;
-        setMapReady(true);
-        setTimeout(() => {
-          map.invalidateSize();
-        }, 180);
-      }).catch(() => {
-        setGeoStatusMsg("Map library could not be reached. Check internet connection.");
-      });
-      return () => {
-        cancelled = true;
-        if (mapInstanceRef.current) {
-          mapInstanceRef.current.remove();
-          mapInstanceRef.current = null;
-        }
-      };
-    }, []);
-    (0, import_react3.useEffect)(() => {
-      if (typeof navigator !== "undefined" && navigator.permissions && navigator.geolocation) {
-        navigator.permissions.query({ name: "geolocation" }).then((res) => {
-          if (res.state === "granted") {
-            navigator.geolocation.getCurrentPosition(
-              (pos) => {
-                setUserCoords({
-                  lat: pos.coords.latitude,
-                  lng: pos.coords.longitude,
-                  label: "Your Current Location"
-                });
-              },
-              () => {
-              }
-            );
-          }
-        }).catch(() => {
-        });
-      }
-    }, []);
-    (0, import_react3.useEffect)(() => {
-      if (!mapReady || !mapInstanceRef.current || !window.L) return;
-      const L = window.L;
-      const map = mapInstanceRef.current;
-      tileLayersRef.current.forEach((layer) => map.removeLayer(layer));
-      tileLayersRef.current = [];
-      if (mapMode === "satellite") {
-        const sat = L.tileLayer(
-          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-          {
-            maxZoom: 19,
-            attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics"
-          }
-        ).addTo(map);
-        tileLayersRef.current.push(sat);
-      } else if (mapMode === "hybrid") {
-        const sat = L.tileLayer(
-          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-          {
-            maxZoom: 19,
-            attribution: "Tiles &copy; Esri &mdash; Satellite Hybrid"
-          }
-        ).addTo(map);
-        const roads = L.tileLayer(
-          "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
-          { maxZoom: 19, opacity: 0.88 }
-        ).addTo(map);
-        const labels = L.tileLayer(
-          "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
-          { maxZoom: 19, opacity: 0.95 }
-        ).addTo(map);
-        tileLayersRef.current.push(sat, roads, labels);
-      } else {
-        const standard = L.tileLayer(
-          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-          {
-            maxZoom: 19,
-            attribution: "Tiles &copy; Esri &mdash; Standard Street View"
-          }
-        ).addTo(map);
-        tileLayersRef.current.push(standard);
-      }
-    }, [mapMode, mapReady]);
-    (0, import_react3.useEffect)(() => {
-      if (!mapReady || !mapInstanceRef.current || !markersLayerRef.current || !window.L) return;
-      const L = window.L;
-      const map = mapInstanceRef.current;
-      const group = markersLayerRef.current;
-      group.clearLayers();
-      const shouldCluster = currentZoom <= 9;
-      const buckets = [];
-      if (shouldCluster) {
-        const thresholdPx = 42;
-        branchesWithMeta.forEach((branch) => {
-          const pt = map.latLngToContainerPoint([branch.lat, branch.lng]);
-          let added = false;
-          for (const bucket of buckets) {
-            const centerLat = bucket.latSum / bucket.items.length;
-            const centerLng = bucket.lngSum / bucket.items.length;
-            const bucketPt = map.latLngToContainerPoint([centerLat, centerLng]);
-            const distPx = Math.hypot(pt.x - bucketPt.x, pt.y - bucketPt.y);
-            if (distPx < thresholdPx) {
-              bucket.items.push(branch);
-              bucket.latSum += branch.lat;
-              bucket.lngSum += branch.lng;
-              added = true;
-              break;
-            }
-          }
-          if (!added) {
-            buckets.push({ latSum: branch.lat, lngSum: branch.lng, items: [branch] });
-          }
-        });
-      } else {
-        branchesWithMeta.forEach((b) => buckets.push({ latSum: b.lat, lngSum: b.lng, items: [b] }));
-      }
-      buckets.forEach((bucket) => {
-        if (bucket.items.length > 1) {
-          const centerLat = bucket.latSum / bucket.items.length;
-          const centerLng = bucket.lngSum / bucket.items.length;
-          const clusterIcon = L.divIcon({
-            className: "wmk-custom-div-icon",
-            html: `<div class="wmk-cluster-pin" title="${bucket.items.length} WashMyKicks branches">
-                   <span>${bucket.items.length}</span>
-                 </div>`,
-            iconSize: [44, 44],
-            iconAnchor: [22, 22]
-          });
-          const clusterMarker = L.marker([centerLat, centerLng], { icon: clusterIcon });
-          clusterMarker.on("click", () => {
-            const bounds = L.latLngBounds(bucket.items.map((i) => [i.lat, i.lng]));
-            map.flyToBounds(bounds.pad(0.35), { duration: 0.75, maxZoom: 13 });
-          });
-          group.addLayer(clusterMarker);
-        } else {
-          const branch = bucket.items[0];
-          const isSelected = branch.id === selectedBranchId;
-          const isNearest = nearestBranch?.id === branch.id;
-          const pinIcon = L.divIcon({
-            className: "wmk-custom-div-icon",
-            html: `
-            <div class="wmk-map-pin-wrap ${isSelected ? "is-selected" : ""}">
-              ${isSelected ? '<span class="wmk-pin-pulse"></span>' : ""}
-              <div class="wmk-map-pin">
-                <span class="wmk-map-pin-dot">0${branch.id}</span>
-              </div>
-              <div class="wmk-map-pin-label ${mapMode === "standard" ? "light-mode" : ""}">
-                ${isNearest ? '<em class="wmk-nearest-dot">\u2605</em>' : ""}${escapeHtml(branch.shortName)}
-              </div>
-            </div>
-          `,
-            iconSize: [140, 56],
-            iconAnchor: [70, 28]
-          });
-          const marker = L.marker([branch.lat, branch.lng], { icon: pinIcon });
-          marker.on("click", () => {
-            setSelectedBranchId(branch.id);
-            setShowPinCard(true);
-            map.flyTo([branch.lat, branch.lng], Math.max(map.getZoom(), 14), { duration: 0.75 });
-          });
-          group.addLayer(marker);
-        }
-      });
-    }, [branchesWithMeta, selectedBranchId, nearestBranch, currentZoom, mapMode, mapReady]);
-    (0, import_react3.useEffect)(() => {
-      if (!mapReady || !mapInstanceRef.current || !userLayerRef.current || !window.L) return;
-      const L = window.L;
-      const layer = userLayerRef.current;
-      layer.clearLayers();
-      if (!userCoords) return;
-      const userIcon = L.divIcon({
-        className: "wmk-custom-div-icon",
-        html: `
-        <div class="wmk-user-loc-wrap" title="${escapeHtml(userCoords.label)}">
-          <span class="wmk-user-loc-ring"></span>
-          <span class="wmk-user-loc-dot"></span>
-        </div>
-      `,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14]
-      });
-      const m = L.marker([userCoords.lat, userCoords.lng], { icon: userIcon });
-      layer.addLayer(m);
-      if (nearestBranch) {
-        const line = L.polyline(
-          [
-            [userCoords.lat, userCoords.lng],
-            [nearestBranch.lat, nearestBranch.lng]
-          ],
-          {
-            color: "#ef2620",
-            weight: 2.5,
-            dashArray: "6, 8",
-            opacity: 0.9
-          }
-        );
-        layer.addLayer(line);
-      }
-    }, [userCoords, nearestBranch, mapReady]);
-    const focusBranch = (branch, zoomLevel = 15) => {
-      setSelectedBranchId(branch.id);
-      setShowPinCard(true);
-      if (mapInstanceRef.current) {
-        mapInstanceRef.current.flyTo([branch.lat, branch.lng], zoomLevel, { duration: 0.8 });
-      }
-    };
-    const handleDetectLocation = () => {
-      if (!navigator.geolocation) {
-        setGeoStatusMsg("Geolocation is not supported by this browser.");
-        return;
-      }
-      setIsLocating(true);
-      setGeoStatusMsg("Detecting your real-time GPS location...");
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-          setUserCoords({ lat, lng, label: "Your Current Location" });
-          setIsLocating(false);
-          setGeoStatusMsg("");
-          let best = BRANCH_LOCATIONS[0];
-          let bestDist = Infinity;
-          BRANCH_LOCATIONS.forEach((b) => {
-            const d = calculateDistanceKm(lat, lng, b.lat, b.lng);
-            if (d < bestDist) {
-              bestDist = d;
-              best = b;
-            }
-          });
-          setSelectedBranchId(best.id);
-          setShowPinCard(true);
-          if (mapInstanceRef.current && window.L) {
-            const bounds = window.L.latLngBounds([
-              [lat, lng],
-              [best.lat, best.lng]
-            ]);
-            mapInstanceRef.current.flyToBounds(bounds.pad(0.35), { duration: 0.9, maxZoom: 14 });
-          }
+  }
+  function StatusSelect({
+    value,
+    onChange,
+    fullWidth = false
+  }) {
+    const meta = getStatusColorMeta(value);
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      "select",
+      {
+        className: "wmk-status-select",
+        value: meta.canonical,
+        onChange: (e) => onChange(e.target.value),
+        style: {
+          backgroundColor: meta.bg,
+          color: meta.text,
+          border: `1.5px solid ${meta.border}`,
+          width: fullWidth ? "100%" : void 0,
+          padding: fullWidth ? "12px 14px" : "6px 11px",
+          fontSize: fullWidth ? 13.5 : 12,
+          borderRadius: fullWidth ? 10 : 8
         },
-        () => {
-          setIsLocating(false);
-          setGeoStatusMsg("Location permission declined \u2014 type your city/street in the search box to calculate distance.");
-        },
-        { enableHighAccuracy: true, timeout: 9e3 }
-      );
-    };
-    const handleLocationSearch = async (e) => {
-      e.preventDefault();
-      const q = searchQuery.trim();
-      if (!q) return;
-      const directBranch = BRANCH_LOCATIONS.find(
-        (b) => b.name.toLowerCase().includes(q.toLowerCase()) || b.shortName.toLowerCase().includes(q.toLowerCase())
-      );
-      if (directBranch) {
-        focusBranch(directBranch, 15);
-        return;
+        children: SERVICE_STATUS_FLOW.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          "option",
+          {
+            value: opt.canonical,
+            style: {
+              backgroundColor: opt.bg,
+              color: opt.text,
+              fontWeight: 700
+            },
+            children: opt.canonical
+          },
+          opt.canonical
+        ))
       }
-      try {
-        setIsSearchingGeo(true);
-        setGeoStatusMsg("");
-        const resp = await fetch(
-          `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ph&q=${encodeURIComponent(q)}`
-        );
-        const data = await resp.json();
-        setIsSearchingGeo(false);
-        if (Array.isArray(data) && data.length > 0) {
-          const lat = parseFloat(data[0].lat);
-          const lng = parseFloat(data[0].lon);
-          setUserCoords({ lat, lng, label: `Searched: ${q}` });
-          let best = BRANCH_LOCATIONS[0];
-          let bestDist = Infinity;
-          BRANCH_LOCATIONS.forEach((b) => {
-            const d = calculateDistanceKm(lat, lng, b.lat, b.lng);
-            if (d < bestDist) {
-              bestDist = d;
-              best = b;
-            }
-          });
-          setSelectedBranchId(best.id);
-          setShowPinCard(true);
-          if (mapInstanceRef.current && window.L) {
-            const bounds = window.L.latLngBounds([
-              [lat, lng],
-              [best.lat, best.lng]
-            ]);
-            mapInstanceRef.current.flyToBounds(bounds.pad(0.35), { duration: 0.9, maxZoom: 14 });
-          }
-        } else {
-          setGeoStatusMsg(`No map location found for "${q}". Try a city or landmark in Metro Manila, Rizal, or Cavite.`);
-        }
-      } catch {
-        setIsSearchingGeo(false);
-        setGeoStatusMsg("Could not geocode search query right now.");
-      }
-    };
-    const handleResetOverview = () => {
-      if (mapInstanceRef.current && window.L) {
-        const bounds = window.L.latLngBounds(BRANCH_LOCATIONS.map((b) => [b.lat, b.lng]));
-        mapInstanceRef.current.flyToBounds(bounds, {
-          paddingTopLeft: [40, 62],
-          paddingBottomRight: [40, 40],
-          maxZoom: 11,
-          duration: 0.8
-        });
-      }
-    };
-    const getDirectionsUrl = (branch) => {
-      const dest = `${branch.lat},${branch.lng}`;
-      if (userCoords) {
-        return `https://www.google.com/maps/dir/?api=1&origin=${userCoords.lat},${userCoords.lng}&destination=${dest}&travelmode=driving`;
-      }
-      return `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving`;
-    };
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-locator-wrapper", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-locator-shell", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-locator-search-pane", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", { className: "wmk-locator-search-form", onSubmit: handleLocationSearch, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { size: 16, className: "wmk-search-icon" }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-              "input",
+    );
+  }
+  function ServiceStatusTimeline({ currentStatus }) {
+    const activeMeta = getStatusColorMeta(currentStatus);
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-timeline-flow", children: SERVICE_STATUS_FLOW.map((step, index) => {
+      const isReached = index <= activeMeta.stageIndex;
+      const isCurrent = index === activeMeta.stageIndex;
+      return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+        "div",
+        {
+          className: "wmk-timeline-step",
+          style: isReached ? {
+            backgroundColor: step.bg,
+            borderColor: step.border,
+            color: step.text,
+            boxShadow: isCurrent ? `0 0 0 2px ${step.border}55` : "none"
+          } : void 0,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-timeline-step-top", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+              "span",
               {
-                type: "text",
-                value: searchQuery,
-                onChange: (e) => setSearchQuery(e.target.value),
-                placeholder: "Search city or branch...",
-                "aria-label": "Search branch or location"
-              }
-            ),
-            searchQuery && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-              "button",
-              {
-                type: "button",
-                className: "wmk-search-clear",
-                onClick: () => setSearchQuery(""),
-                "aria-label": "Clear search",
-                children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { size: 14 })
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "submit", className: "wmk-search-go", disabled: isSearchingGeo, children: isSearchingGeo ? "..." : "Find" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-locator-quickbar", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
-              "button",
-              {
-                type: "button",
-                className: "wmk-my-location-pill",
-                onClick: handleDetectLocation,
-                disabled: isLocating,
+                style: {
+                  fontSize: 10,
+                  fontWeight: 800,
+                  letterSpacing: "0.6px",
+                  textTransform: "uppercase",
+                  color: isReached ? step.text : "#6b7280"
+                },
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LocateFixed, { size: 14 }),
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isLocating ? "Locating..." : userCoords ? "Update My Location" : "Use My Location" })
+                  "STAGE 0",
+                  index + 1
+                ]
+              }
+            ) }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { style: { color: isReached ? step.text : "#374151" }, children: step.canonical }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { style: { color: isReached ? step.text : "#525252" }, children: step.meaning })
+          ]
+        },
+        step.canonical
+      );
+    }) });
+  }
+  function readImageFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+  function BeforeAfterDocumentationModule({
+    orders,
+    selectedOrderId,
+    onSelectOrder,
+    onUploadAnglePhoto,
+    onUpdateOrderStatus,
+    onBackToDashboard
+  }) {
+    const [activeAngle, setActiveAngle] = (0, import_react4.useState)("toe");
+    const [replaceMenuAngle, setReplaceMenuAngle] = (0, import_react4.useState)(null);
+    const [pendingUploadTarget, setPendingUploadTarget] = (0, import_react4.useState)(null);
+    const [statusModalOpen, setStatusModalOpen] = (0, import_react4.useState)(false);
+    const fileInputRef = (0, import_react4.useRef)(null);
+    (0, import_react4.useEffect)(() => {
+      if (!statusModalOpen) return;
+      const onKeyDown = (e) => {
+        if (e.key === "Escape") setStatusModalOpen(false);
+      };
+      window.addEventListener("keydown", onKeyDown);
+      return () => window.removeEventListener("keydown", onKeyDown);
+    }, [statusModalOpen]);
+    const activeOrder = orders.find((o) => o.id === selectedOrderId) || orders[0];
+    const currentDocs = sanitizeOrderDocumentation(activeOrder?.docs);
+    const activePair = currentDocs[activeAngle];
+    const activeMeta = ANGLE_META.find((a) => a.key === activeAngle) || ANGLE_META[2];
+    const triggerFilePicker = (angle, side) => {
+      setActiveAngle(angle);
+      setPendingUploadTarget({ angle, side });
+      setReplaceMenuAngle(null);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+        fileInputRef.current.click();
+      }
+    };
+    const handleFileChange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !pendingUploadTarget || !activeOrder) return;
+      const dataUrl = await readImageFileAsDataUrl(file);
+      onUploadAnglePhoto(activeOrder.id, pendingUploadTarget.angle, pendingUploadTarget.side, dataUrl);
+    };
+    const handleDropPhoto = async (e, side) => {
+      e.preventDefault();
+      const file = e.dataTransfer.files?.[0];
+      if (!file || !file.type.startsWith("image/") || !activeOrder) return;
+      const dataUrl = await readImageFileAsDataUrl(file);
+      onUploadAnglePhoto(activeOrder.id, activeAngle, side, dataUrl);
+    };
+    const completedAnglesCount = ANGLE_META.filter(
+      (a) => Boolean(currentDocs[a.key].before) && Boolean(currentDocs[a.key].after)
+    ).length;
+    if (!activeOrder) {
+      return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { children: "Before & After Photos" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dash-panel", style: { padding: 28, textAlign: "center", color: "#6b7280" }, children: "No job orders yet. Once a customer books a drop-off, their pair will appear here." })
+      ] });
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        "input",
+        {
+          ref: fileInputRef,
+          type: "file",
+          accept: "image/*",
+          style: { display: "none" },
+          onChange: handleFileChange
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "breadcrumb", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", onClick: onBackToDashboard, children: "Dashboard" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: ">" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Before & after documentation" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 16, flexWrap: "wrap", marginBottom: 22 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { style: { margin: "0 0 4px" }, children: "Before & after documentation" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: { margin: 0, fontSize: 13, color: "#6b7280" }, children: "Compare, document, and approve completed work across Left Side, Right Side, Toe, and Sole." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-order-picker-label", style: { fontSize: 11.5, fontWeight: 700, color: "#4b5563" }, children: [
+          "Active Job Order",
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "select",
+            {
+              value: activeOrder.id,
+              onChange: (e) => onSelectOrder(e.target.value),
+              style: {
+                display: "block",
+                marginTop: 5,
+                padding: "9px 14px",
+                borderRadius: 10,
+                border: "1px solid #e2e0dc",
+                background: "#fff",
+                fontSize: 12.5,
+                fontWeight: 600,
+                width: "100%",
+                minWidth: "min(250px, 100%)"
+              },
+              children: orders.map((o) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("option", { value: o.id, children: [
+                o.id,
+                " \xB7 ",
+                o.shoe
+              ] }, o.id))
+            }
+          )
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-layout", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-main-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-card-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "wmk-order-code", children: activeOrder.id }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { className: "wmk-order-shoe", children: activeOrder.shoe })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StatusBadge, { status: activeOrder.status })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-split-stage", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+              "div",
+              {
+                className: "wmk-split-half",
+                onDragOver: (e) => e.preventDefault(),
+                onDrop: (e) => handleDropPhoto(e, "before"),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "wmk-corner-tag left", children: [
+                    "BEFORE \xB7 ",
+                    activeMeta.tabLabel
+                  ] }),
+                  activePair.before ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { src: activePair.before, alt: `${activeMeta.setTitle} before` }),
+                    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+                      "button",
+                      {
+                        type: "button",
+                        className: "wmk-photo-hover-btn",
+                        onClick: () => triggerFilePicker(activeAngle, "before"),
+                        children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Upload, { size: 13 }),
+                          " Upload / Replace Before"
+                        ]
+                      }
+                    )
+                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+                    "button",
+                    {
+                      type: "button",
+                      className: "wmk-empty-upload-zone",
+                      onClick: () => triggerFilePicker(activeAngle, "before"),
+                      children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 28 }),
+                        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("b", { children: [
+                          "Upload ",
+                          activeMeta.shortLabel,
+                          " (Before)"
+                        ] }),
+                        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "Click to choose photo or drag & drop" })
+                      ]
+                    }
+                  )
                 ]
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: "wmk-reset-view-pill", onClick: handleResetOverview, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Compass, { size: 14 }),
-              " All 7 Branches"
-            ] })
-          ] }),
-          geoStatusMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "wmk-geo-alert", children: geoStatusMsg }),
-          nearestBranch && userCoords && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-nearest-banner", onClick: () => focusBranch(nearestBranch, 15), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-nearest-top", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "wmk-nearest-tag", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { size: 11 }),
-                " ",
-                userCoords.label.toUpperCase()
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "wmk-nearest-dist", children: [
-                nearestBranch.distanceKm,
-                " km"
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-nearest-name", children: [
-              "Nearest Branch: ",
-              nearestBranch.name
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "wmk-nearest-addr", children: nearestBranch.address })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-locator-map-pane", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-map-mode-bar", role: "group", "aria-label": "Map view mode", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers, { size: 14, className: "wmk-mode-icon" }),
-            [
-              ["satellite", "Satellite"],
-              ["hybrid", "Hybrid"],
-              ["standard", "Standard"]
-            ].map(([mode, label]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-              "button",
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+              "div",
               {
-                type: "button",
-                className: mapMode === mode ? "active" : "",
-                onClick: () => setMapMode(mode),
-                children: label
-              },
-              mode
-            ))
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-map-controls", "aria-label": "Map navigation controls", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-              "button",
-              {
-                type: "button",
-                title: "Show My Location",
-                onClick: handleDetectLocation,
-                className: userCoords ? "active-loc" : "",
-                children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Crosshair, { size: 17 })
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-              "button",
-              {
-                type: "button",
-                title: "Zoom In",
-                onClick: () => mapInstanceRef.current?.zoomIn(),
-                children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { size: 17 })
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-              "button",
-              {
-                type: "button",
-                title: "Zoom Out",
-                onClick: () => mapInstanceRef.current?.zoomOut(),
-                children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, { size: 17 })
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-              "button",
-              {
-                type: "button",
-                title: "Focus on Selected Branch",
-                onClick: () => focusBranch(selectedBranch, 16),
-                children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, { size: 16 })
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-              "button",
-              {
-                type: "button",
-                title: "View All Branches",
-                onClick: handleResetOverview,
-                children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Compass, { size: 16 })
+                className: "wmk-split-half after-pane",
+                onDragOver: (e) => e.preventDefault(),
+                onDrop: (e) => handleDropPhoto(e, "after"),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "wmk-corner-tag right", children: [
+                    "AFTER \xB7 ",
+                    activeMeta.tabLabel
+                  ] }),
+                  activePair.after ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { src: activePair.after, alt: `${activeMeta.setTitle} after` }),
+                    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+                      "button",
+                      {
+                        type: "button",
+                        className: "wmk-photo-hover-btn",
+                        onClick: () => triggerFilePicker(activeAngle, "after"),
+                        children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Upload, { size: 13 }),
+                          " Upload / Replace After"
+                        ]
+                      }
+                    )
+                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+                    "button",
+                    {
+                      type: "button",
+                      className: "wmk-empty-upload-zone",
+                      onClick: () => triggerFilePicker(activeAngle, "after"),
+                      children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 28 }),
+                        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("b", { children: [
+                          "Upload ",
+                          activeMeta.shortLabel,
+                          " (After)"
+                        ] }),
+                        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "Click to choose photo from your device" })
+                      ]
+                    }
+                  )
+                ]
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ref: mapContainerRef, className: "wmk-leaflet-canvas" }),
-          showPinCard && selectedBranch && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", { className: "wmk-pin-card", "aria-live": "polite", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-              "button",
-              {
-                type: "button",
-                className: "wmk-pin-card-close",
-                onClick: () => setShowPinCard(false),
-                "aria-label": "Close branch card",
-                children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { size: 15 })
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-pin-card-badges", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "wmk-dist-pill", style: { background: "#151515", color: "#fff" }, children: [
-                "0",
-                selectedBranch.id
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: `wmk-open-pill ${selectedBranch.isOpen ? "open" : "closed"}`, children: [
-                "\u25CF ",
-                selectedBranch.statusText
-              ] }),
-              selectedBranch.distanceKm !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "wmk-dist-pill", children: [
-                selectedBranch.distanceKm,
-                " km away"
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: selectedBranch.name }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { className: "wmk-pin-addr", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapPin, { size: 13 }),
-              " ",
-              selectedBranch.address
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-pin-meta-grid", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, { size: 12 }),
-                " ",
-                selectedBranch.phone
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock3, { size: 12 }),
-                " ",
-                selectedBranch.hoursLabel
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-pin-services", children: [
-              selectedBranch.services.slice(0, 3).map((svc) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "wmk-svc-chip", children: svc }, svc)),
-              selectedBranch.services.length > 3 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "wmk-svc-chip", children: [
-                "+",
-                selectedBranch.services.length - 3,
-                " more"
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-pin-actions", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
-                "a",
-                {
-                  href: getDirectionsUrl(selectedBranch),
-                  target: "_blank",
-                  rel: "noopener noreferrer",
-                  className: "outline wmk-btn-sm",
-                  children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigation, { size: 13 }),
-                    " Directions"
-                  ]
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-angle-bar", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-angle-tabs", children: ANGLE_META.map((item) => {
+              const isComplete = Boolean(currentDocs[item.key].before && currentDocs[item.key].after);
+              return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
                 "button",
                 {
                   type: "button",
-                  className: "primary wmk-btn-sm",
-                  onClick: () => onBookBranch(selectedBranch.name, selectedBranch.id),
+                  className: `wmk-angle-pill ${activeAngle === item.key ? "active" : ""}`,
+                  onClick: () => setActiveAngle(item.key),
                   children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { size: 13 }),
-                    " Book Appointment"
+                    item.tabLabel,
+                    !isComplete && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "wmk-angle-dot", title: "Photo needed" })
                   ]
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+                },
+                item.key
+              );
+            }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-direct-upload-btns", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
                 "button",
                 {
                   type: "button",
-                  className: "outline wmk-btn-sm",
-                  onClick: () => setDetailsModalBranch(selectedBranch),
+                  className: "outline",
+                  style: { padding: "7px 12px", fontSize: 11.5 },
+                  onClick: () => triggerFilePicker(activeAngle, "before"),
                   children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Info, { size: 13 }),
-                    " Details"
+                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 13 }),
+                    " Upload ",
+                    activeMeta.shortLabel,
+                    " Before"
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  className: "primary",
+                  style: { padding: "7px 12px", fontSize: 11.5 },
+                  onClick: () => triggerFilePicker(activeAngle, "after"),
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Upload, { size: 13 }),
+                    " Upload ",
+                    activeMeta.shortLabel,
+                    " After"
                   ]
                 }
               )
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-locator-list-pane", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-list-count", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-              filteredBranches.length,
-              " ACTIVE LOCATIONS"
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-              mapMode.toUpperCase(),
-              " VIEW"
-            ] })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "wmk-branch-scroll", children: filteredBranches.map((branch) => {
-            const isSelected = branch.id === selectedBranchId;
-            const isNearest = nearestBranch?.id === branch.id;
-            return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
-              "article",
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("aside", { className: "wmk-doc-side-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { children: "Documentation set" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-doc-set-list", children: ANGLE_META.map((item) => {
+            const pair = currentDocs[item.key];
+            const hasBefore = Boolean(pair.before);
+            const hasAfter = Boolean(pair.after);
+            const bothDone = hasBefore && hasAfter;
+            const subtitle = bothDone ? "Before & after uploaded" : !hasBefore && !hasAfter ? "Before & after photos needed" : !hasBefore ? "Before photo needed" : "After photo needed";
+            return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+              "div",
               {
-                className: `wmk-locator-item ${isSelected ? "selected" : ""}`,
-                onClick: () => focusBranch(branch, 15),
+                className: `wmk-doc-set-row ${activeAngle === item.key ? "focused" : ""}`,
+                role: "button",
+                tabIndex: 0,
+                onClick: () => setActiveAngle(item.key),
+                onKeyDown: (e) => {
+                  if (e.target !== e.currentTarget) return;
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveAngle(item.key);
+                  }
+                },
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-item-top", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "wmk-item-idx", children: [
-                      "0",
-                      branch.id
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-item-badges", children: [
-                      isNearest && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "wmk-nearest-chip", children: "NEAREST" }),
-                      branch.distanceKm !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "wmk-km-chip", children: [
-                        branch.distanceKm,
-                        " km"
-                      ] })
-                    ] })
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: `wmk-doc-icon-badge ${bothDone ? "done" : "pending"}`, children: bothDone ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Check, { size: 15 }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 15 }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-row-text", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: item.setTitle }),
+                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: subtitle })
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", { children: branch.name }),
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: branch.address }),
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "wmk-item-status-row", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: branch.isOpen ? "open-txt" : "closed-txt", children: [
-                    "\u25CF ",
-                    branch.statusText
-                  ] }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-item-btns", onClick: (e) => e.stopPropagation(), children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-row-action", onClick: (e) => e.stopPropagation(), children: [
+                    bothDone ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
                       "button",
                       {
                         type: "button",
-                        className: "primary wmk-mini-cta",
-                        onClick: () => onBookBranch(branch.name, branch.id),
-                        children: [
-                          "Book Appointment ",
-                          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { size: 12 })
-                        ]
+                        className: "wmk-doc-link",
+                        onClick: () => setReplaceMenuAngle(replaceMenuAngle === item.key ? null : item.key),
+                        children: "Replace"
                       }
-                    ),
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
-                      "a",
-                      {
-                        href: getDirectionsUrl(branch),
-                        target: "_blank",
-                        rel: "noopener noreferrer",
-                        className: "wmk-mini-link",
-                        children: [
-                          "Directions ",
-                          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { size: 11 })
-                        ]
-                      }
-                    ),
-                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+                    ) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
                       "button",
                       {
                         type: "button",
-                        className: "wmk-mini-link",
-                        onClick: () => setDetailsModalBranch(branch),
-                        children: "Details"
+                        className: "wmk-doc-link",
+                        onClick: () => triggerFilePicker(item.key, !hasBefore ? "before" : "after"),
+                        children: "Upload"
                       }
-                    )
+                    ),
+                    replaceMenuAngle === item.key && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-replace-popover", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                        "button",
+                        {
+                          type: "button",
+                          onClick: () => triggerFilePicker(item.key, "before"),
+                          children: "Upload Before photo"
+                        }
+                      ),
+                      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                        "button",
+                        {
+                          type: "button",
+                          onClick: () => triggerFilePicker(item.key, "after"),
+                          children: "Upload After photo"
+                        }
+                      )
+                    ] })
                   ] })
                 ]
               },
-              branch.id
+              item.key
             );
-          }) })
+          }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-set-footer", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("small", { style: { display: "block", textAlign: "center", color: "#6b7280", fontSize: 11, marginBottom: 10 }, children: [
+              completedAnglesCount,
+              " of 4 shoe angles complete"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              "button",
+              {
+                type: "button",
+                className: `wmk-update-svc-btn ${completedAnglesCount === 4 ? "ready" : ""}`,
+                onClick: () => setStatusModalOpen(true),
+                children: "Update service status"
+              }
+            )
+          ] })
         ] })
       ] }),
-      detailsModalBranch && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "wmk-modal-backdrop", onClick: () => setDetailsModalBranch(null), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-modal-card", onClick: (e) => e.stopPropagation(), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "eyebrow", children: [
-              "BRANCH 0",
-              detailsModalBranch.id,
-              " \xB7 WASHMYKICKS NETWORK"
+      statusModalOpen && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-modal-backdrop", onClick: () => setStatusModalOpen(false), children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+        "div",
+        {
+          className: "wmk-modal-card",
+          role: "dialog",
+          "aria-modal": "true",
+          "aria-labelledby": "wmk-doc-status-modal-title",
+          style: { maxWidth: 420 },
+          onClick: (e) => e.stopPropagation(),
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { id: "wmk-doc-status-modal-title", style: { fontSize: 20, margin: "0 0 6px" }, children: "Update service status" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                "button",
+                {
+                  type: "button",
+                  "aria-label": "Close modal",
+                  onClick: () => setStatusModalOpen(false),
+                  className: "wmk-icon-btn",
+                  children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(X, { size: 18, "aria-hidden": "true" })
+                }
+              )
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", { style: { fontSize: 24, margin: "6px 0", letterSpacing: "-0.8px" }, children: detailsModalBranch.name })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", onClick: () => setDetailsModalBranch(null), "aria-label": "Close modal", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { size: 20 }) })
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("p", { style: { fontSize: 12.5, color: "#6b7280", marginBottom: 16 }, children: [
+              "Approve documentation for ",
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: activeOrder.id }),
+              " (",
+              activeOrder.shoe,
+              ") and move order forward:"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: SERVICE_STATUS_FLOW.map((st) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              "button",
+              {
+                type: "button",
+                style: {
+                  justifyContent: "center",
+                  padding: "11px 16px",
+                  borderRadius: 10,
+                  backgroundColor: st.bg,
+                  color: st.text,
+                  border: `1.5px solid ${st.border}`,
+                  fontWeight: 700,
+                  fontSize: 12.5,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8
+                },
+                onClick: () => {
+                  onUpdateOrderStatus(activeOrder.id, st.canonical);
+                  setStatusModalOpen(false);
+                },
+                children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
+                  "Mark as ",
+                  st.canonical
+                ] })
+              },
+              st.canonical
+            )) })
+          ]
+        }
+      ) })
+    ] });
+  }
+  var INTAKE_CONDITIONS = [
+    "Heavy surface stains",
+    "Yellowed midsole",
+    "Strong odor",
+    "Sole separation",
+    "Torn upper",
+    "Faded color",
+    "Damaged laces",
+    "Creasing"
+  ];
+  function parseCustomerShoeFields(order) {
+    if (!order) {
+      return { brand: "", model: "", colorway: "" };
+    }
+    const rawFull = (order.shoe || "").trim();
+    const [mainPartRaw, colorwayPartRaw] = rawFull.split("\xB7").map((s) => s.trim());
+    const colorway = colorwayPartRaw || "";
+    if (order.shoeBrand || order.shoeModel) {
+      return {
+        brand: (order.shoeBrand || "").trim(),
+        model: (order.shoeModel || mainPartRaw).trim(),
+        colorway
+      };
+    }
+    if (!mainPartRaw) {
+      return { brand: "", model: "", colorway };
+    }
+    const multiWordBrands = [
+      "Air Jordan",
+      "New Balance",
+      "Under Armour",
+      "On Running",
+      "Onitsuka Tiger",
+      "Alexander McQueen",
+      "Common Projects",
+      "Golden Goose",
+      "Louis Vuitton"
+    ];
+    for (const mb of multiWordBrands) {
+      if (mainPartRaw.toLowerCase().startsWith(mb.toLowerCase())) {
+        const rest = mainPartRaw.slice(mb.length).trim();
+        return {
+          brand: mb,
+          model: rest || mb,
+          colorway
+        };
+      }
+    }
+    const tokens = mainPartRaw.split(/\s+/);
+    if (tokens.length === 1) {
+      return {
+        brand: tokens[0],
+        model: tokens[0],
+        colorway
+      };
+    }
+    return {
+      brand: tokens[0],
+      model: tokens.slice(1).join(" "),
+      colorway
+    };
+  }
+  function StaffShoeAssessmentModule({
+    orders,
+    selectedOrderId,
+    onSelectOrder,
+    onCompleteAssessment,
+    onSaveDraft,
+    onUploadIntakePhoto
+  }) {
+    const activeOrder = orders.find((o) => o.id === selectedOrderId) || orders[0];
+    const initialParsed = parseCustomerShoeFields(activeOrder);
+    const [brand, setBrand] = (0, import_react4.useState)(initialParsed.brand);
+    const [model, setModel] = (0, import_react4.useState)(initialParsed.model);
+    const [material, setMaterial] = (0, import_react4.useState)("");
+    const [colorway, setColorway] = (0, import_react4.useState)(initialParsed.colorway);
+    const [checked, setChecked] = (0, import_react4.useState)([]);
+    const [damageNotes, setDamageNotes] = (0, import_react4.useState)("");
+    (0, import_react4.useEffect)(() => {
+      const parsed = parseCustomerShoeFields(activeOrder);
+      setBrand(parsed.brand);
+      setModel(parsed.model);
+      setColorway(parsed.colorway);
+    }, [activeOrder?.id, activeOrder?.shoe, activeOrder?.shoeBrand, activeOrder?.shoeModel]);
+    const angleInputRef = (0, import_react4.useRef)(null);
+    const soleInputRef = (0, import_react4.useRef)(null);
+    const toggleItem = (item) => {
+      setChecked((prev) => prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]);
+    };
+    const sanitizedDocs = sanitizeOrderDocumentation(activeOrder?.docs);
+    const previewPhoto = sanitizedDocs.left.before || sanitizedDocs.sole.before || null;
+    const recommended = checked.includes("Sole separation") || checked.includes("Torn upper") ? { service: "Shoe Repair + Deep Clean", total: "\u20B11,450", days: "5-10 days" } : checked.includes("Yellowed midsole") || checked.includes("Faded color") ? { service: "Restoration + Deep Clean", total: "\u20B11,850", days: "7-10 days" } : { service: "Deep Cleaning", total: "\u20B1650", days: "3-5 days" };
+    if (!activeOrder) {
+      return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { children: "Shoe Assessment" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dash-panel", style: { padding: 28, textAlign: "center", color: "#6b7280" }, children: "No job orders yet. Once a customer books a drop-off, their pair will appear here for intake inspection." })
+      ] });
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        "input",
+        {
+          ref: angleInputRef,
+          type: "file",
+          accept: "image/*",
+          style: { display: "none" },
+          onChange: async (e) => {
+            const f = e.target.files?.[0];
+            if (!f || !activeOrder) return;
+            const url = await readImageFileAsDataUrl(f);
+            onUploadIntakePhoto(activeOrder.id, "left", url);
+          }
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        "input",
+        {
+          ref: soleInputRef,
+          type: "file",
+          accept: "image/*",
+          style: { display: "none" },
+          onChange: async (e) => {
+            const f = e.target.files?.[0];
+            if (!f || !activeOrder) return;
+            const url = await readImageFileAsDataUrl(f);
+            onUploadIntakePhoto(activeOrder.id, "sole", url);
+          }
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap", marginBottom: 22 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { style: { margin: "0 0 4px" }, children: "Shoe assessment" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("p", { style: { margin: 0, fontSize: 13, color: "#6b7280" }, children: [
+            activeOrder.id,
+            " \xB7 ",
+            activeOrder.customer
+          ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { margin: "10px 0 18px", display: "flex", gap: 8, flexWrap: "wrap" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
-            "span",
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "select",
             {
-              className: `wmk-open-pill ${getBranchOpenStatus(detailsModalBranch.openHour, detailsModalBranch.closeHour).isOpen ? "open" : "closed"}`,
+              value: activeOrder.id,
+              onChange: (e) => onSelectOrder(e.target.value),
+              style: {
+                padding: "8px 12px",
+                borderRadius: 9,
+                border: "1px solid #e2e0dc",
+                background: "#fff",
+                fontSize: 12,
+                fontWeight: 600,
+                maxWidth: "100%"
+              },
+              children: orders.map((o) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("option", { value: o.id, children: [
+                o.id,
+                " \xB7 ",
+                o.customer
+              ] }, o.id))
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StatusBadge, { status: activeOrder.status })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-assess-layout", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+          "form",
+          {
+            className: "wmk-doc-main-card",
+            onSubmit: (e) => {
+              e.preventDefault();
+              const cleanBrand = brand.trim();
+              const cleanModel = model.trim();
+              const cleanColorway = colorway.trim();
+              const baseShoe = [cleanBrand, cleanModel].filter(Boolean).join(" ") || activeOrder.shoe;
+              const fullShoeLabel = cleanColorway ? `${baseShoe} \xB7 ${cleanColorway}` : baseShoe;
+              onCompleteAssessment(
+                activeOrder.id,
+                damageNotes,
+                checked,
+                fullShoeLabel,
+                cleanBrand,
+                cleanModel
+              );
+            },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-step-heading", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "wmk-step-num-box", children: "01" }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { children: "Shoe information" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "Identify the pair and primary materials." })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wizard-grid-2", style: { marginBottom: 26 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", children: [
+                  "Shoe brand",
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: brand, onChange: (e) => setBrand(e.target.value) })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", children: [
+                  "Model",
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: model, onChange: (e) => setModel(e.target.value) })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", children: [
+                  "Primary material",
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: material, onChange: (e) => setMaterial(e.target.value) })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", children: [
+                  "Colorway",
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: colorway, onChange: (e) => setColorway(e.target.value) })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-step-heading", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "wmk-step-num-box", children: "02" }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { children: "Condition checklist" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "Select all conditions observed during intake." })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wizard-grid-2", style: { marginBottom: 22 }, children: INTAKE_CONDITIONS.map((cond) => {
+                const isChecked = checked.includes(cond);
+                return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+                  "button",
+                  {
+                    type: "button",
+                    className: `wmk-check-tile ${isChecked ? "checked" : ""}`,
+                    onClick: () => toggleItem(cond),
+                    children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: `wmk-checkbox-sq ${isChecked ? "checked" : ""}`, children: isChecked && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Check, { size: 12 }) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: cond })
+                    ]
+                  },
+                  cond
+                );
+              }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", children: [
+                "Damage notes",
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                  "input",
+                  {
+                    value: damageNotes,
+                    onChange: (e) => setDamageNotes(e.target.value),
+                    placeholder: "Log mesh dirt, midsole oxidation, creasing, or structural notes..."
+                  }
+                )
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "flex-end", gap: 10, flexWrap: "wrap", marginTop: 22 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                  "button",
+                  {
+                    type: "button",
+                    className: "outline",
+                    onClick: () => {
+                      const cleanBrand = brand.trim();
+                      const cleanModel = model.trim();
+                      const cleanColorway = colorway.trim();
+                      const baseShoe = [cleanBrand, cleanModel].filter(Boolean).join(" ") || activeOrder.shoe;
+                      const fullShoeLabel = cleanColorway ? `${baseShoe} \xB7 ${cleanColorway}` : baseShoe;
+                      onSaveDraft(`Draft saved for ${activeOrder.id} (${fullShoeLabel}).`, {
+                        orderId: activeOrder.id,
+                        shoeLabel: fullShoeLabel,
+                        shoeBrand: cleanBrand,
+                        shoeModel: cleanModel,
+                        notes: damageNotes,
+                        conditions: checked
+                      });
+                    },
+                    children: "Save draft"
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "submit", className: "primary", children: "Complete assessment" })
+              ] })
+            ]
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("aside", { className: "wmk-doc-side-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { style: { fontSize: 12.5, display: "block", marginBottom: 10 }, children: "Intake photos" }),
+          previewPhoto ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "img",
+            {
+              src: previewPhoto,
+              alt: "Intake sneaker preview",
+              style: { width: "100%", height: 195, objectFit: "cover", borderRadius: 12, marginBottom: 12 }
+            }
+          ) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+            "div",
+            {
+              style: {
+                width: "100%",
+                height: 195,
+                borderRadius: 12,
+                marginBottom: 12,
+                border: "1.5px dashed #d1d5db",
+                background: "#f9fafb",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 6,
+                padding: 16,
+                textAlign: "center",
+                color: "#6b7280"
+              },
               children: [
-                "\u25CF ",
-                getBranchOpenStatus(detailsModalBranch.openHour, detailsModalBranch.closeHour).statusText
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 24, color: "#6b7280", "aria-hidden": "true" }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { style: { fontSize: 12.5, color: "#374151" }, children: "No photo uploaded yet" }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { style: { fontSize: 11.5 }, children: "Upload photos of the pair at drop-off." })
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "wmk-dist-pill", children: detailsModalBranch.city })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-modal-info-box", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: "Full Street Address" }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: detailsModalBranch.address })
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wizard-grid-2", style: { gap: 10, marginBottom: 16 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "wmk-upload-tile-sm",
+                onClick: () => angleInputRef.current?.click(),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 16 }),
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Add angle" })
+                ]
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "wmk-upload-tile-sm",
+                onClick: () => soleInputRef.current?.click(),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 16 }),
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Add sole" })
+                ]
+              }
+            )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: "Landmark & Access" }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: detailsModalBranch.landmark })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "wmk-modal-grid-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: "Contact Number" }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { href: `tel:${detailsModalBranch.phone.replace(/\s+/g, "")}`, style: { color: "#dc2626", fontWeight: 700 }, children: detailsModalBranch.phone }) })
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-dark-quote-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-dark-row", style: { borderTop: 0, paddingTop: 0, gap: 12 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: { flexShrink: 0 }, children: "Recommended" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { style: { textAlign: "right" }, children: recommended.service })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: "Business Hours" }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: detailsModalBranch.hoursLabel })
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-dark-row", style: { gap: 12 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Estimated total" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: recommended.total })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-dark-row", style: { paddingBottom: 0, gap: 12 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Turnaround" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: recommended.days })
             ] })
+          ] })
+        ] })
+      ] })
+    ] });
+  }
+  function StaffAssignedServicesModule({
+    orders,
+    selectedOrderId,
+    onSelectOrder,
+    onSaveStatus,
+    onOpenDocumentation,
+    onBackToDashboard
+  }) {
+    const activeOrder = orders.find((o) => o.id === selectedOrderId) || orders[0];
+    const [statusChoice, setStatusChoice] = (0, import_react4.useState)(activeOrder?.status || "In Progress");
+    (0, import_react4.useEffect)(() => {
+      if (activeOrder?.status) setStatusChoice(activeOrder.status);
+    }, [activeOrder?.id, activeOrder?.status]);
+    if (!activeOrder) {
+      return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { children: "Assigned services" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-empty-state", children: "No job orders yet. New bookings appear here once customers schedule a drop-off." }) })
+      ] });
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "breadcrumb", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", onClick: onBackToDashboard, children: "Dashboard" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: ">" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Assigned services" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { style: { margin: "0 0 4px" }, children: "Assigned services" }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: { marginBottom: 24 }, children: "Update progress for work assigned to you." }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-assess-layout", style: { marginBottom: 20 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-main-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-card-head", style: { marginBottom: 18 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "wmk-order-code", children: activeOrder.id }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { className: "wmk-order-shoe", children: activeOrder.shoe }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("p", { style: { margin: "4px 0 0", fontSize: 12.5, color: "#6b7280" }, children: [
+                "Customer: ",
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: activeOrder.customer }),
+                " \xB7 Service: ",
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: activeOrder.service }),
+                " \xB7 Branch: ",
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: activeOrder.branch })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StatusBadge, { status: activeOrder.status })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: "Specialist Capabilities" }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: detailsModalBranch.turnaroundNote })
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", style: { marginBottom: 20 }, children: [
+            "Update service progress",
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: { marginTop: 8 }, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              StatusSelect,
+              {
+                value: statusChoice,
+                onChange: (next) => setStatusChoice(next),
+                fullWidth: true
+              }
+            ) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", gap: 12, flexWrap: "wrap" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "primary",
+                onClick: () => onSaveStatus(activeOrder.id, statusChoice),
+                children: "Save Status"
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "outline",
+                onClick: () => onOpenDocumentation(activeOrder.id),
+                children: "Open Documentation"
+              }
+            )
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { margin: "16px 0" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { style: { fontSize: 11, textTransform: "uppercase", letterSpacing: 0.6, color: "#6b7280", display: "block", marginBottom: 8 }, children: "Available Services at this Branch" }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "wmk-pin-services", children: detailsModalBranch.services.map((s) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "wmk-svc-chip", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { size: 12, color: "#059669" }),
-            " ",
-            s
-          ] }, s)) })
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("aside", { className: "wmk-doc-side-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { style: { marginBottom: 18 }, children: "Active queue breakdown" }),
+          [
+            ["Cleaning", orders.filter((o) => o.service.toLowerCase().includes("clean")).length],
+            ["Restoration", orders.filter((o) => o.service.toLowerCase().includes("restor")).length],
+            ["Repair & Protection", orders.filter((o) => !o.service.toLowerCase().includes("clean") && !o.service.toLowerCase().includes("restor")).length]
+          ].map(([label, count]) => {
+            const pct = orders.length > 0 ? Math.round(Number(count) / orders.length * 100) : 0;
+            return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-workload-row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: label }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-workload-bar", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: { width: `${pct}%` } }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("b", { children: [
+                count,
+                " pairs"
+              ] })
+            ] }, String(label));
+          })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("table", { className: "data-table", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Job Order" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Customer" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Sneaker Pair" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Service" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Branch" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Status" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Action" })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("tbody", { children: orders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { colSpan: 7, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-empty-state", children: "No job orders yet. New bookings appear here once customers schedule a drop-off." }) }) }) : orders.map((o) => {
+          const isCurrent = o.id === activeOrder.id;
+          return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("tr", { style: isCurrent ? { background: "#fef2f2" } : void 0, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: o.id }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: o.customer }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: o.shoe }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: o.service }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: o.branch }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StatusBadge, { status: o.status }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "confirm-change",
+                style: isCurrent ? { fontWeight: 800, textDecoration: "underline" } : void 0,
+                onClick: () => {
+                  onSelectOrder(o.id);
+                  setStatusChoice(o.status);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                },
+                children: isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { style: { display: "inline-flex", alignItems: "center", gap: 4 }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Check, { size: 13, "aria-hidden": "true" }),
+                  " Selected"
+                ] }) : "Select / Update"
+              }
+            ) })
+          ] }, o.id);
+        }) })
+      ] }) }) })
+    ] });
+  }
+  function InventoryManagementModule({
+    branches,
+    defaultBranch,
+    inventory,
+    setInventory,
+    onBackToDashboard,
+    onNotify
+  }) {
+    const [search, setSearch] = (0, import_react4.useState)("");
+    const [categoryFilter, setCategoryFilter] = (0, import_react4.useState)("All categories");
+    const [branchFilter, setBranchFilter] = (0, import_react4.useState)("All branches");
+    const [onlyLowAlerts, setOnlyLowAlerts] = (0, import_react4.useState)(false);
+    const [modalMode, setModalMode] = (0, import_react4.useState)(null);
+    const [modalItemName, setModalItemName] = (0, import_react4.useState)("Premium Cleaner 1L");
+    const [modalCategory, setModalCategory] = (0, import_react4.useState)("Cleaning Chemicals");
+    const [modalBranch, setModalBranch] = (0, import_react4.useState)(defaultBranch || branches[0]);
+    const [modalDestBranch, setModalDestBranch] = (0, import_react4.useState)(branches[1] || branches[0]);
+    const [modalQty, setModalQty] = (0, import_react4.useState)(5);
+    (0, import_react4.useEffect)(() => {
+      if (!modalMode) return;
+      const onKeyDown = (e) => {
+        if (e.key === "Escape") setModalMode(null);
+      };
+      window.addEventListener("keydown", onKeyDown);
+      return () => window.removeEventListener("keydown", onKeyDown);
+    }, [modalMode]);
+    const categories = [
+      "Cleaning Chemicals",
+      "Shoe Protectors",
+      "Brushes",
+      "Packaging Materials",
+      "Restoration Supplies"
+    ];
+    const uniqueItemNames = Array.from(new Set(inventory.map((i) => i.name)));
+    const totalSkus = inventory.length;
+    const lowAlertsCount = inventory.filter((i) => {
+      const st = getInventoryStatus(i.stock, i.target);
+      return st === "Low" || st === "Critical";
+    }).length;
+    const outOfStockCount = inventory.filter((i) => i.stock <= 0).length;
+    const healthyCount = Math.max(0, totalSkus - lowAlertsCount - outOfStockCount);
+    const filtered = inventory.filter((item) => {
+      const matchesSearch = !search.trim() || item.name.toLowerCase().includes(search.toLowerCase()) || item.category.toLowerCase().includes(search.toLowerCase()) || item.branch.toLowerCase().includes(search.toLowerCase());
+      const matchesCat = categoryFilter === "All categories" || item.category === categoryFilter;
+      const matchesBranch = branchFilter === "All branches" || item.branch === branchFilter;
+      const st = getInventoryStatus(item.stock, item.target);
+      const matchesAlert = !onlyLowAlerts || st !== "Healthy";
+      return matchesSearch && matchesCat && matchesBranch && matchesAlert;
+    });
+    const openModal = (mode, preset) => {
+      setModalMode(mode);
+      if (preset) {
+        setModalItemName(preset.name);
+        setModalBranch(preset.branch);
+        if (preset.category) setModalCategory(preset.category);
+        setModalQty(preset.qty ?? 5);
+      } else {
+        setModalQty(5);
+      }
+    };
+    const handleConfirmModal = (e) => {
+      e.preventDefault();
+      const qty = Math.max(1, Number(modalQty) || 1);
+      if (modalMode === "reduce") {
+        setInventory(
+          (prev) => prev.map(
+            (item) => item.name === modalItemName && item.branch === modalBranch ? { ...item, stock: Math.max(0, item.stock - qty) } : item
+          )
+        );
+        onNotify(`Reduced ${modalItemName} by ${qty} units at ${modalBranch}.`);
+      } else if (modalMode === "add") {
+        setInventory((prev) => {
+          const exists = prev.find((i) => i.name === modalItemName && i.branch === modalBranch);
+          if (exists) {
+            return prev.map(
+              (i) => i.id === exists.id ? { ...i, stock: i.stock + qty } : i
+            );
+          }
+          return [
+            {
+              id: `inv-${Date.now()}`,
+              name: modalItemName,
+              category: modalCategory,
+              branch: modalBranch,
+              stock: qty,
+              target: Math.max(25, qty * 2)
+            },
+            ...prev
+          ];
+        });
+        onNotify(`Added +${qty} units of ${modalItemName} to ${modalBranch}.`);
+      } else if (modalMode === "update") {
+        setInventory(
+          (prev) => prev.map(
+            (item) => item.name === modalItemName && item.branch === modalBranch ? { ...item, stock: Math.max(0, qty) } : item
+          )
+        );
+        onNotify(`Updated ${modalItemName} stock to ${qty} units at ${modalBranch}.`);
+      } else if (modalMode === "transfer") {
+        setInventory((prev) => {
+          const updated = prev.map(
+            (item) => item.name === modalItemName && item.branch === modalBranch ? { ...item, stock: Math.max(0, item.stock - qty) } : item
+          );
+          const destMatch = updated.find(
+            (i) => i.name === modalItemName && i.branch === modalDestBranch
+          );
+          if (destMatch) {
+            return updated.map(
+              (i) => i.id === destMatch.id ? { ...i, stock: i.stock + qty } : i
+            );
+          }
+          const src = prev.find((i) => i.name === modalItemName);
+          return [
+            ...updated,
+            {
+              id: `inv-${Date.now()}`,
+              name: modalItemName,
+              category: src?.category || "Cleaning Chemicals",
+              branch: modalDestBranch,
+              stock: qty,
+              target: src?.target || 30
+            }
+          ];
+        });
+        onNotify(`Transferred ${qty} units of ${modalItemName} from ${modalBranch} to ${modalDestBranch}.`);
+      }
+      setModalMode(null);
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "breadcrumb", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", onClick: onBackToDashboard, children: "Dashboard" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: ">" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Inventory management" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 24 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { style: { margin: "0 0 4px" }, children: "Inventory management" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: { margin: 0, fontSize: 13, color: "#6b7280" }, children: "Stock visibility across Pasig (Flagship), San Juan, Quezon City, Pateros, Montalban, Morong, and Bacoor." })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", gap: 10, marginTop: 22, flexWrap: "wrap" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: "outline",
+              style: { padding: "12px 16px", borderRadius: 10, display: "inline-flex", alignItems: "center", gap: 6 },
+              onClick: () => {
+                const fileName = `WashMyKicks_Inventory_${exportDateStamp()}.xlsx`;
+                downloadExcel(fileName, [
+                  {
+                    name: "Branch Inventory",
+                    headers: ["Item ID", "Item Name", "Category", "Branch", "Current Stock", "Target Level", "Status"],
+                    rows: filtered.map((item) => [
+                      item.id,
+                      item.name,
+                      item.category,
+                      item.branch,
+                      item.stock,
+                      item.target,
+                      getInventoryStatus(item.stock, item.target)
+                    ])
+                  }
+                ]);
+                onNotify(`Exported ${filtered.length} inventory rows to ${fileName}.`);
+              },
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Download, { size: 15 }),
+                " Export Excel (.xlsx)"
+              ]
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
             "button",
             {
               type: "button",
               className: "primary",
-              style: { flex: 1, justifyContent: "center" },
-              onClick: () => {
-                const chosen = detailsModalBranch;
-                setDetailsModalBranch(null);
-                onBookBranch(chosen.name, chosen.id);
-              },
+              style: { padding: "12px 20px", borderRadius: 10 },
+              onClick: () => openModal("add"),
               children: [
-                "Book Appointment at ",
-                detailsModalBranch.shortName,
-                " ",
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { size: 15 })
-              ]
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
-            "a",
-            {
-              href: getDirectionsUrl(detailsModalBranch),
-              target: "_blank",
-              rel: "noopener noreferrer",
-              className: "outline",
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigation, { size: 14 }),
-                " Get Directions"
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Plus, { size: 16 }),
+                " Add stock"
               ]
             }
           )
         ] })
-      ] }) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-kpi-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "wmk-inv-kpi-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Package, { size: 18 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Total SKUs" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: totalSkus }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "5 categories" })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "wmk-inv-kpi-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-inv-kpi-icon green", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Check, { size: 18 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Healthy stock" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: healthyCount }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("small", { children: [
+              totalSkus === 0 ? 0 : Math.round(healthyCount / totalSkus * 100),
+              "% of inventory"
+            ] })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "wmk-inv-kpi-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-inv-kpi-icon red", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Bell, { size: 18 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Low stock alerts" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: lowAlertsCount }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "Needs attention" })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "wmk-inv-kpi-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ShieldAlert, { size: 18 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Out of stock" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: outOfStockCount }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "Reorder immediately" })
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-filter-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-search", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Search, { size: 15 }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "input",
+            {
+              value: search,
+              onChange: (e) => setSearch(e.target.value),
+              placeholder: "Search inventory"
+            }
+          )
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("select", { value: categoryFilter, onChange: (e) => setCategoryFilter(e.target.value), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "All categories", children: "All categories" }),
+          categories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: c, children: c }, c))
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("select", { value: branchFilter, onChange: (e) => setBranchFilter(e.target.value), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "All branches", children: "All branches" }),
+          branches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: b, children: b }, b))
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-list-card", children: [
+        filtered.map((item) => {
+          const status = getInventoryStatus(item.stock, item.target);
+          const pct = Math.min(100, Math.round(item.stock / Math.max(item.target, 1) * 100));
+          const badgeClass = status === "Healthy" ? "green" : status === "Low" ? "amber" : "red";
+          return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-item-left", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-inv-box-icon", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Package, { size: 16 }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: item.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("small", { children: [
+                  item.category,
+                  " \xB7 ",
+                  item.branch.replace(/^wash\s*my\s*kicks\s*[\u2013-]\s*/i, "")
+                ] })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-item-right", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-inv-progress", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: { width: `${pct}%` } }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "wmk-inv-units", children: [
+                item.stock,
+                " / ",
+                item.target,
+                " units"
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: `status-pill ${badgeClass}`, children: status }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: "wmk-doc-link",
+                  onClick: () => openModal("update", {
+                    name: item.name,
+                    branch: item.branch,
+                    category: item.category,
+                    qty: item.stock
+                  }),
+                  children: "Update"
+                }
+              )
+            ] })
+          ] }, item.id);
+        }),
+        filtered.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-empty-state", children: "No inventory items match the selected filter." }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-footer-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: "outline", onClick: () => openModal("reduce"), children: "Reduce stock" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: "outline", onClick: () => openModal("transfer"), children: "Transfer stock" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "button",
+            {
+              type: "button",
+              className: onlyLowAlerts ? "primary" : "outline",
+              onClick: () => setOnlyLowAlerts(!onlyLowAlerts),
+              children: onlyLowAlerts ? "Showing low-stock alerts (Show all)" : "View low-stock alerts"
+            }
+          )
+        ] })
+      ] }),
+      modalMode && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-modal-backdrop", onClick: () => setModalMode(null), children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+        "form",
+        {
+          className: "wmk-modal-card",
+          role: "dialog",
+          "aria-modal": "true",
+          "aria-labelledby": "wmk-inv-modal-title",
+          style: { maxWidth: 460 },
+          onClick: (e) => e.stopPropagation(),
+          onSubmit: handleConfirmModal,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { id: "wmk-inv-modal-title", style: { fontSize: 20, margin: "0 0 14px" }, children: modalMode === "reduce" ? "Reduce stock" : modalMode === "add" ? "Add stock" : modalMode === "transfer" ? "Transfer stock" : "Update stock count" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                "button",
+                {
+                  type: "button",
+                  "aria-label": "Close modal",
+                  className: "wmk-icon-btn",
+                  onClick: () => setModalMode(null),
+                  children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(X, { size: 16, "aria-hidden": "true" })
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", style: { marginBottom: 14 }, children: [
+              "Inventory item",
+              modalMode === "add" ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                "input",
+                {
+                  list: "wmk-sku-suggestions",
+                  required: true,
+                  value: modalItemName,
+                  onChange: (e) => setModalItemName(e.target.value),
+                  placeholder: "Select or type SKU name..."
+                }
+              ) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                "select",
+                {
+                  value: modalItemName,
+                  onChange: (e) => setModalItemName(e.target.value),
+                  children: uniqueItemNames.map((n) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: n, children: n }, n))
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("datalist", { id: "wmk-sku-suggestions", children: uniqueItemNames.map((n) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: n }, n)) })
+            ] }),
+            modalMode === "add" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", style: { marginBottom: 14 }, children: [
+              "Category",
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                "select",
+                {
+                  value: modalCategory,
+                  onChange: (e) => setModalCategory(e.target.value),
+                  children: categories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: c, children: c }, c))
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", style: { marginBottom: 14 }, children: [
+              modalMode === "transfer" ? "Source branch" : "Branch",
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("select", { value: modalBranch, onChange: (e) => setModalBranch(e.target.value), children: branches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: b, children: b }, b)) })
+            ] }),
+            modalMode === "transfer" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", style: { marginBottom: 14 }, children: [
+              "Destination branch",
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                "select",
+                {
+                  value: modalDestBranch,
+                  onChange: (e) => setModalDestBranch(e.target.value),
+                  children: branches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: b, children: b }, b))
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", style: { marginBottom: 22 }, children: [
+              modalMode === "update" ? "New unit count" : "Quantity",
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                "input",
+                {
+                  type: "number",
+                  min: 0,
+                  required: true,
+                  value: modalQty,
+                  onChange: (e) => setModalQty(Number(e.target.value))
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 14 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                "button",
+                {
+                  type: "button",
+                  style: { fontWeight: 700, fontSize: 13, color: "#374151", padding: "10px 14px" },
+                  onClick: () => setModalMode(null),
+                  children: "Cancel"
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "submit", className: "primary", style: { padding: "12px 20px", borderRadius: 10 }, children: modalMode === "reduce" ? "Confirm reduce" : modalMode === "add" ? "Confirm add" : modalMode === "transfer" ? "Confirm transfer" : "Save stock" })
+            ] })
+          ]
+        }
+      ) })
     ] });
   }
 
@@ -29755,6 +30627,9 @@ ${suffix}`;
     } catch {
     }
   }
+  function normalizeBranchKey(name) {
+    return String(name || "").replace(/^wash\s*my\s*kicks\s*[\u2013-]\s*/i, "").replace(/,/g, "").trim().toLowerCase();
+  }
   function isNetworkFetchError(err) {
     const msg = String(err?.message || err || "").toLowerCase();
     return msg.includes("failed to fetch") || msg.includes("networkerror") || msg.includes("load failed") || msg.includes("fetch") || msg.includes("enotfound");
@@ -29862,7 +30737,7 @@ ${suffix}`;
           }
           if (input.expectedRole === "STAFF" && input.branchName) {
             const assignedBranch = dbBranch || String(data.user.user_metadata?.branch_name || "");
-            if (assignedBranch && assignedBranch !== input.branchName) {
+            if (assignedBranch && normalizeBranchKey(assignedBranch) !== normalizeBranchKey(input.branchName)) {
               await supabase.auth.signOut();
               throw new Error(`Branch access denied: your staff account is provisioned for ${assignedBranch}.`);
             }
@@ -29897,7 +30772,7 @@ ${suffix}`;
     if (match.role !== input.expectedRole) {
       throw new Error(`Access denied: this account is registered as ${match.role}, not ${input.expectedRole}.`);
     }
-    if (input.expectedRole === "STAFF" && input.branchName && match.branchName && match.branchName !== input.branchName) {
+    if (input.expectedRole === "STAFF" && input.branchName && match.branchName && normalizeBranchKey(match.branchName) !== normalizeBranchKey(input.branchName)) {
       throw new Error(`Branch access denied: your staff account is provisioned for ${match.branchName}.`);
     }
     recordClientLoginAttempt(emailClean, true);
@@ -30413,7 +31288,7 @@ ${suffix}`;
         const uaEmail = String(ua?.email || "").trim().toLowerCase();
         const email = embeddedEmail || uaEmail;
         if (DEMO_SEED_EMAILS.has(email)) return;
-        const shoeTitle = rawReq.split("\u2014")[0]?.trim() || "Sneaker Pair";
+        const shoeTitle = rawReq.split(/\s*[\u2014\u2013]\s*|\s+-\s+/)[0]?.trim() || "Sneaker Pair";
         const rawFullName = cp ? `${cp.first_name || ""} ${cp.last_name || ""}`.trim() : "";
         const fullName = embeddedEmail && uaEmail && embeddedEmail !== uaEmail ? deriveDisplayNameFromEmail(embeddedEmail) : rawFullName || (email ? deriveDisplayNameFromEmail(email) : "Customer");
         const embeddedSched = extractEmbeddedSchedule(rawReq);
@@ -30429,7 +31304,7 @@ ${suffix}`;
             email: email || "",
             shoe: shoeTitle,
             service: ss?.service_name || "Deep Cleaning",
-            branch: br?.branch_name || "Wash My Kicks \u2013 Pasig City",
+            branch: br?.branch_name || "WashMyKicks - Pasig City",
             date: dateStr,
             time: timeStr,
             price: `\u20B1${priceNum.toLocaleString()}`,
@@ -30473,7 +31348,7 @@ ${suffix}`;
         id: `inv-${r.branch_inventory_id}`,
         name: String(r.item_name || "Inventory Item"),
         category: r.category || "Cleaning Chemicals",
-        branch: String(r.branch_name || "Wash My Kicks \u2013 Pasig City"),
+        branch: String(r.branch_name || "WashMyKicks - Pasig City"),
         stock: Number(r.current_stock ?? 0),
         target: Math.max(10, Number(r.reorder_level ?? 10) * 2)
       }));
@@ -30508,7 +31383,7 @@ ${suffix}`;
           name: String(ord.customer || "Customer"),
           email: ord.email,
           role: "CUSTOMER",
-          branch: String(ord.branch || "Wash My Kicks \u2013 Pasig City"),
+          branch: String(ord.branch || "WashMyKicks - Pasig City"),
           active: true
         });
       }
@@ -30522,1681 +31397,74 @@ ${suffix}`;
     };
   }
 
-  // src/lib/excelExport.ts
-  var encoder = new TextEncoder();
-  var CRC_TABLE = (() => {
-    const table = new Uint32Array(256);
-    for (let n = 0; n < 256; n++) {
-      let c = n;
-      for (let k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
-      table[n] = c >>> 0;
-    }
-    return table;
-  })();
-  function crc32(bytes) {
-    let c = 4294967295;
-    for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 255] ^ c >>> 8;
-    return (c ^ 4294967295) >>> 0;
-  }
-  function zipStore(files) {
-    const parts = [];
-    const central = [];
-    let offset = 0;
-    const now = /* @__PURE__ */ new Date();
-    const dosTime = now.getHours() << 11 | now.getMinutes() << 5 | Math.floor(now.getSeconds() / 2);
-    const dosDate = now.getFullYear() - 1980 << 9 | now.getMonth() + 1 << 5 | now.getDate();
-    for (const file of files) {
-      const name = encoder.encode(file.name);
-      const crc = crc32(file.data);
-      const size = file.data.length;
-      const local = new Uint8Array(30 + name.length);
-      const lv = new DataView(local.buffer);
-      lv.setUint32(0, 67324752, true);
-      lv.setUint16(4, 20, true);
-      lv.setUint16(6, 2048, true);
-      lv.setUint16(8, 0, true);
-      lv.setUint16(10, dosTime, true);
-      lv.setUint16(12, dosDate, true);
-      lv.setUint32(14, crc, true);
-      lv.setUint32(18, size, true);
-      lv.setUint32(22, size, true);
-      lv.setUint16(26, name.length, true);
-      lv.setUint16(28, 0, true);
-      local.set(name, 30);
-      parts.push(local, file.data);
-      const cen = new Uint8Array(46 + name.length);
-      const cv = new DataView(cen.buffer);
-      cv.setUint32(0, 33639248, true);
-      cv.setUint16(4, 20, true);
-      cv.setUint16(6, 20, true);
-      cv.setUint16(8, 2048, true);
-      cv.setUint16(10, 0, true);
-      cv.setUint16(12, dosTime, true);
-      cv.setUint16(14, dosDate, true);
-      cv.setUint32(16, crc, true);
-      cv.setUint32(20, size, true);
-      cv.setUint32(24, size, true);
-      cv.setUint16(28, name.length, true);
-      cv.setUint32(42, offset, true);
-      cen.set(name, 46);
-      central.push(cen);
-      offset += local.length + size;
-    }
-    const centralSize = central.reduce((sum, c) => sum + c.length, 0);
-    const end = new Uint8Array(22);
-    const ev = new DataView(end.buffer);
-    ev.setUint32(0, 101010256, true);
-    ev.setUint16(8, files.length, true);
-    ev.setUint16(10, files.length, true);
-    ev.setUint32(12, centralSize, true);
-    ev.setUint32(16, offset, true);
-    const all = [...parts, ...central, end];
-    const out = new Uint8Array(all.reduce((sum, p) => sum + p.length, 0));
-    let pos = 0;
-    for (const p of all) {
-      out.set(p, pos);
-      pos += p.length;
-    }
-    return out;
-  }
-  function escapeXml(value) {
-    return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function columnLetter(index) {
-    let n = index + 1;
-    let letters = "";
-    while (n > 0) {
-      const rem = (n - 1) % 26;
-      letters = String.fromCharCode(65 + rem) + letters;
-      n = Math.floor((n - 1) / 26);
-    }
-    return letters;
-  }
-  function safeSheetName(name, used) {
-    let base = name.replace(/[\[\]:*?/\\]/g, " ").trim().slice(0, 31) || "Sheet";
-    let candidate = base;
-    let i = 2;
-    while (used.has(candidate.toLowerCase())) {
-      const suffix = ` (${i++})`;
-      candidate = base.slice(0, 31 - suffix.length) + suffix;
-    }
-    used.add(candidate.toLowerCase());
-    return candidate;
-  }
-  function cellXml(value, ref, styleId) {
-    const s = styleId ? ` s="${styleId}"` : "";
-    if (value === null || value === void 0 || value === "") return `<c r="${ref}"${s}/>`;
-    if (typeof value === "number" && Number.isFinite(value)) return `<c r="${ref}"${s}><v>${value}</v></c>`;
-    if (typeof value === "boolean") return `<c r="${ref}"${s} t="b"><v>${value ? 1 : 0}</v></c>`;
-    const raw = String(value);
-    const sanitized = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
-    return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${escapeXml(sanitized)}</t></is></c>`;
-  }
-  function sheetXml(sheet) {
-    const allRows = [sheet.headers, ...sheet.rows];
-    const widths = sheet.headers.map(
-      (_, col) => Math.min(
-        60,
-        Math.max(10, ...allRows.map((row) => String(row[col] ?? "").length + 2))
-      )
-    );
-    const cols = widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("");
-    const rows = allRows.map((row, r) => {
-      const cells = sheet.headers.map((_, c) => cellXml(row[c], `${columnLetter(c)}${r + 1}`, r === 0 ? 1 : 0)).join("");
-      return `<row r="${r + 1}">${cells}</row>`;
-    }).join("");
-    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>${rows}</sheetData></worksheet>`;
-  }
-  var STYLES_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF111111"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
-  function buildXlsx(sheets) {
-    const used = /* @__PURE__ */ new Set();
-    const names = sheets.map((s) => safeSheetName(s.name, used));
-    const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + sheets.map(
-      (_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
-    ).join("") + "</Types>";
-    const rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
-    const workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + names.map((n, i) => `<sheet name="${escapeXml(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("") + "</sheets></workbook>";
-    const workbookRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map(
-      (_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`
-    ).join("") + `<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
-    return zipStore([
-      { name: "[Content_Types].xml", data: encoder.encode(contentTypes) },
-      { name: "_rels/.rels", data: encoder.encode(rootRels) },
-      { name: "xl/workbook.xml", data: encoder.encode(workbook) },
-      { name: "xl/_rels/workbook.xml.rels", data: encoder.encode(workbookRels) },
-      { name: "xl/styles.xml", data: encoder.encode(STYLES_XML) },
-      ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: encoder.encode(sheetXml(s)) }))
-    ]);
-  }
-  function downloadExcel(fileName, sheets) {
-    const bytes = buildXlsx(sheets);
-    const blob = new Blob([bytes], {
-      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = fileName.endsWith(".xlsx") ? fileName : `${fileName}.xlsx`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-  }
-  function pesoToNumber(value) {
-    if (typeof value === "number") return value;
-    const n = Number(String(value ?? "").replace(/[^0-9.]/g, ""));
-    return Number.isFinite(n) ? n : 0;
-  }
-  function exportDateStamp(d = /* @__PURE__ */ new Date()) {
-    const pad = (n) => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  }
-
-  // src/components/OperationsModules.tsx
-  var import_react4 = __toESM(require_react(), 1);
-  var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
-  var ANGLE_META = [
-    { key: "left", tabLabel: "LEFT SIDE", setTitle: "Left profile", shortLabel: "Left side" },
-    { key: "right", tabLabel: "RIGHT SIDE", setTitle: "Right profile", shortLabel: "Right side" },
-    { key: "toe", tabLabel: "TOE BOX", setTitle: "Toe box", shortLabel: "Toe box" },
-    { key: "sole", tabLabel: "SOLE", setTitle: "Outsole", shortLabel: "Sole" }
-  ];
-  function isStockPlaceholderPhoto(url) {
-    if (!url) return true;
-    return url.includes("images.unsplash.com");
-  }
-  function sanitizeOrderDocumentation(docs) {
-    const cleanSide = (val) => val && !isStockPlaceholderPhoto(val) ? val : null;
-    return {
-      left: { before: cleanSide(docs?.left?.before), after: cleanSide(docs?.left?.after) },
-      right: { before: cleanSide(docs?.right?.before), after: cleanSide(docs?.right?.after) },
-      toe: { before: cleanSide(docs?.toe?.before), after: cleanSide(docs?.toe?.after) },
-      sole: { before: cleanSide(docs?.sole?.before), after: cleanSide(docs?.sole?.after) }
-    };
-  }
-  function createDefaultDocumentation() {
-    return {
-      left: { before: null, after: null },
-      right: { before: null, after: null },
-      toe: { before: null, after: null },
-      sole: { before: null, after: null }
-    };
-  }
-  var INITIAL_INVENTORY_RECORDS = [];
-  function getInventoryStatus(stock, target) {
-    if (stock <= 0) return "Out of Stock";
-    const ratio = stock / Math.max(target, 1);
-    if (ratio <= 0.3) return "Critical";
-    if (ratio < 0.9) return "Low";
-    return "Healthy";
-  }
-  var SERVICE_STATUS_FLOW = [
-    {
-      canonical: "Pending Assessment",
-      cssClass: "status-pending",
-      bg: "#FDEAEA",
-      text: "#D32F2F",
-      border: "#EF5350",
-      indicator: "\u{1F534}",
-      purpose: "Waiting for assessment by staff.",
-      meaning: "Requires immediate attention.",
-      stageIndex: 0
-    },
-    {
-      canonical: "In Progress",
-      cssClass: "status-progress",
-      bg: "#E3F2FD",
-      text: "#1976D2",
-      border: "#64B5F6",
-      indicator: "\u{1F535}",
-      purpose: "Service is currently being performed.",
-      meaning: "Active service process.",
-      stageIndex: 1
-    },
-    {
-      canonical: "Quality Check",
-      cssClass: "status-qc",
-      bg: "#F3E5F5",
-      text: "#7B1FA2",
-      border: "#BA68C8",
-      indicator: "\u{1F7E3}",
-      purpose: "Service completed and under inspection.",
-      meaning: "Verification stage.",
-      stageIndex: 2
-    },
-    {
-      canonical: "Ready for Pickup",
-      cssClass: "status-ready",
-      bg: "#FFF3E0",
-      text: "#F57C00",
-      border: "#FFB74D",
-      indicator: "\u{1F7E0}",
-      purpose: "Ready for release to customer.",
-      meaning: "Waiting for customer collection.",
-      stageIndex: 3
-    },
-    {
-      canonical: "Completed",
-      cssClass: "status-completed",
-      bg: "#E8F5E9",
-      text: "#2E7D32",
-      border: "#66BB6A",
-      indicator: "\u{1F7E2}",
-      purpose: "Order fully completed.",
-      meaning: "Successfully completed.",
-      stageIndex: 4
-    }
-  ];
-  function getStatusColorMeta(status) {
-    const s = (status || "").trim().toLowerCase();
-    if (s === "completed" || s === "active" || s === "healthy") {
-      return SERVICE_STATUS_FLOW[4];
-    }
-    if (s === "ready for pickup" || s === "ready") {
-      return SERVICE_STATUS_FLOW[3];
-    }
-    if (s === "quality check") {
-      return SERVICE_STATUS_FLOW[2];
-    }
-    if (s === "in progress" || s === "in service") {
-      return SERVICE_STATUS_FLOW[1];
-    }
-    return SERVICE_STATUS_FLOW[0];
-  }
-  function StatusBadge({
-    status,
-    displayLabel
-  }) {
-    const meta = getStatusColorMeta(status);
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-      "span",
-      {
-        className: `wmk-status-badge ${meta.cssClass}`,
-        style: {
-          backgroundColor: meta.bg,
-          color: meta.text,
-          border: `1px solid ${meta.border}`
-        },
-        title: `${meta.canonical}: ${meta.meaning}`,
-        children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: displayLabel || status })
-      }
-    );
-  }
-  function StatusSelect({
-    value,
-    onChange,
-    fullWidth = false
-  }) {
-    const meta = getStatusColorMeta(value);
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-      "select",
-      {
-        className: "wmk-status-select",
-        value: meta.canonical,
-        onChange: (e) => onChange(e.target.value),
-        style: {
-          backgroundColor: meta.bg,
-          color: meta.text,
-          border: `1.5px solid ${meta.border}`,
-          width: fullWidth ? "100%" : void 0,
-          padding: fullWidth ? "12px 14px" : "6px 11px",
-          fontSize: fullWidth ? 13.5 : 12,
-          borderRadius: fullWidth ? 10 : 8
-        },
-        children: SERVICE_STATUS_FLOW.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-          "option",
-          {
-            value: opt.canonical,
-            style: {
-              backgroundColor: opt.bg,
-              color: opt.text,
-              fontWeight: 700
-            },
-            children: opt.canonical
-          },
-          opt.canonical
-        ))
-      }
-    );
-  }
-  function ServiceStatusTimeline({ currentStatus }) {
-    const activeMeta = getStatusColorMeta(currentStatus);
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-timeline-flow", children: SERVICE_STATUS_FLOW.map((step, index) => {
-      const isReached = index <= activeMeta.stageIndex;
-      const isCurrent = index === activeMeta.stageIndex;
-      return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-        "div",
-        {
-          className: "wmk-timeline-step",
-          style: isReached ? {
-            backgroundColor: step.bg,
-            borderColor: step.border,
-            color: step.text,
-            boxShadow: isCurrent ? `0 0 0 2px ${step.border}55` : "none"
-          } : void 0,
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-timeline-step-top", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-              "span",
-              {
-                style: {
-                  fontSize: 10,
-                  fontWeight: 800,
-                  letterSpacing: "0.6px",
-                  textTransform: "uppercase",
-                  color: isReached ? step.text : "#9ca3af"
-                },
-                children: [
-                  "STAGE 0",
-                  index + 1
-                ]
-              }
-            ) }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { style: { color: isReached ? step.text : "#374151" }, children: step.canonical }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { style: { color: isReached ? step.text : "#6b7280" }, children: step.meaning })
-          ]
-        },
-        step.canonical
-      );
-    }) });
-  }
-  function readImageFileAsDataUrl(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result));
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
-  function BeforeAfterDocumentationModule({
-    orders,
-    selectedOrderId,
-    onSelectOrder,
-    onUploadAnglePhoto,
-    onUpdateOrderStatus,
-    onBackToDashboard
-  }) {
-    const [activeAngle, setActiveAngle] = (0, import_react4.useState)("toe");
-    const [replaceMenuAngle, setReplaceMenuAngle] = (0, import_react4.useState)(null);
-    const [pendingUploadTarget, setPendingUploadTarget] = (0, import_react4.useState)(null);
-    const [statusModalOpen, setStatusModalOpen] = (0, import_react4.useState)(false);
-    const fileInputRef = (0, import_react4.useRef)(null);
-    const activeOrder = orders.find((o) => o.id === selectedOrderId) || orders[0];
-    const currentDocs = sanitizeOrderDocumentation(activeOrder?.docs);
-    const activePair = currentDocs[activeAngle];
-    const activeMeta = ANGLE_META.find((a) => a.key === activeAngle) || ANGLE_META[2];
-    const triggerFilePicker = (angle, side) => {
-      setActiveAngle(angle);
-      setPendingUploadTarget({ angle, side });
-      setReplaceMenuAngle(null);
-      if (fileInputRef.current) {
-        fileInputRef.current.value = "";
-        fileInputRef.current.click();
-      }
-    };
-    const handleFileChange = async (e) => {
-      const file = e.target.files?.[0];
-      if (!file || !pendingUploadTarget || !activeOrder) return;
-      const dataUrl = await readImageFileAsDataUrl(file);
-      onUploadAnglePhoto(activeOrder.id, pendingUploadTarget.angle, pendingUploadTarget.side, dataUrl);
-    };
-    const handleDropPhoto = async (e, side) => {
-      e.preventDefault();
-      const file = e.dataTransfer.files?.[0];
-      if (!file || !file.type.startsWith("image/") || !activeOrder) return;
-      const dataUrl = await readImageFileAsDataUrl(file);
-      onUploadAnglePhoto(activeOrder.id, activeAngle, side, dataUrl);
-    };
-    const completedAnglesCount = ANGLE_META.filter(
-      (a) => Boolean(currentDocs[a.key].before) && Boolean(currentDocs[a.key].after)
-    ).length;
-    if (!activeOrder) {
-      return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { children: "Before & After Photos" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dash-panel", style: { padding: 28, textAlign: "center", color: "#6b7280" }, children: "No job orders yet. Once a customer books a drop-off, their pair will appear here." })
-      ] });
-    }
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-        "input",
-        {
-          ref: fileInputRef,
-          type: "file",
-          accept: "image/*",
-          style: { display: "none" },
-          onChange: handleFileChange
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "breadcrumb", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", onClick: onBackToDashboard, children: "Dashboard" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: ">" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Before & after documentation" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 16, flexWrap: "wrap", marginBottom: 22 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "eyebrow", children: "BRANCH OPERATIONS" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { style: { margin: "6px 0 4px" }, children: "Before & after documentation" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: { margin: 0, fontSize: 13, color: "#6b7280" }, children: "Compare, document, and approve completed work across Left Side, Right Side, Toe, and Sole." })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-order-picker-label", style: { fontSize: 11.5, fontWeight: 700, color: "#4b5563" }, children: [
-          "Active Job Order",
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-            "select",
-            {
-              value: activeOrder.id,
-              onChange: (e) => onSelectOrder(e.target.value),
-              style: {
-                display: "block",
-                marginTop: 5,
-                padding: "9px 14px",
-                borderRadius: 10,
-                border: "1px solid #e2e0dc",
-                background: "#fff",
-                fontSize: 12.5,
-                fontWeight: 600,
-                width: "100%",
-                minWidth: "min(250px, 100%)"
-              },
-              children: orders.map((o) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("option", { value: o.id, children: [
-                o.id,
-                " \xB7 ",
-                o.shoe
-              ] }, o.id))
-            }
-          )
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-layout", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-main-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-card-head", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "wmk-order-code", children: activeOrder.id }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { className: "wmk-order-shoe", children: activeOrder.shoe })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StatusBadge, { status: activeOrder.status })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-split-stage", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-              "div",
-              {
-                className: "wmk-split-half",
-                onDragOver: (e) => e.preventDefault(),
-                onDrop: (e) => handleDropPhoto(e, "before"),
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "wmk-corner-tag left", children: [
-                    "BEFORE \xB7 ",
-                    activeMeta.tabLabel
-                  ] }),
-                  activePair.before ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { src: activePair.before, alt: `${activeMeta.setTitle} before` }),
-                    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-                      "button",
-                      {
-                        type: "button",
-                        className: "wmk-photo-hover-btn",
-                        onClick: () => triggerFilePicker(activeAngle, "before"),
-                        children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Upload, { size: 13 }),
-                          " Upload / Replace Before"
-                        ]
-                      }
-                    )
-                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-                    "button",
-                    {
-                      type: "button",
-                      className: "wmk-empty-upload-zone",
-                      onClick: () => triggerFilePicker(activeAngle, "before"),
-                      children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 28 }),
-                        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("b", { children: [
-                          "Upload ",
-                          activeMeta.shortLabel,
-                          " (Before)"
-                        ] }),
-                        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "Click to choose photo or drag & drop" })
-                      ]
-                    }
-                  )
-                ]
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-              "div",
-              {
-                className: "wmk-split-half after-pane",
-                onDragOver: (e) => e.preventDefault(),
-                onDrop: (e) => handleDropPhoto(e, "after"),
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "wmk-corner-tag right", children: [
-                    "AFTER \xB7 ",
-                    activeMeta.tabLabel
-                  ] }),
-                  activePair.after ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { src: activePair.after, alt: `${activeMeta.setTitle} after` }),
-                    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-                      "button",
-                      {
-                        type: "button",
-                        className: "wmk-photo-hover-btn",
-                        onClick: () => triggerFilePicker(activeAngle, "after"),
-                        children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Upload, { size: 13 }),
-                          " Upload / Replace After"
-                        ]
-                      }
-                    )
-                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-                    "button",
-                    {
-                      type: "button",
-                      className: "wmk-empty-upload-zone",
-                      onClick: () => triggerFilePicker(activeAngle, "after"),
-                      children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 28 }),
-                        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("b", { children: [
-                          "Upload ",
-                          activeMeta.shortLabel,
-                          " (After)"
-                        ] }),
-                        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "Click to choose photo from your device" })
-                      ]
-                    }
-                  )
-                ]
-              }
-            )
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-angle-bar", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-angle-tabs", children: ANGLE_META.map((item) => {
-              const isComplete = Boolean(currentDocs[item.key].before && currentDocs[item.key].after);
-              return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-                "button",
-                {
-                  type: "button",
-                  className: `wmk-angle-pill ${activeAngle === item.key ? "active" : ""}`,
-                  onClick: () => setActiveAngle(item.key),
-                  children: [
-                    item.tabLabel,
-                    !isComplete && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "wmk-angle-dot", title: "Photo needed" })
-                  ]
-                },
-                item.key
-              );
-            }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-direct-upload-btns", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-                "button",
-                {
-                  type: "button",
-                  className: "outline",
-                  style: { padding: "7px 12px", fontSize: 11.5 },
-                  onClick: () => triggerFilePicker(activeAngle, "before"),
-                  children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 13 }),
-                    " Upload ",
-                    activeMeta.shortLabel,
-                    " Before"
-                  ]
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-                "button",
-                {
-                  type: "button",
-                  className: "primary",
-                  style: { padding: "7px 12px", fontSize: 11.5 },
-                  onClick: () => triggerFilePicker(activeAngle, "after"),
-                  children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Upload, { size: 13 }),
-                    " Upload ",
-                    activeMeta.shortLabel,
-                    " After"
-                  ]
-                }
-              )
-            ] })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("aside", { className: "wmk-doc-side-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { children: "Documentation set" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-doc-set-list", children: ANGLE_META.map((item) => {
-            const pair = currentDocs[item.key];
-            const hasBefore = Boolean(pair.before);
-            const hasAfter = Boolean(pair.after);
-            const bothDone = hasBefore && hasAfter;
-            const subtitle = bothDone ? "Before & after uploaded" : !hasBefore && !hasAfter ? "Before & after photos needed" : !hasBefore ? "Before photo needed" : "After photo needed";
-            return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-              "div",
-              {
-                className: `wmk-doc-set-row ${activeAngle === item.key ? "focused" : ""}`,
-                onClick: () => setActiveAngle(item.key),
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: `wmk-doc-icon-badge ${bothDone ? "done" : "pending"}`, children: bothDone ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Check, { size: 15 }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 15 }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-row-text", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: item.setTitle }),
-                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: subtitle })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-row-action", onClick: (e) => e.stopPropagation(), children: [
-                    bothDone ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                      "button",
-                      {
-                        type: "button",
-                        className: "wmk-doc-link",
-                        onClick: () => setReplaceMenuAngle(replaceMenuAngle === item.key ? null : item.key),
-                        children: "Replace"
-                      }
-                    ) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                      "button",
-                      {
-                        type: "button",
-                        className: "wmk-doc-link",
-                        onClick: () => triggerFilePicker(item.key, !hasBefore ? "before" : "after"),
-                        children: "Upload"
-                      }
-                    ),
-                    replaceMenuAngle === item.key && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-replace-popover", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                        "button",
-                        {
-                          type: "button",
-                          onClick: () => triggerFilePicker(item.key, "before"),
-                          children: "Upload Before photo"
-                        }
-                      ),
-                      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                        "button",
-                        {
-                          type: "button",
-                          onClick: () => triggerFilePicker(item.key, "after"),
-                          children: "Upload After photo"
-                        }
-                      )
-                    ] })
-                  ] })
-                ]
-              },
-              item.key
-            );
-          }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-set-footer", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("small", { style: { display: "block", textAlign: "center", color: "#9ca3af", fontSize: 11, marginBottom: 10 }, children: [
-              completedAnglesCount,
-              " of 4 shoe angles complete"
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-              "button",
-              {
-                type: "button",
-                className: `wmk-update-svc-btn ${completedAnglesCount === 4 ? "ready" : ""}`,
-                onClick: () => setStatusModalOpen(true),
-                children: "Update service status"
-              }
-            )
-          ] })
-        ] })
-      ] }),
-      statusModalOpen && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-modal-backdrop", onClick: () => setStatusModalOpen(false), children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-modal-card", style: { maxWidth: 420 }, onClick: (e) => e.stopPropagation(), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "eyebrow", children: "DOCUMENTATION APPROVAL" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", onClick: () => setStatusModalOpen(false), children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(X, { size: 18 }) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { style: { fontSize: 20, margin: "8px 0 6px" }, children: "Update service status" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("p", { style: { fontSize: 12.5, color: "#6b7280", marginBottom: 16 }, children: [
-          "Approve documentation for ",
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: activeOrder.id }),
-          " (",
-          activeOrder.shoe,
-          ") and move order forward:"
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: SERVICE_STATUS_FLOW.map((st) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-          "button",
-          {
-            type: "button",
-            style: {
-              justifyContent: "center",
-              padding: "11px 16px",
-              borderRadius: 10,
-              backgroundColor: st.bg,
-              color: st.text,
-              border: `1.5px solid ${st.border}`,
-              fontWeight: 700,
-              fontSize: 12.5,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8
-            },
-            onClick: () => {
-              onUpdateOrderStatus(activeOrder.id, st.canonical);
-              setStatusModalOpen(false);
-            },
-            children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
-              "Mark as ",
-              st.canonical
-            ] })
-          },
-          st.canonical
-        )) })
-      ] }) })
-    ] });
-  }
-  var INTAKE_CONDITIONS = [
-    "Heavy surface stains",
-    "Yellowed midsole",
-    "Strong odor",
-    "Sole separation",
-    "Torn upper",
-    "Faded color",
-    "Damaged laces",
-    "Creasing"
-  ];
-  function parseCustomerShoeFields(order) {
-    if (!order) {
-      return { brand: "", model: "", colorway: "" };
-    }
-    const rawFull = (order.shoe || "").trim();
-    const [mainPartRaw, colorwayPartRaw] = rawFull.split("\xB7").map((s) => s.trim());
-    const colorway = colorwayPartRaw || "";
-    if (order.shoeBrand || order.shoeModel) {
-      return {
-        brand: (order.shoeBrand || "").trim(),
-        model: (order.shoeModel || mainPartRaw).trim(),
-        colorway
-      };
-    }
-    if (!mainPartRaw) {
-      return { brand: "", model: "", colorway };
-    }
-    const multiWordBrands = [
-      "Air Jordan",
-      "New Balance",
-      "Under Armour",
-      "On Running",
-      "Onitsuka Tiger",
-      "Alexander McQueen",
-      "Common Projects",
-      "Golden Goose",
-      "Louis Vuitton"
-    ];
-    for (const mb of multiWordBrands) {
-      if (mainPartRaw.toLowerCase().startsWith(mb.toLowerCase())) {
-        const rest = mainPartRaw.slice(mb.length).trim();
-        return {
-          brand: mb,
-          model: rest || mb,
-          colorway
-        };
-      }
-    }
-    const tokens = mainPartRaw.split(/\s+/);
-    if (tokens.length === 1) {
-      return {
-        brand: tokens[0],
-        model: tokens[0],
-        colorway
-      };
-    }
-    return {
-      brand: tokens[0],
-      model: tokens.slice(1).join(" "),
-      colorway
-    };
-  }
-  function StaffShoeAssessmentModule({
-    orders,
-    selectedOrderId,
-    onSelectOrder,
-    onCompleteAssessment,
-    onSaveDraft,
-    onUploadIntakePhoto
-  }) {
-    const activeOrder = orders.find((o) => o.id === selectedOrderId) || orders[0];
-    const initialParsed = parseCustomerShoeFields(activeOrder);
-    const [brand, setBrand] = (0, import_react4.useState)(initialParsed.brand);
-    const [model, setModel] = (0, import_react4.useState)(initialParsed.model);
-    const [material, setMaterial] = (0, import_react4.useState)("");
-    const [colorway, setColorway] = (0, import_react4.useState)(initialParsed.colorway);
-    const [checked, setChecked] = (0, import_react4.useState)([]);
-    const [damageNotes, setDamageNotes] = (0, import_react4.useState)("");
-    (0, import_react4.useEffect)(() => {
-      const parsed = parseCustomerShoeFields(activeOrder);
-      setBrand(parsed.brand);
-      setModel(parsed.model);
-      setColorway(parsed.colorway);
-    }, [activeOrder?.id, activeOrder?.shoe, activeOrder?.shoeBrand, activeOrder?.shoeModel]);
-    const angleInputRef = (0, import_react4.useRef)(null);
-    const soleInputRef = (0, import_react4.useRef)(null);
-    const toggleItem = (item) => {
-      setChecked((prev) => prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]);
-    };
-    const sanitizedDocs = sanitizeOrderDocumentation(activeOrder?.docs);
-    const previewPhoto = sanitizedDocs.left.before || sanitizedDocs.sole.before || null;
-    const recommended = checked.includes("Sole separation") || checked.includes("Torn upper") ? { service: "Shoe Repair + Deep Clean", total: "\u20B11,450", days: "5\u201310 days" } : checked.includes("Yellowed midsole") || checked.includes("Faded color") ? { service: "Restoration + Deep Clean", total: "\u20B11,850", days: "7\u201310 days" } : { service: "Deep Cleaning", total: "\u20B1650", days: "3\u20135 days" };
-    if (!activeOrder) {
-      return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { children: "Shoe Assessment" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dash-panel", style: { padding: 28, textAlign: "center", color: "#6b7280" }, children: "No job orders yet. Once a customer books a drop-off, their pair will appear here for intake inspection." })
-      ] });
-    }
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-        "input",
-        {
-          ref: angleInputRef,
-          type: "file",
-          accept: "image/*",
-          style: { display: "none" },
-          onChange: async (e) => {
-            const f = e.target.files?.[0];
-            if (!f || !activeOrder) return;
-            const url = await readImageFileAsDataUrl(f);
-            onUploadIntakePhoto(activeOrder.id, "left", url);
-          }
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-        "input",
-        {
-          ref: soleInputRef,
-          type: "file",
-          accept: "image/*",
-          style: { display: "none" },
-          onChange: async (e) => {
-            const f = e.target.files?.[0];
-            if (!f || !activeOrder) return;
-            const url = await readImageFileAsDataUrl(f);
-            onUploadIntakePhoto(activeOrder.id, "sole", url);
-          }
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap", marginBottom: 22 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "eyebrow", children: "BRANCH OPERATIONS" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { style: { margin: "6px 0 4px" }, children: "Shoe assessment" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("p", { style: { margin: 0, fontSize: 13, color: "#6b7280" }, children: [
-            activeOrder.id,
-            " \xB7 ",
-            activeOrder.customer
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-            "select",
-            {
-              value: activeOrder.id,
-              onChange: (e) => onSelectOrder(e.target.value),
-              style: {
-                padding: "8px 12px",
-                borderRadius: 9,
-                border: "1px solid #e2e0dc",
-                background: "#fff",
-                fontSize: 12,
-                fontWeight: 600,
-                maxWidth: "100%"
-              },
-              children: orders.map((o) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("option", { value: o.id, children: [
-                o.id,
-                " \xB7 ",
-                o.customer
-              ] }, o.id))
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StatusBadge, { status: activeOrder.status })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-assess-layout", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-          "form",
-          {
-            className: "wmk-doc-main-card",
-            onSubmit: (e) => {
-              e.preventDefault();
-              const cleanBrand = brand.trim();
-              const cleanModel = model.trim();
-              const cleanColorway = colorway.trim();
-              const baseShoe = [cleanBrand, cleanModel].filter(Boolean).join(" ") || activeOrder.shoe;
-              const fullShoeLabel = cleanColorway ? `${baseShoe} \xB7 ${cleanColorway}` : baseShoe;
-              onCompleteAssessment(
-                activeOrder.id,
-                damageNotes,
-                checked,
-                fullShoeLabel,
-                cleanBrand,
-                cleanModel
-              );
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-step-heading", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "wmk-step-num-box", children: "01" }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { children: "Shoe information" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "Identify the pair and primary materials." })
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wizard-grid-2", style: { marginBottom: 26 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", children: [
-                  "Shoe brand",
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: brand, onChange: (e) => setBrand(e.target.value) })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", children: [
-                  "Model",
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: model, onChange: (e) => setModel(e.target.value) })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", children: [
-                  "Primary material",
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: material, onChange: (e) => setMaterial(e.target.value) })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", children: [
-                  "Colorway",
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: colorway, onChange: (e) => setColorway(e.target.value) })
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-step-heading", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "wmk-step-num-box", children: "02" }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { children: "Condition checklist" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "Select all conditions observed during intake." })
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wizard-grid-2", style: { marginBottom: 22 }, children: INTAKE_CONDITIONS.map((cond) => {
-                const isChecked = checked.includes(cond);
-                return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-                  "button",
-                  {
-                    type: "button",
-                    className: `wmk-check-tile ${isChecked ? "checked" : ""}`,
-                    onClick: () => toggleItem(cond),
-                    children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: `wmk-checkbox-sq ${isChecked ? "checked" : ""}`, children: isChecked && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Check, { size: 12 }) }),
-                      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: cond })
-                    ]
-                  },
-                  cond
-                );
-              }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", children: [
-                "Damage notes",
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                  "input",
-                  {
-                    value: damageNotes,
-                    onChange: (e) => setDamageNotes(e.target.value),
-                    placeholder: "Log mesh dirt, midsole oxidation, creasing, or structural notes..."
-                  }
-                )
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "flex-end", gap: 10, flexWrap: "wrap", marginTop: 22 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                  "button",
-                  {
-                    type: "button",
-                    className: "outline",
-                    onClick: () => {
-                      const cleanBrand = brand.trim();
-                      const cleanModel = model.trim();
-                      const cleanColorway = colorway.trim();
-                      const baseShoe = [cleanBrand, cleanModel].filter(Boolean).join(" ") || activeOrder.shoe;
-                      const fullShoeLabel = cleanColorway ? `${baseShoe} \xB7 ${cleanColorway}` : baseShoe;
-                      onSaveDraft(`Draft saved for ${activeOrder.id} (${fullShoeLabel}).`, {
-                        orderId: activeOrder.id,
-                        shoeLabel: fullShoeLabel,
-                        shoeBrand: cleanBrand,
-                        shoeModel: cleanModel,
-                        notes: damageNotes,
-                        conditions: checked
-                      });
-                    },
-                    children: "Save draft"
-                  }
-                ),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "submit", className: "primary", children: "Complete assessment" })
-              ] })
-            ]
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("aside", { className: "wmk-doc-side-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { style: { fontSize: 12.5, display: "block", marginBottom: 10 }, children: "Intake photos" }),
-          previewPhoto ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-            "img",
-            {
-              src: previewPhoto,
-              alt: "Intake sneaker preview",
-              style: { width: "100%", height: 195, objectFit: "cover", borderRadius: 12, marginBottom: 12 }
-            }
-          ) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-            "div",
-            {
-              style: {
-                width: "100%",
-                height: 195,
-                borderRadius: 12,
-                marginBottom: 12,
-                border: "1.5px dashed #d1d5db",
-                background: "#f9fafb",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 6,
-                padding: 16,
-                textAlign: "center",
-                color: "#6b7280"
-              },
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 24, color: "#9ca3af" }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { style: { fontSize: 12.5, color: "#374151" }, children: "No photo uploaded yet" }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { style: { fontSize: 11.5 }, children: "Use the buttons below to upload the actual pair at drop-off." })
-              ]
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wizard-grid-2", style: { gap: 10, marginBottom: 16 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-              "button",
-              {
-                type: "button",
-                className: "wmk-upload-tile-sm",
-                onClick: () => angleInputRef.current?.click(),
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 16 }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Add angle" })
-                ]
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-              "button",
-              {
-                type: "button",
-                className: "wmk-upload-tile-sm",
-                onClick: () => soleInputRef.current?.click(),
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Camera, { size: 16 }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Add sole" })
-                ]
-              }
-            )
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-dark-quote-card", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "wmk-dark-eyebrow", children: "RECOMMENDED SERVICE" }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: recommended.service }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-dark-row", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Estimated total" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: recommended.total })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-dark-row", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Turnaround" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: recommended.days })
-            ] })
-          ] })
-        ] })
-      ] })
-    ] });
-  }
-  function StaffAssignedServicesModule({
-    orders,
-    selectedOrderId,
-    onSelectOrder,
-    onSaveStatus,
-    onOpenDocumentation,
-    onBackToDashboard
-  }) {
-    const activeOrder = orders.find((o) => o.id === selectedOrderId) || orders[0];
-    const [statusChoice, setStatusChoice] = (0, import_react4.useState)(activeOrder?.status || "In Progress");
-    if (!activeOrder) {
-      return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "eyebrow", children: "BRANCH OPERATIONS" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { children: "Assigned services" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dash-panel", style: { padding: 28, textAlign: "center", color: "#6b7280" }, children: "No live job orders in Supabase yet. Once a customer books an appointment, it will appear here automatically." })
-      ] });
-    }
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "breadcrumb", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", onClick: onBackToDashboard, children: "Dashboard" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: ">" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Assigned services" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "eyebrow", children: "BRANCH OPERATIONS" }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { style: { margin: "6px 0 4px" }, children: "Assigned services" }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: { marginBottom: 24 }, children: "Update progress for work assigned to you." }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-assess-layout", style: { marginBottom: 20 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-main-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-doc-card-head", style: { marginBottom: 18 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "wmk-order-code", children: activeOrder.id }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { className: "wmk-order-shoe", children: activeOrder.shoe }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("p", { style: { margin: "4px 0 0", fontSize: 12.5, color: "#6b7280" }, children: [
-                "Customer: ",
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: activeOrder.customer }),
-                " \xB7 Service: ",
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: activeOrder.service }),
-                " \xB7 Branch: ",
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: activeOrder.branch })
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StatusBadge, { status: activeOrder.status })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", style: { marginBottom: 20 }, children: [
-            "Update service progress",
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: { marginTop: 8 }, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-              StatusSelect,
-              {
-                value: statusChoice,
-                onChange: (next) => setStatusChoice(next),
-                fullWidth: true
-              }
-            ) })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", gap: 12, flexWrap: "wrap" }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-              "button",
-              {
-                type: "button",
-                className: "primary",
-                onClick: () => onSaveStatus(activeOrder.id, statusChoice),
-                children: "Save Status"
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-              "button",
-              {
-                type: "button",
-                className: "outline",
-                onClick: () => onOpenDocumentation(activeOrder.id),
-                children: "Open Documentation"
-              }
-            )
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("aside", { className: "wmk-doc-side-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { style: { marginBottom: 18 }, children: "Active queue breakdown" }),
-          [
-            ["Cleaning", orders.filter((o) => o.service.toLowerCase().includes("clean")).length],
-            ["Restoration", orders.filter((o) => o.service.toLowerCase().includes("restor")).length],
-            ["Repair & Protection", orders.filter((o) => !o.service.toLowerCase().includes("clean") && !o.service.toLowerCase().includes("restor")).length]
-          ].map(([label, count]) => {
-            const pct = orders.length > 0 ? Math.round(Number(count) / orders.length * 100) : 0;
-            return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-workload-row", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: label }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-workload-bar", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: { width: `${pct}%` } }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("b", { children: [
-                count,
-                " pairs"
-              ] })
-            ] }, String(label));
-          })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("table", { className: "data-table", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("tr", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Job Order" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Customer" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Sneaker Pair" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Service" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Branch" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Status" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Action" })
-        ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("tbody", { children: orders.map((o) => {
-          const isCurrent = o.id === activeOrder.id;
-          return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("tr", { style: isCurrent ? { background: "#fef2f2" } : void 0, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: o.id }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: o.customer }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: o.shoe }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: o.service }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: o.branch }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StatusBadge, { status: o.status }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-              "button",
-              {
-                type: "button",
-                className: "confirm-change",
-                style: isCurrent ? { fontWeight: 800, textDecoration: "underline" } : void 0,
-                onClick: () => {
-                  onSelectOrder(o.id);
-                  setStatusChoice(o.status);
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                },
-                children: isCurrent ? "Selected \u2713" : "Select / Update"
-              }
-            ) })
-          ] }, o.id);
-        }) })
-      ] }) })
-    ] });
-  }
-  function InventoryManagementModule({
-    roleLabel,
-    branches,
-    defaultBranch,
-    inventory,
-    setInventory,
-    onBackToDashboard,
-    onNotify
-  }) {
-    const [search, setSearch] = (0, import_react4.useState)("");
-    const [categoryFilter, setCategoryFilter] = (0, import_react4.useState)("All categories");
-    const [branchFilter, setBranchFilter] = (0, import_react4.useState)("All branches");
-    const [onlyLowAlerts, setOnlyLowAlerts] = (0, import_react4.useState)(false);
-    const [modalMode, setModalMode] = (0, import_react4.useState)(null);
-    const [modalItemName, setModalItemName] = (0, import_react4.useState)("Premium Cleaner 1L");
-    const [modalCategory, setModalCategory] = (0, import_react4.useState)("Cleaning Chemicals");
-    const [modalBranch, setModalBranch] = (0, import_react4.useState)(defaultBranch || branches[0]);
-    const [modalDestBranch, setModalDestBranch] = (0, import_react4.useState)(branches[1] || branches[0]);
-    const [modalQty, setModalQty] = (0, import_react4.useState)(5);
-    const categories = [
-      "Cleaning Chemicals",
-      "Shoe Protectors",
-      "Brushes",
-      "Packaging Materials",
-      "Restoration Supplies"
-    ];
-    const uniqueItemNames = Array.from(new Set(inventory.map((i) => i.name)));
-    const totalSkus = inventory.length;
-    const lowAlertsCount = inventory.filter((i) => {
-      const st = getInventoryStatus(i.stock, i.target);
-      return st === "Low" || st === "Critical";
-    }).length;
-    const outOfStockCount = inventory.filter((i) => i.stock <= 0).length;
-    const healthyCount = Math.max(0, totalSkus - lowAlertsCount - outOfStockCount);
-    const filtered = inventory.filter((item) => {
-      const matchesSearch = !search.trim() || item.name.toLowerCase().includes(search.toLowerCase()) || item.category.toLowerCase().includes(search.toLowerCase()) || item.branch.toLowerCase().includes(search.toLowerCase());
-      const matchesCat = categoryFilter === "All categories" || item.category === categoryFilter;
-      const matchesBranch = branchFilter === "All branches" || item.branch === branchFilter;
-      const st = getInventoryStatus(item.stock, item.target);
-      const matchesAlert = !onlyLowAlerts || st !== "Healthy";
-      return matchesSearch && matchesCat && matchesBranch && matchesAlert;
-    });
-    const openModal = (mode, preset) => {
-      setModalMode(mode);
-      if (preset) {
-        setModalItemName(preset.name);
-        setModalBranch(preset.branch);
-        if (preset.category) setModalCategory(preset.category);
-        setModalQty(preset.qty ?? 5);
-      } else {
-        setModalQty(5);
-      }
-    };
-    const handleConfirmModal = (e) => {
-      e.preventDefault();
-      const qty = Math.max(1, Number(modalQty) || 1);
-      if (modalMode === "reduce") {
-        setInventory(
-          (prev) => prev.map(
-            (item) => item.name === modalItemName && item.branch === modalBranch ? { ...item, stock: Math.max(0, item.stock - qty) } : item
-          )
-        );
-        onNotify(`Reduced ${modalItemName} by ${qty} units at ${modalBranch}.`);
-      } else if (modalMode === "add") {
-        setInventory((prev) => {
-          const exists = prev.find((i) => i.name === modalItemName && i.branch === modalBranch);
-          if (exists) {
-            return prev.map(
-              (i) => i.id === exists.id ? { ...i, stock: i.stock + qty } : i
-            );
-          }
-          return [
-            {
-              id: `inv-${Date.now()}`,
-              name: modalItemName,
-              category: modalCategory,
-              branch: modalBranch,
-              stock: qty,
-              target: Math.max(25, qty * 2)
-            },
-            ...prev
-          ];
-        });
-        onNotify(`Added +${qty} units of ${modalItemName} to ${modalBranch}.`);
-      } else if (modalMode === "update") {
-        setInventory(
-          (prev) => prev.map(
-            (item) => item.name === modalItemName && item.branch === modalBranch ? { ...item, stock: Math.max(0, qty) } : item
-          )
-        );
-        onNotify(`Updated ${modalItemName} stock to ${qty} units at ${modalBranch}.`);
-      } else if (modalMode === "transfer") {
-        setInventory((prev) => {
-          const updated = prev.map(
-            (item) => item.name === modalItemName && item.branch === modalBranch ? { ...item, stock: Math.max(0, item.stock - qty) } : item
-          );
-          const destMatch = updated.find(
-            (i) => i.name === modalItemName && i.branch === modalDestBranch
-          );
-          if (destMatch) {
-            return updated.map(
-              (i) => i.id === destMatch.id ? { ...i, stock: i.stock + qty } : i
-            );
-          }
-          const src = prev.find((i) => i.name === modalItemName);
-          return [
-            ...updated,
-            {
-              id: `inv-${Date.now()}`,
-              name: modalItemName,
-              category: src?.category || "Cleaning Chemicals",
-              branch: modalDestBranch,
-              stock: qty,
-              target: src?.target || 30
-            }
-          ];
-        });
-        onNotify(`Transferred ${qty} units of ${modalItemName} from ${modalBranch} to ${modalDestBranch}.`);
-      }
-      setModalMode(null);
-    };
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "breadcrumb", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", onClick: onBackToDashboard, children: "Dashboard" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: ">" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Inventory management" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 24 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "eyebrow", children: roleLabel === "STAFF" ? "BRANCH OPERATIONS" : "ADMINISTRATION" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { style: { margin: "6px 0 4px" }, children: "Inventory management" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: { margin: 0, fontSize: 13, color: "#6b7280" }, children: "Stock visibility across Pasig (Flagship), San Juan, Quezon City, Pateros, Montalban, Morong, and Bacoor." })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-            "button",
-            {
-              type: "button",
-              className: "outline",
-              style: { padding: "12px 16px", borderRadius: 10, display: "inline-flex", alignItems: "center", gap: 6 },
-              onClick: () => {
-                const fileName = `WashMyKicks_Inventory_${exportDateStamp()}.xlsx`;
-                downloadExcel(fileName, [
-                  {
-                    name: "Branch Inventory",
-                    headers: ["Item ID", "Item Name", "Category", "Branch", "Current Stock", "Target Level", "Status"],
-                    rows: filtered.map((item) => [
-                      item.id,
-                      item.name,
-                      item.category,
-                      item.branch,
-                      item.stock,
-                      item.target,
-                      getInventoryStatus(item.stock, item.target)
-                    ])
-                  }
-                ]);
-                onNotify(`Exported ${filtered.length} inventory rows to ${fileName}.`);
-              },
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Download, { size: 15 }),
-                " Export Excel (.xlsx)"
-              ]
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-            "button",
-            {
-              type: "button",
-              className: "primary",
-              style: { padding: "12px 20px", borderRadius: 10 },
-              onClick: () => openModal("add"),
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Plus, { size: 16 }),
-                " Add stock"
-              ]
-            }
-          )
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-kpi-grid", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "wmk-inv-kpi-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Package, { size: 18 }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Total SKUs" }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: totalSkus }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "5 categories" })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "wmk-inv-kpi-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-inv-kpi-icon green", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Check, { size: 18 }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Healthy stock" }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: healthyCount }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("small", { children: [
-              totalSkus === 0 ? 0 : Math.round(healthyCount / totalSkus * 100),
-              "% of inventory"
-            ] })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "wmk-inv-kpi-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-inv-kpi-icon red", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Bell, { size: 18 }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Low stock alerts" }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: lowAlertsCount }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "Needs attention" })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("article", { className: "wmk-inv-kpi-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ShieldAlert, { size: 18 }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "Out of stock" }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: outOfStockCount }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("small", { children: "Reorder immediately" })
-          ] })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-filter-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-search", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Search, { size: 15 }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-            "input",
-            {
-              value: search,
-              onChange: (e) => setSearch(e.target.value),
-              placeholder: "Search inventory"
-            }
-          )
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("select", { value: categoryFilter, onChange: (e) => setCategoryFilter(e.target.value), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "All categories", children: "All categories" }),
-          categories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: c, children: c }, c))
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("select", { value: branchFilter, onChange: (e) => setBranchFilter(e.target.value), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "All branches", children: "All branches" }),
-          branches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: b, children: b }, b))
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-list-card", children: [
-        filtered.map((item) => {
-          const status = getInventoryStatus(item.stock, item.target);
-          const pct = Math.min(100, Math.round(item.stock / Math.max(item.target, 1) * 100));
-          const badgeClass = status === "Healthy" ? "green" : status === "Low" ? "amber" : "red";
-          return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-item-left", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-inv-box-icon", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Package, { size: 16 }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: item.name }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("small", { children: [
-                  item.category,
-                  " \xB7 ",
-                  item.branch.replace("Wash My Kicks \u2013 ", "")
-                ] })
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-item-right", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-inv-progress", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: { width: `${pct}%` } }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "wmk-inv-units", children: [
-                item.stock,
-                " / ",
-                item.target,
-                " units"
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: `status-pill ${badgeClass}`, children: status }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "button",
-                {
-                  type: "button",
-                  className: "wmk-doc-link",
-                  onClick: () => openModal("update", {
-                    name: item.name,
-                    branch: item.branch,
-                    category: item.category,
-                    qty: item.stock
-                  }),
-                  children: "Update"
-                }
-              )
-            ] })
-          ] }, item.id);
-        }),
-        filtered.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: { padding: 28, textAlign: "center", color: "#6b7280", fontSize: 13 }, children: "No inventory items match the selected filter." }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "wmk-inv-footer-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: "outline", onClick: () => openModal("reduce"), children: "Reduce stock" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: "outline", onClick: () => openModal("transfer"), children: "Transfer stock" }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-            "button",
-            {
-              type: "button",
-              className: onlyLowAlerts ? "primary" : "outline",
-              onClick: () => setOnlyLowAlerts(!onlyLowAlerts),
-              children: onlyLowAlerts ? "Showing low-stock alerts (Show all)" : "View low-stock alerts"
-            }
-          )
-        ] })
-      ] }),
-      modalMode && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "wmk-modal-backdrop", onClick: () => setModalMode(null), children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-        "form",
-        {
-          className: "wmk-modal-card",
-          style: { maxWidth: 460 },
-          onClick: (e) => e.stopPropagation(),
-          onSubmit: handleConfirmModal,
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start" }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "eyebrow", children: "INVENTORY ACTION" }),
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { style: { fontSize: 20, margin: "4px 0 14px" }, children: modalMode === "reduce" ? "Reduce stock" : modalMode === "add" ? "Add stock" : modalMode === "transfer" ? "Transfer stock" : "Update stock count" })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "button",
-                {
-                  type: "button",
-                  onClick: () => setModalMode(null),
-                  style: {
-                    width: 32,
-                    height: 32,
-                    borderRadius: "50%",
-                    background: "#f3f4f6",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center"
-                  },
-                  children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(X, { size: 16 })
-                }
-              )
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", style: { marginBottom: 14 }, children: [
-              "Inventory item",
-              modalMode === "add" ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "input",
-                {
-                  list: "wmk-sku-suggestions",
-                  required: true,
-                  value: modalItemName,
-                  onChange: (e) => setModalItemName(e.target.value),
-                  placeholder: "Select or type SKU name..."
-                }
-              ) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "select",
-                {
-                  value: modalItemName,
-                  onChange: (e) => setModalItemName(e.target.value),
-                  children: uniqueItemNames.map((n) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: n, children: n }, n))
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("datalist", { id: "wmk-sku-suggestions", children: uniqueItemNames.map((n) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: n }, n)) })
-            ] }),
-            modalMode === "add" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", style: { marginBottom: 14 }, children: [
-              "Category",
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "select",
-                {
-                  value: modalCategory,
-                  onChange: (e) => setModalCategory(e.target.value),
-                  children: categories.map((c) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: c, children: c }, c))
-                }
-              )
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", style: { marginBottom: 14 }, children: [
-              modalMode === "transfer" ? "Source branch" : "Branch",
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("select", { value: modalBranch, onChange: (e) => setModalBranch(e.target.value), children: branches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: b, children: b }, b)) })
-            ] }),
-            modalMode === "transfer" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", style: { marginBottom: 14 }, children: [
-              "Destination branch",
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "select",
-                {
-                  value: modalDestBranch,
-                  onChange: (e) => setModalDestBranch(e.target.value),
-                  children: branches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: b, children: b }, b))
-                }
-              )
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "wmk-field-label", style: { marginBottom: 22 }, children: [
-              modalMode === "update" ? "New unit count" : "Quantity",
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "input",
-                {
-                  type: "number",
-                  min: 0,
-                  required: true,
-                  value: modalQty,
-                  onChange: (e) => setModalQty(Number(e.target.value))
-                }
-              )
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 14 }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "button",
-                {
-                  type: "button",
-                  style: { fontWeight: 700, fontSize: 13, color: "#374151", padding: "10px 14px" },
-                  onClick: () => setModalMode(null),
-                  children: "Cancel"
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "submit", className: "primary", style: { padding: "12px 20px", borderRadius: 10 }, children: modalMode === "reduce" ? "Confirm reduce" : modalMode === "add" ? "Confirm add" : modalMode === "transfer" ? "Confirm transfer" : "Save stock" })
-            ] })
-          ]
-        }
-      ) })
-    ] });
-  }
-
-  // src/main.tsx
-  var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
+  // src/data/catalog.ts
   var services = [
-    { id: "01", title: "Basic Cleaning", copy: "Exterior clean, midsole care, and freshening.", price: "\u20B1350", numericPrice: 350, duration: "2\u20133 days", archived: false },
-    { id: "02", title: "Deep Cleaning", copy: "Full upper, sole, insole, and lace deep clean.", price: "\u20B1650", numericPrice: 650, duration: "3\u20135 days", archived: false },
-    { id: "03", title: "Restoration", copy: "Color revival, de-yellowing, and repainting.", price: "From \u20B11,200", numericPrice: 1200, duration: "7\u201314 days", archived: false },
-    { id: "04", title: "Shoe Repair", copy: "Sole reglue, stitching, and damage repair.", price: "From \u20B1800", numericPrice: 800, duration: "5\u201310 days", archived: false },
+    { id: "01", title: "Basic Cleaning", copy: "Exterior clean, midsole care, and freshening.", price: "\u20B1350", numericPrice: 350, duration: "2-3 days", archived: false },
+    { id: "02", title: "Deep Cleaning", copy: "Full upper, sole, insole, and lace deep clean.", price: "\u20B1650", numericPrice: 650, duration: "3-5 days", archived: false },
+    { id: "03", title: "Restoration", copy: "Color revival, de-yellowing, and repainting.", price: "From \u20B11,200", numericPrice: 1200, duration: "7-14 days", archived: false },
+    { id: "04", title: "Shoe Repair", copy: "Sole reglue, stitching, and damage repair.", price: "From \u20B1800", numericPrice: 800, duration: "5-10 days", archived: false },
     { id: "05", title: "Shoe Protection", copy: "Water and stain-repellent premium coating.", price: "\u20B1280", numericPrice: 280, duration: "1 day", archived: false }
   ];
   var staffBranches = [
-    "Wash My Kicks \u2013 Pasig City",
-    "Wash My Kicks \u2013 San Juan City",
-    "Wash My Kicks \u2013 Quezon City",
-    "Wash My Kicks \u2013 Pateros",
-    "Wash My Kicks \u2013 Montalban Rizal",
-    "Wash My Kicks \u2013 Morong Rizal",
-    "Wash My Kicks \u2013 Bacoor Cavite"
+    "WashMyKicks - Pasig City",
+    "WashMyKicks - San Juan City",
+    "WashMyKicks - Quezon City",
+    "WashMyKicks - Pateros",
+    "WashMyKicks - Montalban, Rizal",
+    "WashMyKicks - Morong, Rizal",
+    "WashMyKicks - Bacoor, Cavite"
   ];
   var wizardBranches = [
-    { id: 1, name: "Wash My Kicks \u2013 Pasig City", address: "West Capitol Dr., Brgy. Kapitolyo, Pasig City (Flagship Store)", comingSoon: false },
-    { id: 2, name: "Wash My Kicks \u2013 San Juan City", address: "300 Col. Bonny Serrano Ave., San Juan City", comingSoon: false },
-    { id: 3, name: "Wash My Kicks \u2013 Quezon City", address: "Tomas Morato Ave. cor. Scout Lozano, Quezon City", comingSoon: false },
-    { id: 4, name: "Wash My Kicks \u2013 Pateros", address: "402 G. De Borja St., Brgy. Aguho, Pateros", comingSoon: false },
-    { id: 5, name: "Wash My Kicks \u2013 Montalban, Rizal", address: "E. Rodriguez Hwy, Montalban, Rizal", comingSoon: false },
-    { id: 6, name: "Wash My Kicks \u2013 Morong, Rizal", address: "2nd Floor A5R Commercial Space Rental, Manila East Road, Morong, Rizal", comingSoon: false },
-    { id: 7, name: "Wash My Kicks \u2013 Bacoor, Cavite", address: "Cerritos Trails Molino 3, Bacoor, Cavite", comingSoon: false },
-    { id: 8, name: "Wash My Kicks \u2013 8th Branch", address: "Location to be announced", comingSoon: true }
+    { id: 1, name: "WashMyKicks - Pasig City", address: "West Capitol Dr., Brgy. Kapitolyo, Pasig City (Flagship Store)" },
+    { id: 2, name: "WashMyKicks - San Juan City", address: "300 Col. Bonny Serrano Ave., San Juan City" },
+    { id: 3, name: "WashMyKicks - Quezon City", address: "Tomas Morato Ave. cor. Scout Lozano, Quezon City" },
+    { id: 4, name: "WashMyKicks - Pateros", address: "402 G. De Borja St., Brgy. Aguho, Pateros" },
+    { id: 5, name: "WashMyKicks - Montalban, Rizal", address: "E. Rodriguez Hwy, Montalban, Rizal" },
+    { id: 6, name: "WashMyKicks - Morong, Rizal", address: "2nd Floor A5R Commercial Space Rental, Manila East Road, Morong, Rizal" },
+    { id: 7, name: "WashMyKicks - Bacoor, Cavite", address: "Cerritos Trails Molino 3, Bacoor, Cavite" }
   ];
   var initialOrders = [];
+  var initialReviews = [
+    {
+      id: "r1",
+      author: "Angela M.",
+      service: "Restoration",
+      branch: "WashMyKicks - San Juan City",
+      rating: 5,
+      quote: "Brought in my beat-up white AF1s at San Juan. Midsoles came back clean and the smell is gone.",
+      date: "March 18, 2026"
+    },
+    {
+      id: "r2",
+      author: "Jiro R.",
+      service: "Deep Cleaning",
+      branch: "WashMyKicks - Quezon City",
+      rating: 5,
+      quote: "Got before-and-after photos of my Dunk Lows before pickup at Tomas Morato. Worth the \u20B1650.",
+      date: "March 15, 2026"
+    },
+    {
+      id: "r3",
+      author: "Kaye S.",
+      service: "Shoe Repair",
+      branch: "WashMyKicks - Pasig City",
+      rating: 5,
+      quote: "Sole reglue on my Jordan 4s held up through three runs already. Quick turnaround at Pasig.",
+      date: "March 11, 2026"
+    }
+  ];
   var CUSTOMER_PREFS_STORAGE_KEY = "wmk-customer-prefs-v1";
+  var BRANCH_PREFIX_RE = /^wash\s*my\s*kicks\s*[\u2013-]\s*/i;
+  function formatBranchShortName(name) {
+    return String(name || "").replace(BRANCH_PREFIX_RE, "").trim();
+  }
+  function sameBranch(a, b) {
+    const norm = (value) => formatBranchShortName(value || "").replace(/,/g, "").toLowerCase();
+    const left = norm(a);
+    const right = norm(b);
+    if (!left || !right) return false;
+    return left === right;
+  }
   function loadCustomerProfilePrefs(email) {
     const key = (email || "").trim().toLowerCase();
     if (!key) return null;
@@ -32218,11 +31486,9 @@ ${suffix}`;
     }
   }
   function findBranchIdByName(branchName) {
-    const norm = (s) => s.replace(/,/g, "").trim().toLowerCase();
-    const target = norm(branchName || "");
-    if (!target) return 1;
-    const match = wizardBranches.find((b) => norm(b.name) === target || norm(b.name).includes(target) || target.includes(norm(b.name.replace("Wash My Kicks \u2013 ", ""))));
-    return match && !match.comingSoon ? match.id : 1;
+    if (!branchName) return 1;
+    const match = wizardBranches.find((b) => sameBranch(b.name, branchName));
+    return match ? match.id : 1;
   }
   async function applyOrderStatusUpdate({
     id,
@@ -32266,2814 +31532,43 @@ ${suffix}`;
     });
     if (nextStatus === "Ready for Pickup") {
       if (res.emailSent && res.sentTo) {
-        showToast(`Order ${id} is Ready for Pickup \u2014 email sent to ${res.sentTo} (${targetOrder?.branch}).`);
+        showToast(`Order ${id} is Ready for Pickup. Email sent to ${res.sentTo} (${formatBranchShortName(targetOrder?.branch || "") || "branch"}).`);
       } else if (!resolvedEmail) {
         showToast(`Order ${id} marked Ready for Pickup (no customer email on file).`);
       } else {
         showToast(`Order ${id} marked Ready for Pickup (email failed: ${res.emailError || "SMTP error"}).`);
       }
     } else if (res.emailSent && res.sentTo) {
-      showToast(`Order ${id} updated to "${nextStatus}" \u2014 email update sent to ${res.sentTo}.`);
+      showToast(`Order ${id} updated to "${nextStatus}". Email update sent to ${res.sentTo}.`);
     }
   }
-  var initialReviews = [
-    { id: "r1", author: "Angela M.", service: "Restoration", branch: "Wash My Kicks \u2013 San Juan City", rating: 5, quote: "Brought in my beat-up white AF1s at San Juan. Midsoles came back clean and the smell is gone.", date: "March 18, 2026" },
-    { id: "r2", author: "Jiro R.", service: "Deep Cleaning", branch: "Wash My Kicks \u2013 Quezon City", rating: 5, quote: "Got before-and-after photos of my Dunk Lows before pickup at Tomas Morato. Worth the \u20B1650.", date: "March 15, 2026" },
-    { id: "r3", author: "Kaye S.", service: "Shoe Repair", branch: "Wash My Kicks \u2013 Pasig City", rating: 5, quote: "Sole reglue on my Jordan 4s held up through three runs already. Quick turnaround at Pasig.", date: "March 11, 2026" }
-  ];
-  var RBAC_PERMISSIONS = {
-    customer: {
-      allowed: ["Homepage", "Book Appointment", "Track Order", "Notifications", "Service History", "Reviews", "Profile"],
-      restricted: ["Inventory", "Reports", "User Management", "Staff Assignment"]
-    },
-    staff: {
-      allowed: [
-        "Job Orders",
-        "Assessments",
-        "Documentation",
-        "Status Updates",
-        "Inventory",
-        "Assigned Services",
-        "Customers",
-        "Notifications"
-      ],
-      restricted: ["System Settings", "User Management", "Revenue Reports"]
-    },
-    admin: {
-      allowed: ["All Modules", "Branches", "Inventory", "CRM", "Job Orders", "Reports", "Audit Trail", "User Management", "Settings"],
-      restricted: []
-    }
-  };
-  function Brand({ onClick }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { className: "brand", type: "button", onClick, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-        "img",
-        {
-          className: "brand-logo",
-          src: `${typeof window !== "undefined" && window.location.pathname.startsWith("/WASHMYKICKS-WEB") ? "/WASHMYKICKS-WEB" : ""}/washmykicks-logo.jpg`,
-          alt: "WashMyKicks shoe cleaning services"
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "WASHMYKICKS" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "SHOE CLEANING & RESTORATION" })
-      ] })
-    ] });
+
+  // src/pages/AdminDashboard.tsx
+  var import_react5 = __toESM(require_react(), 1);
+  var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
+  function isPreMappedAuditLog(log) {
+    return "time" in log || "actor" in log || "action" in log;
   }
-  function Header({
-    page,
-    setPage,
-    activeRole
-  }) {
-    const [open, setOpen] = (0, import_react5.useState)(false);
-    const go = (target) => {
-      setPage(target);
-      setOpen(false);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("header", { className: "header", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Brand, { onClick: () => go("home") }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "menu", onClick: () => setOpen(!open), "aria-label": "Toggle navigation", children: open ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(X, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Menu, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("nav", { className: open ? "nav nav-open" : "nav", children: [
-        [
-          ["home", "Home"],
-          ["services", "Services"],
-          ["track", "Track Shoes"],
-          ["branches", "Branches"],
-          ["reviews", "Reviews"],
-          ["about", "About"]
-        ].map(([key, label]) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: page === key ? "active" : "", onClick: () => go(key), children: label }, key)),
-        activeRole ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { className: "nav-cta", onClick: () => go(`dashboard-${activeRole}`), children: [
-          "Return to ",
-          activeRole[0].toUpperCase() + activeRole.slice(1),
-          " Dashboard"
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "nav-cta", onClick: () => go("login-customer"), children: "Log in" })
-      ] })
-    ] });
-  }
-  function ServiceCard({ service, onClick }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { className: "service-card", onClick, style: { cursor: onClick ? "pointer" : "default" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "service-id", children: service.id }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: service.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: service.copy })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "service-meta", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: service.price }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Clock3, { size: 14 }),
-          service.duration
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChevronRight, {})
-    ] });
-  }
-  function Footer({ setPage }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("footer", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "footer-brand", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Brand, { onClick: () => setPage("home") }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Hand-washed, reglued, and restored across 7 branches in Metro Manila, Rizal, and Cavite." })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "Explore" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { onClick: () => setPage("services"), children: "Services" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { onClick: () => setPage("track"), children: "Track order" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { onClick: () => setPage("branches"), children: "Branches" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "Account" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { onClick: () => setPage("login-customer"), children: "Customer Login" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { onClick: () => setPage("book"), children: "Book Appointment" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("form", { onSubmit: (e) => e.preventDefault(), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "Service updates" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Get care tips and branch promos." }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "email", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { type: "email", placeholder: "Your email address", "aria-label": "Email address" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "submit", children: "Join" })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { className: "copyright", children: "\xA9 2026 WashMyKicks. All rights reserved." })
-    ] });
-  }
-  function Home({
-    setPage,
-    onBookBranch,
-    servicesCatalog = services
-  }) {
-    const activeServices = servicesCatalog.filter((s) => !s.archived);
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "hero", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "hero-copy", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("h1", { children: [
-            "WE BRING YOUR",
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("br", {}),
-            "KICKS ",
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("em", { children: "BACK." })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Hand-cleaned, reglued, and restored by sneaker techs across 7 Metro Manila, Rizal, and Cavite branches. Book a drop-off and pay at the shop after inspection." }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "actions", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { className: "primary", onClick: () => setPage("book"), children: [
-              "Book a drop-off ",
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 16 })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "text-button", onClick: () => setPage("track"), children: "Track my shoes" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "social-proof", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "avatars", children: "A M J" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "4.9/5" }),
-              " from 2,800+ Metro Manila pairs cleaned"
-            ] })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "hero-image", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "quality-card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 16 }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "Pay at the branch" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "After we inspect your pair" })
-          ] })
-        ] }) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "ticker", children: [
-        "DEEP CLEAN ",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("i", {}),
-        " RESTORATION ",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("i", {}),
-        " SOLE REGLUE ",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("i", {}),
-        " WATER REPELLENT ",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("i", {}),
-        " DE-YELLOWING ",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("i", {}),
-        " 7 ACTIVE BRANCHES"
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "section", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "section-heading", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Services & Rates" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { className: "text-button", onClick: () => setPage("services"), children: [
-            "See all services ",
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 16 })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "services-grid", children: activeServices.slice(0, 4).map((s) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ServiceCard, { service: s, onClick: () => setPage("book") }, s.id)) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "standard", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "standard-image", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "RESTORED" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "standard-copy", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("h2", { children: [
-            "No guesswork.",
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("br", {}),
-            "You see the work."
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "We check your pair at the counter, take before-and-after photos of all four angles, and message you the moment it is ready for pickup." }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("ul", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("li", { children: "4-angle before & after photos (left, right, toe box, sole)" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("li", { children: "Dedicated shoe tech per pair" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("li", { children: "Real-time status tracking by Job Order ID" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("li", { children: "Pay at the branch after final check" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { className: "primary", onClick: () => setPage("reviews"), children: [
-            "Read customer reviews ",
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 16 })
-          ] })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("section", { className: "stats", children: [
-        ["12K+", "PAIRS CLEANED"],
-        ["4.9", "SHOP RATING"],
-        ["7", "ACTIVE BRANCHES"],
-        ["96%", "REPEAT CUSTOMERS"]
-      ].map(([number, label]) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: number }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: label })
-      ] }, label)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "section branch-section", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "section-heading", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "7 Branches Near You" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Drop off at Pasig Kapitolyo (Flagship), San Juan, Quezon City, Pateros, Montalban, Morong, or Bacoor." })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { className: "text-button", onClick: () => setPage("branches"), children: [
-            "View all branches ",
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 16 })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(BranchLocatorMap, { onBookBranch })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "cta", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Got a pair sitting in the box?" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Book a drop-off slot in under a minute. Pay at the branch after we inspect your shoes." }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { className: "primary light", onClick: () => setPage("book"), children: [
-          "Book a drop-off ",
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 16 })
-        ] })
-      ] })
-    ] });
-  }
-  function Listing({ title, eyebrow, children }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "listing", children: [
-      eyebrow && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: eyebrow }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: title }),
-      children
-    ] });
-  }
-  function Services({
-    setPage,
-    servicesCatalog = services
-  }) {
-    const activeServices = servicesCatalog.filter((s) => !s.archived);
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(Listing, { title: "Services & Rates", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "lead", children: "Straightforward pricing and turnaround times. Pay at the shop after our tech checks your pair." }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "services-grid full", children: activeServices.map((s) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ServiceCard, { service: s, onClick: () => setPage("book") }, s.id)) })
-    ] });
-  }
-  function Track({ orders, setPage }) {
-    const [query, setQuery] = (0, import_react5.useState)("");
-    const matched = query.trim() && orders.find((o) => o.id.toLowerCase() === query.trim().toLowerCase()) || (!query.trim() ? orders[0] : void 0);
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(Listing, { title: "Track Your Shoes", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "lead", children: "Enter your job order number to check the current stage of your pair." }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "tracking-box", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-          "Job order number",
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { value: query, onChange: (e) => setQuery(e.target.value), placeholder: "e.g. WMK-2026-2553" })
-        ] }),
-        matched ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { background: "#f9fafb", border: "1px solid #e5e7eb", borderRadius: 10, padding: 16, marginBottom: 18 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-              matched.id,
-              " \xB7 ",
-              matched.shoe
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(StatusBadge, { status: matched.status })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { style: { margin: "6px 0 12px", fontSize: 12 }, children: [
-            matched.service,
-            " \xB7 ",
-            matched.branch,
-            " \xB7 Tech: ",
-            matched.specialist
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ServiceStatusTimeline, { currentStatus: matched.status })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { background: "#f9fafb", border: "1px solid #e5e7eb", borderRadius: 10, padding: 16, marginBottom: 18, color: "#6b7280", fontSize: 13 }, children: orders.length === 0 ? "No orders yet. Book a drop-off to get your job order number." : "No matching job order found for that reference number." }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { className: "primary", onClick: () => setPage("login-customer"), children: [
-          "Log in to view full order history ",
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 16 })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { children: [
-          "Need a clean? ",
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { onClick: () => setPage("book"), children: "Book a drop-off" })
-        ] })
-      ] })
-    ] });
-  }
-  function Branches({
-    onBookBranch
-  }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(Listing, { title: "Our Branches", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "lead", children: "Find the closest Wash My Kicks shop, check opening hours, and book your drop-off directly." }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { marginBottom: 40 }, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(BranchLocatorMap, { onBookBranch }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "branch-cards", children: wizardBranches.map((branch, i) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-          "0",
-          i + 1
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: branch.name }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: branch.address }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Open daily \xB7 10:00 AM \u2013 8:00 PM" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-          "button",
-          {
-            disabled: branch.comingSoon,
-            onClick: () => !branch.comingSoon && onBookBranch(branch.name, branch.id),
-            children: [
-              branch.comingSoon ? "Coming Soon" : "Book Here",
-              " ",
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 15 })
-            ]
-          }
-        )
-      ] }, branch.id)) })
-    ] });
-  }
-  function Reviews({ reviews }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Listing, { title: "Customer Reviews", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "review-grid", children: reviews.map((r) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { children: Array.from({ length: r.rating }).map((_, x) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Star, { fill: "currentColor", size: 15 }, x)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("blockquote", { children: [
-        "\u201C",
-        r.quote,
-        "\u201D"
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { children: [
-        r.author,
-        " \xB7 ",
-        r.service,
-        " (",
-        r.branch.replace("Wash My Kicks \u2013 ", ""),
-        ")"
-      ] })
-    ] }, r.id)) }) });
-  }
-  function About() {
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(Listing, { title: "About Wash My Kicks", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "lead", children: "Started in Metro Manila by people who wear and collect sneakers every day. Whether it is a daily beater, suede runners, or deadstock Jordans, we clean and repair every pair by hand and document the job before you pick it up." }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "about-strip", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "12K+" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "pairs cleaned" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "7" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "active branches" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "4.9/5" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "shop rating" })
-        ] })
-      ] })
-    ] });
-  }
-  function RoleLogin({
-    role,
-    setPage,
-    onLoginSuccess
-  }) {
-    const isCustomer = role === "customer";
-    const isStaff = role === "staff";
-    const isAdmin = role === "admin";
-    const [email, setEmail] = (0, import_react5.useState)("");
-    const [password, setPassword] = (0, import_react5.useState)("");
-    const [employeeId, setEmployeeId] = (0, import_react5.useState)("");
-    const [branch, setBranch] = (0, import_react5.useState)(staffBranches[0]);
-    const [isCreatingAccount, setIsCreatingAccount] = (0, import_react5.useState)(false);
-    const [fullName, setFullName] = (0, import_react5.useState)("");
-    const [forgotMessage, setForgotMessage] = (0, import_react5.useState)("");
-    const [isErrorMsg, setIsErrorMsg] = (0, import_react5.useState)(false);
-    const roleLabel = isAdmin ? "Administrator" : isStaff ? "Staff" : "Customer";
-    const perms = RBAC_PERMISSIONS[role];
-    const deriveDisplayName = (emailStr, providedName) => {
-      if (providedName && providedName.trim()) return providedName.trim();
-      const local = (emailStr || "").split("@")[0] || "";
-      const cleaned = local.replace(/[0-9]+/g, " ").replace(/[._-]+/g, " ").trim();
-      if (!cleaned) return local || roleLabel;
-      return cleaned.split(/\s+/).map((p) => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join(" ");
-    };
-    const handleSubmit = async (e) => {
-      e.preventDefault();
-      setForgotMessage("");
-      setIsErrorMsg(false);
-      try {
-        const roleEnum = isAdmin ? "ADMINISTRATOR" : isStaff ? "STAFF" : "CUSTOMER";
-        const branchIdx = Math.max(1, staffBranches.indexOf(branch) + 1);
-        if (isCreatingAccount) {
-          if (!isCustomer) {
-            throw new Error("Staff and administrator accounts can only be provisioned by an administrator.");
-          }
-          const parts = (fullName.trim() || deriveDisplayName(email)).split(" ");
-          const regRes = await registerCustomerAccount({
-            email,
-            password,
-            firstName: parts[0] || roleLabel,
-            lastName: parts.slice(1).join(" ") || "Account",
-            role: "CUSTOMER"
-          });
-          const metaName = deriveDisplayName(
-            email,
-            fullName || [regRes.user?.user_metadata?.first_name, regRes.user?.user_metadata?.last_name].filter(Boolean).join(" ")
-          );
-          onLoginSuccess(role, {
-            email: email.trim(),
-            employeeId: isStaff ? employeeId.trim() : void 0,
-            branch: isStaff ? branch : void 0,
-            name: metaName
-          });
-          return;
-        }
-        const authRes = await signInWithRole({
-          email,
-          password,
-          expectedRole: roleEnum,
-          branchId: isStaff ? branchIdx : void 0,
-          branchName: isStaff ? branch : void 0,
-          employeeId: isStaff ? employeeId : void 0
-        });
-        const meta = authRes.user?.user_metadata || {};
-        const resolvedName = deriveDisplayName(
-          email,
-          [meta.first_name, meta.last_name].filter(Boolean).join(" ")
-        );
-        const resolvedBranch = isStaff ? String(meta.branch_name || branch) : void 0;
-        const resolvedEmpId = isStaff ? String(meta.employee_id || employeeId) : void 0;
-        onLoginSuccess(role, {
-          email: email.trim(),
-          employeeId: resolvedEmpId,
-          branch: resolvedBranch,
-          name: resolvedName
-        });
-      } catch (err) {
-        setIsErrorMsg(true);
-        setForgotMessage(err?.message || "Invalid credentials or account not registered in Supabase Auth.");
-      }
-    };
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "auth-screen", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "auth-story", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Brand, { onClick: () => setPage("home") }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("h1", { children: [
-            "Clean pairs.",
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("br", {}),
-            "Zero guesswork."
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Drop off your sneakers at any of our 7 branches, get 4-angle before-and-after photos, and pay at the counter after we check your pair." })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "auth-rbac-preview", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h4", { children: "Shop Hours & Locations" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 8, fontSize: 12.5, color: "#d1d5db" }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { style: { color: "#fff" }, children: "Flagship Store:" }),
-              " West Capitol Dr., Brgy. Kapitolyo, Pasig City"
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { style: { color: "#fff" }, children: "Store Hours:" }),
-              " Open Daily, 10:00 AM \u2013 8:00 PM"
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { style: { color: "#fff" }, children: "Branches:" }),
-              " Pasig \xB7 San Juan \xB7 Quezon City \xB7 Pateros \xB7 Montalban \xB7 Morong \xB7 Bacoor"
-            ] })
-          ] })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "auth-form-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("form", { className: "auth-form", onSubmit: handleSubmit, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "auth-mobile-brand", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Brand, { onClick: () => setPage("home") }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "back-link", onClick: () => setPage("home"), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowLeft, { size: 14 }),
-          " Back to Home"
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: isCreatingAccount ? `Create ${roleLabel} Account` : `${roleLabel} Sign In` }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: isCustomer ? isCreatingAccount ? "Create an account to book drop-offs and track your pairs." : "Sign in to book a drop-off or check on your shoes." : isStaff ? isCreatingAccount ? "Create a branch staff account for your assigned shop." : "Sign in with your branch staff account." : isCreatingAccount ? "Create an administrator account for Wash My Kicks." : "Sign in to manage branches, orders, and inventory." }),
-        forgotMessage && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-          "div",
-          {
-            style: {
-              background: isErrorMsg ? "#fef2f2" : "#ecfdf5",
-              border: isErrorMsg ? "1px solid #fecaca" : "1px solid #a7f3d0",
-              color: isErrorMsg ? "#991b1b" : "#065f46",
-              padding: "10px 14px",
-              borderRadius: 8,
-              fontSize: 12,
-              marginBottom: 14
-            },
-            children: forgotMessage
-          }
-        ),
-        isCreatingAccount && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-          "Full Name",
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            "input",
-            {
-              type: "text",
-              required: true,
-              value: fullName,
-              onChange: (e) => setFullName(e.target.value),
-              placeholder: "Enter your full name"
-            }
-          )
-        ] }),
-        isStaff && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-            "Employee ID",
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-              "input",
-              {
-                type: "text",
-                required: true,
-                value: employeeId,
-                onChange: (e) => setEmployeeId(e.target.value),
-                placeholder: "Enter your Employee ID (e.g. WMK-EMP-0104)"
-              }
-            )
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-            "Assigned Branch",
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("select", { value: branch, onChange: (e) => setBranch(e.target.value), required: true, children: staffBranches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: b, children: b }, b)) })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-          isAdmin ? "Administrator Email" : "Email Address",
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            "input",
-            {
-              type: "email",
-              required: true,
-              autoComplete: "email",
-              value: email,
-              onChange: (e) => setEmail(e.target.value),
-              placeholder: isAdmin ? "Enter administrator email" : "Enter your email address"
-            }
-          )
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { children: [
-          "Password",
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            "input",
-            {
-              type: "password",
-              required: true,
-              autoComplete: "current-password",
-              value: password,
-              onChange: (e) => setPassword(e.target.value),
-              placeholder: "Enter your password"
-            }
-          )
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "submit", className: "primary auth-submit", children: [
-          isCreatingAccount ? `Register ${roleLabel} Account` : "Sign In",
-          " ",
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 16 })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "auth-links-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => {
-                if (!email.trim()) {
-                  setIsErrorMsg(true);
-                  setForgotMessage("Enter your email address first to request a password reset.");
-                  return;
-                }
-                void requestPasswordResetEmail(email.trim()).catch(() => null);
-                setIsErrorMsg(false);
-                setForgotMessage(`If an account exists for ${email.trim()}, password reset instructions have been sent.`);
-              },
-              children: "Forgot Password?"
-            }
-          ),
-          isCustomer ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            "button",
-            {
-              type: "button",
-              onClick: () => {
-                setIsCreatingAccount(!isCreatingAccount);
-                setForgotMessage("");
-                setIsErrorMsg(false);
-              },
-              children: isCreatingAccount ? "Already registered? Sign In" : "Create Account"
-            }
-          ) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { style: { fontSize: 11.5, color: "#6b7280", fontWeight: 500 }, children: "Provisioned by WashMyKicks HQ" })
-        ] })
-      ] }) })
-    ] });
-  }
-  function CustomerBookAppointmentWizard({
-    initialBranchId = 1,
-    preselectedFromMap = false,
-    existingOrders = initialOrders,
-    servicesCatalog = services,
-    defaultEmail = "",
-    accountEmail = "",
-    accountName = "",
-    onCompleteBooking,
-    onCancel
-  }) {
-    const today = /* @__PURE__ */ new Date();
-    const todayYear = today.getFullYear();
-    const todayMonth = today.getMonth();
-    const todayDate = today.getDate();
-    const activeServices = servicesCatalog.filter((s) => !s.archived);
-    const [selectedBranchId, setSelectedBranchId] = (0, import_react5.useState)(initialBranchId);
-    const [selectedServiceId, setSelectedServiceId] = (0, import_react5.useState)("02");
-    const [calendarYear, setCalendarYear] = (0, import_react5.useState)(todayYear);
-    const [calendarMonth, setCalendarMonth] = (0, import_react5.useState)(todayMonth);
-    const [selectedDay, setSelectedDay] = (0, import_react5.useState)(todayDate);
-    const [selectedTime, setSelectedTime] = (0, import_react5.useState)("10:30 AM");
-    const [shoeBrand, setShoeBrand] = (0, import_react5.useState)("");
-    const [shoeModel, setShoeModel] = (0, import_react5.useState)("");
-    const [customerEmail, setCustomerEmail] = (0, import_react5.useState)(defaultEmail);
-    const [otpSent, setOtpSent] = (0, import_react5.useState)(false);
-    const [otpSending, setOtpSending] = (0, import_react5.useState)(false);
-    const [otpMode, setOtpMode] = (0, import_react5.useState)("server-hmac");
-    const [otpToken, setOtpToken] = (0, import_react5.useState)("");
-    const [otpExpiresAt, setOtpExpiresAt] = (0, import_react5.useState)(0);
-    const [enteredOtp, setEnteredOtp] = (0, import_react5.useState)("");
-    const [otpVerified, setOtpVerified] = (0, import_react5.useState)(false);
-    const [otpNotice, setOtpNotice] = (0, import_react5.useState)("");
-    const [detectedAccount, setDetectedAccount] = (0, import_react5.useState)({ checking: false, hasAccount: false });
-    const [remoteSlotCounts, setRemoteSlotCounts] = (0, import_react5.useState)({});
-    (0, import_react5.useEffect)(() => {
-      if (defaultEmail && !customerEmail) {
-        setCustomerEmail(defaultEmail);
-      }
-    }, [defaultEmail]);
-    (0, import_react5.useEffect)(() => {
-      const emailCandidate = customerEmail.trim().toLowerCase();
-      if (!emailCandidate || !emailCandidate.includes("@") || !emailCandidate.includes(".")) {
-        setDetectedAccount({ checking: false, hasAccount: false });
-        return;
-      }
-      let cancelled = false;
-      setDetectedAccount((prev) => ({ ...prev, checking: true }));
-      const timer = window.setTimeout(() => {
-        checkCustomerAccountByEmail(emailCandidate).then((res) => {
-          if (cancelled) return;
-          setDetectedAccount({
-            checking: false,
-            hasAccount: res.hasAccount,
-            customerName: res.customerName,
-            preferredBranch: res.preferredBranch
-          });
-        }).catch(() => {
-          if (cancelled) return;
-          setDetectedAccount({ checking: false, hasAccount: false });
-        });
-      }, 300);
-      return () => {
-        cancelled = true;
-        window.clearTimeout(timer);
-      };
-    }, [customerEmail]);
-    const monthNames = [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December"
-    ];
-    const currentMonthName = monthNames[calendarMonth];
-    const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
-    const firstDayOfWeek = new Date(calendarYear, calendarMonth, 1).getDay();
-    const daysInPrevMonth = new Date(calendarYear, calendarMonth, 0).getDate();
-    const prevMonthTrailingDays = Array.from(
-      { length: firstDayOfWeek },
-      (_, idx) => daysInPrevMonth - firstDayOfWeek + idx + 1
-    );
-    const isCurrentMonth = calendarYear === todayYear && calendarMonth === todayMonth;
-    const canGoPrevMonth = calendarYear > todayYear || calendarYear === todayYear && calendarMonth > todayMonth;
-    const minAllowedDay = isCurrentMonth ? todayDate : 1;
-    const activeSelectedDay = Math.max(minAllowedDay, Math.min(selectedDay, daysInMonth));
-    const formattedDate = `${currentMonthName} ${activeSelectedDay}, ${calendarYear}`;
-    const handlePrevMonth = () => {
-      if (!canGoPrevMonth) return;
-      if (calendarMonth === 0) {
-        setCalendarMonth(11);
-        setCalendarYear((y) => y - 1);
-      } else {
-        setCalendarMonth((m) => m - 1);
-      }
-    };
-    const handleNextMonth = () => {
-      if (calendarMonth === 11) {
-        setCalendarMonth(0);
-        setCalendarYear((y) => y + 1);
-      } else {
-        setCalendarMonth((m) => m + 1);
-      }
-    };
-    (0, import_react5.useEffect)(() => {
-      setSelectedBranchId(initialBranchId);
-    }, [initialBranchId]);
-    const selectedBranch = wizardBranches.find((b) => b.id === selectedBranchId) || wizardBranches[0];
-    const selectedService = activeServices.find((s) => s.id === selectedServiceId) || activeServices[0] || services[1];
-    (0, import_react5.useEffect)(() => {
-      const q = new URLSearchParams({
-        branch: selectedBranch.name,
-        date: formattedDate
-      });
-      fetch(`/api/available-slots?${q.toString()}`).then((r) => r.ok ? r.json() : null).then((data) => {
-        if (data?.slots && Array.isArray(data.slots)) {
-          const map = {};
-          for (const item of data.slots) {
-            map[item.slot] = Number(item.booked) || 0;
-          }
-          setRemoteSlotCounts(map);
-        }
-      }).catch(() => {
-      });
-    }, [selectedBranch.name, formattedDate]);
-    const timeSlots = [
-      "10:00 AM",
-      "10:30 AM",
-      "11:30 AM",
-      "01:00 PM",
-      "02:30 PM",
-      "04:00 PM",
-      "05:30 PM",
-      "06:30 PM"
-    ];
-    const MAX_SLOT_CAPACITY = 2;
-    const getSlotAvailability = (slot) => {
-      const localCount = existingOrders.filter(
-        (o) => o.branch === selectedBranch.name && o.date === formattedDate && o.time === slot
-      ).length;
-      const remoteCount = remoteSlotCounts[slot] || 0;
-      const booked = Math.max(localCount, remoteCount);
-      const remaining = Math.max(0, MAX_SLOT_CAPACITY - booked);
+  function mapErdAuditLog(log) {
+    if (isPreMappedAuditLog(log)) {
       return {
-        booked,
-        remaining,
-        isFull: remaining === 0
+        time: log.time || "-",
+        actor: log.actor || "System",
+        role: log.role || "SYSTEM",
+        action: log.action || "-",
+        target: log.target || "-"
       };
+    }
+    const parsedDate = log.created_at ? new Date(log.created_at) : null;
+    const formattedTime = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate.toLocaleString("en-US") : log.created_at || "-";
+    const targetFallback = log.target_record_id ? `${log.target_entity} #${log.target_record_id}` : log.target_entity;
+    return {
+      time: formattedTime,
+      actor: log.user_id ? `User #${log.user_id}` : "System",
+      role: log.module_name || "SYSTEM",
+      action: log.action_type || "-",
+      target: log.details || targetFallback || "-"
     };
-    const getCustomerNameFromEmail = (emailStr) => {
-      const local = (emailStr || "").split("@")[0] || "";
-      const cleaned = local.replace(/[0-9]+/g, " ").replace(/[._-]+/g, " ").trim();
-      if (cleaned) {
-        return cleaned.split(/\s+/).map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase()).join(" ");
-      }
-      return local || "Customer";
-    };
-    const handleSendBookingOtp = async () => {
-      const emailTarget = customerEmail.trim();
-      if (!emailTarget || !emailTarget.includes("@")) {
-        setOtpNotice("Enter a valid email address first.");
-        return;
-      }
-      const derivedName = getCustomerNameFromEmail(emailTarget);
-      setOtpSending(true);
-      setEnteredOtp("");
-      setOtpVerified(false);
-      setOtpNotice(`Sending 6-digit code to ${emailTarget}...`);
-      try {
-        const res = await fetch("/api/booking-otp", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            action: "send",
-            email: emailTarget,
-            customerName: derivedName,
-            serviceName: selectedService.title,
-            branchName: selectedBranch.name,
-            scheduledAt: `${formattedDate} \xB7 ${selectedTime}`
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok) {
-          setOtpMode("server-hmac");
-          setOtpToken(String(data.token || ""));
-          setOtpExpiresAt(Number(data.expiresAt || 0));
-          setOtpSent(true);
-          setOtpNotice(`Code sent to ${emailTarget}. Check your Inbox or Spam folder.`);
-          setOtpSending(false);
-          return;
-        }
-        if (res.status === 429 || res.status === 400 || res.status === 403) {
-          setOtpSending(false);
-          setOtpNotice(String(data?.error || "Too many verification requests. Please wait a few minutes."));
-          return;
-        }
-      } catch {
-      }
-      if (supabase) {
-        const { error } = await supabase.auth.signInWithOtp({
-          email: emailTarget,
-          options: { shouldCreateUser: true }
-        });
-        if (!error) {
-          setOtpMode("supabase-auth");
-          setOtpSent(true);
-          setOtpNotice(`Verification code sent to ${emailTarget}. Check your Inbox or Spam folder.`);
-          setOtpSending(false);
-          return;
-        }
-        setOtpSending(false);
-        setOtpNotice(`Could not send email (${error.message}).`);
-        return;
-      }
-      setOtpSending(false);
-      setOtpNotice("Email verification service unavailable. Try again in a moment.");
-    };
-    const handleVerifyOtp = async () => {
-      const candidate = enteredOtp.trim();
-      const emailTarget = customerEmail.trim();
-      if (!candidate || candidate.length < 6) {
-        setOtpNotice("Enter the 6-digit code from your email.");
-        return { ok: false };
-      }
-      if (otpMode === "server-hmac" && otpToken) {
-        try {
-          const res = await fetch("/api/booking-otp", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              action: "verify",
-              email: emailTarget,
-              code: candidate,
-              token: otpToken,
-              expiresAt: otpExpiresAt
-            })
-          });
-          const data = await res.json();
-          if (res.ok && data?.verified) {
-            setOtpVerified(true);
-            if (data?.hasAccount) {
-              const acctName = data.customerName ? String(data.customerName) : void 0;
-              setDetectedAccount({
-                checking: false,
-                hasAccount: true,
-                customerName: acctName,
-                preferredBranch: data.preferredBranch ? String(data.preferredBranch) : void 0
-              });
-              setOtpNotice("Email verified. WashMyKicks Customer Account detected \u2014 booking will appear on your dashboard.");
-              return { ok: true, hasAccount: true, customerName: acctName };
-            }
-            setOtpNotice("Email verified.");
-            return { ok: true, hasAccount: detectedAccount.hasAccount, customerName: detectedAccount.customerName };
-          }
-          setOtpNotice(data?.error || "Wrong code. Check your email and try again.");
-          return { ok: false };
-        } catch {
-          setOtpNotice("Could not verify code. Try again.");
-          return { ok: false };
-        }
-      }
-      if (otpMode === "supabase-auth" && supabase) {
-        const firstTry = await supabase.auth.verifyOtp({
-          email: emailTarget,
-          token: candidate,
-          type: "email"
-        });
-        if (!firstTry.error) {
-          setOtpVerified(true);
-          setOtpNotice(
-            detectedAccount.hasAccount ? "Email verified. WashMyKicks Customer Account detected \u2014 booking will appear on your dashboard." : "Email verified."
-          );
-          return { ok: true, hasAccount: detectedAccount.hasAccount, customerName: detectedAccount.customerName };
-        }
-        const secondTry = await supabase.auth.verifyOtp({
-          email: emailTarget,
-          token: candidate,
-          type: "signup"
-        });
-        if (!secondTry.error) {
-          setOtpVerified(true);
-          setOtpNotice(
-            detectedAccount.hasAccount ? "Email verified. WashMyKicks Customer Account detected \u2014 booking will appear on your dashboard." : "Email verified."
-          );
-          return { ok: true, hasAccount: detectedAccount.hasAccount, customerName: detectedAccount.customerName };
-        }
-        setOtpNotice(firstTry.error?.message || "Wrong code. Check your email and try again.");
-        return { ok: false };
-      }
-      setOtpNotice('Click "Send Code" first.');
-      return { ok: false };
-    };
-    const handleConfirm = async () => {
-      const cleanBrand = shoeBrand.trim();
-      const cleanModel = shoeModel.trim();
-      if (!cleanBrand && !cleanModel) {
-        setOtpNotice("Enter your shoe brand and model before booking.");
-        return;
-      }
-      let verifiedHasAccount = detectedAccount.hasAccount;
-      let verifiedCustomerName = detectedAccount.customerName;
-      if (!otpVerified) {
-        if (!otpSent) {
-          await handleSendBookingOtp();
-          return;
-        }
-        const verifyResult = await handleVerifyOtp();
-        if (!verifyResult.ok) return;
-        if (verifyResult.hasAccount) {
-          verifiedHasAccount = true;
-          if (verifyResult.customerName) verifiedCustomerName = verifyResult.customerName;
-        }
-      }
-      const otpEmail = customerEmail.trim().toLowerCase();
-      const accountPersonalEmail = (accountEmail || "").trim().toLowerCase();
-      const notificationEmailFinal = accountPersonalEmail || otpEmail;
-      const resolvedCustomerName = (accountName || "").trim() || verifiedCustomerName || getCustomerNameFromEmail(notificationEmailFinal);
-      const numericPrice = Number(selectedService.price.replace(/[^0-9.]/g, "")) || 650;
-      const scheduledIso = new Date(calendarYear, calendarMonth, activeSelectedDay, 10, 30).toISOString();
-      const combinedShoe = cleanBrand && cleanModel && !cleanModel.toLowerCase().startsWith(cleanBrand.toLowerCase()) ? `${cleanBrand} ${cleanModel}` : cleanModel || cleanBrand || "Sneaker Pair";
-      const generatedOrderId = `WMK-${calendarYear}-${Math.floor(1850 + Math.random() * 900)}`;
-      const isLinkedAccount = Boolean(accountPersonalEmail || verifiedHasAccount);
-      void createBookingRecord({
-        customerId: 1,
-        branchServiceId: selectedBranch.id,
-        branchId: selectedBranch.id,
-        orderNumber: generatedOrderId,
-        scheduledAt: scheduledIso,
-        priceAtBooking: numericPrice,
-        customerRequest: `${combinedShoe} \u2014 ${selectedService.title} (${formattedDate} \xB7 ${selectedTime}) [${isLinkedAccount ? "Account Linked" : "Email Verified"}]`,
-        customerEmail: notificationEmailFinal,
-        customerName: resolvedCustomerName,
-        serviceName: selectedService.title,
-        branchName: selectedBranch.name,
-        otpCode: enteredOtp.trim(),
-        otpToken,
-        otpExpiresAt,
-        loggedInSession: Boolean(accountPersonalEmail)
-      }).catch(() => null);
-      const newOrder = {
-        id: generatedOrderId,
-        customer: resolvedCustomerName,
-        email: notificationEmailFinal,
-        shoe: combinedShoe,
-        shoeBrand: cleanBrand,
-        shoeModel: cleanModel,
-        service: selectedService.title,
-        branch: selectedBranch.name,
-        date: formattedDate,
-        time: selectedTime,
-        price: selectedService.price.replace("From ", ""),
-        status: "Pending Assessment",
-        stageIndex: 1,
-        specialist: "Pending Specialist Assessment",
-        assessed: false,
-        linkedToAccount: isLinkedAccount,
-        docs: createDefaultDocumentation()
-      };
-      onCompleteBooking(newOrder);
-    };
-    const previewShoeLabel = [shoeBrand.trim(), shoeModel.trim()].filter(Boolean).join(" ") || "Enter shoe brand & model above";
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { maxWidth: 880, margin: "0 auto" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 12, marginBottom: 20 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { style: { margin: "0 0 6px" }, children: "Book a Drop-Off" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { style: { margin: 0, color: "#6b7280", fontSize: 14 }, children: "Pick a branch, service, and time slot below. You only pay at the shop after our tech inspects your pair." })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "outline", onClick: onCancel, style: { padding: "8px 14px", fontSize: 12.5 }, children: "Cancel" })
-      ] }),
-      preselectedFromMap && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-        "div",
-        {
-          style: {
-            marginBottom: 18,
-            padding: "12px 16px",
-            borderRadius: 10,
-            background: "#ecfdf5",
-            border: "1px solid #a7f3d0",
-            color: "#065f46",
-            fontSize: 13,
-            fontWeight: 600
-          },
-          children: [
-            "\u2713 Selected from map: ",
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: selectedBranch.name })
-          ]
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wizard-card wmk-booking-wizard-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { marginBottom: 28 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { style: { fontSize: 16, margin: "0 0 4px" }, children: "1. Choose Branch" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { style: { fontSize: 13, color: "#6b7280", margin: "0 0 14px" }, children: "All active branches are open daily, 10:00 AM \u2013 8:00 PM." }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wizard-grid-2", children: wizardBranches.filter((b) => !b.comingSoon).map((b) => {
-            const isSelected = selectedBranchId === b.id;
-            return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-              "button",
-              {
-                type: "button",
-                className: `choice-card ${isSelected ? "selected" : ""}`,
-                onClick: () => setSelectedBranchId(b.id),
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "choice-num", children: b.id }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "choice-body", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: b.name.replace("Wash My Kicks \u2013 ", "") }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: b.address })
-                  ] }),
-                  isSelected && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 16, className: "choice-check" })
-                ]
-              },
-              b.id
-            );
-          }) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("hr", { style: { border: "none", borderTop: "1px solid #eceae6", margin: "0 0 28px" } }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { marginBottom: 28 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { style: { fontSize: 16, margin: "0 0 4px" }, children: "2. Choose Service" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { style: { fontSize: 13, color: "#6b7280", margin: "0 0 14px" }, children: "Final price is confirmed at the counter after we check the material and condition." }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wizard-grid-2", children: activeServices.map((s) => {
-            const isSelected = selectedServiceId === s.id;
-            return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-              "button",
-              {
-                type: "button",
-                className: `choice-card ${isSelected ? "selected" : ""}`,
-                onClick: () => setSelectedServiceId(s.id),
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "choice-body", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: s.title }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: s.copy }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "price-tag", children: [
-                      s.price,
-                      " \xB7 ",
-                      s.duration
-                    ] })
-                  ] }),
-                  isSelected && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 16, className: "choice-check" })
-                ]
-              },
-              s.id
-            );
-          }) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("hr", { style: { border: "none", borderTop: "1px solid #eceae6", margin: "0 0 28px" } }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { marginBottom: 28 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { style: { fontSize: 16, margin: "0 0 4px" }, children: "3. Shoe Pair & Drop-Off Time" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { style: { fontSize: 13, color: "#6b7280", margin: "0 0 14px" }, children: "Tell us what pair you are bringing and pick an available drop-off date and time." }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wizard-grid-2", style: { marginBottom: 20 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { style: { display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }, children: "Shoe Brand" }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                "input",
-                {
-                  type: "text",
-                  value: shoeBrand,
-                  onChange: (e) => setShoeBrand(e.target.value),
-                  placeholder: "e.g. Nike, Jordan, Adidas, New Balance",
-                  style: {
-                    width: "100%",
-                    padding: "11px 13px",
-                    border: "1px solid #d1d5db",
-                    borderRadius: 10,
-                    fontSize: 13
-                  }
-                }
-              )
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { style: { display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }, children: "Shoe Model" }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                "input",
-                {
-                  type: "text",
-                  value: shoeModel,
-                  onChange: (e) => setShoeModel(e.target.value),
-                  placeholder: "e.g. Air Jordan 1, Dunk Low, Samba OG",
-                  style: {
-                    width: "100%",
-                    padding: "11px 13px",
-                    border: "1px solid #d1d5db",
-                    borderRadius: 10,
-                    fontSize: 13
-                  }
-                }
-              )
-            ] })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wizard-grid-2", style: { alignItems: "start", gap: 20 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "calendar-box", style: { margin: 0, maxWidth: "100%" }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "calendar-nav", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                  "button",
-                  {
-                    type: "button",
-                    "aria-label": "Previous month",
-                    disabled: !canGoPrevMonth,
-                    style: !canGoPrevMonth ? { opacity: 0.35, cursor: "not-allowed" } : void 0,
-                    onClick: handlePrevMonth,
-                    children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChevronLeft, { size: 14 })
-                  }
-                ),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                  currentMonthName,
-                  " ",
-                  calendarYear
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", "aria-label": "Next month", onClick: handleNextMonth, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChevronRight, { size: 14 }) })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "calendar-grid", children: [
-                ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map((d) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "calendar-dow", children: d }, d)),
-                prevMonthTrailingDays.map((d) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", disabled: true, className: "calendar-day muted", children: d }, `prev-${d}`)),
-                Array.from({ length: daysInMonth }, (_, idx) => idx + 1).map((day) => {
-                  const isPastDay = calendarYear < todayYear || calendarYear === todayYear && calendarMonth < todayMonth || isCurrentMonth && day < todayDate;
-                  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                    "button",
-                    {
-                      type: "button",
-                      disabled: isPastDay,
-                      className: `calendar-day ${isPastDay ? "muted" : ""} ${!isPastDay && activeSelectedDay === day ? "selected" : ""}`,
-                      style: isPastDay ? { opacity: 0.35, cursor: "not-allowed" } : void 0,
-                      onClick: () => {
-                        if (!isPastDay) setSelectedDay(day);
-                      },
-                      children: day
-                    },
-                    day
-                  );
-                })
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { fontSize: 12, fontWeight: 700, marginBottom: 10 }, children: [
-                "Available slots for ",
-                formattedDate
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-timeslot-grid", children: timeSlots.map((slot) => {
-                const { remaining, isFull } = getSlotAvailability(slot);
-                const isSelected = selectedTime === slot && !isFull;
-                return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-                  "button",
-                  {
-                    type: "button",
-                    disabled: isFull,
-                    className: `choice-card ${isSelected ? "selected" : ""}`,
-                    style: {
-                      padding: "10px 12px",
-                      ...isFull ? { opacity: 0.5, cursor: "not-allowed", background: "#f9fafb" } : {}
-                    },
-                    onClick: () => {
-                      if (!isFull) setSelectedTime(slot);
-                    },
-                    children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "choice-body", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { style: { fontSize: 13 }, children: slot }),
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { style: { fontSize: 11, color: isFull ? "#b91c1c" : "#6b7280" }, children: isFull ? "Full" : `${remaining} of ${MAX_SLOT_CAPACITY} left` })
-                      ] }),
-                      isSelected && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 14, className: "choice-check" })
-                    ]
-                  },
-                  slot
-                );
-              }) })
-            ] })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("hr", { style: { border: "none", borderTop: "1px solid #eceae6", margin: "0 0 28px" } }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { style: { fontSize: 16, margin: "0 0 12px" }, children: "4. Verify Email & Confirm" }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-            "div",
-            {
-              style: {
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
-                gap: 12,
-                padding: 16,
-                borderRadius: 12,
-                background: "#f9fafb",
-                border: "1px solid #e5e7eb",
-                marginBottom: 16,
-                fontSize: 12.5
-              },
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { style: { display: "block", fontSize: 11, color: "#6b7280", fontWeight: 700 }, children: "BRANCH" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: selectedBranch.name.replace("Wash My Kicks \u2013 ", "") })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { style: { display: "block", fontSize: 11, color: "#6b7280", fontWeight: 700 }, children: "SERVICE" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: selectedService.title })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { style: { display: "block", fontSize: 11, color: "#6b7280", fontWeight: 700 }, children: "DROP-OFF" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                    formattedDate,
-                    " \xB7 ",
-                    selectedTime
-                  ] })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { style: { display: "block", fontSize: 11, color: "#6b7280", fontWeight: 700 }, children: "PAIR" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: previewShoeLabel })
-                ] })
-              ]
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "confirm-total-bar", style: { marginBottom: 16 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "ESTIMATED TOTAL" }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Pay at the branch after inspection" })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: selectedService.price.replace("From ", "") })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-            "div",
-            {
-              style: {
-                padding: "16px 18px",
-                borderRadius: 12,
-                border: otpVerified ? "1px solid #86efac" : "1px solid #e5e7eb",
-                background: otpVerified ? "#f0fdf4" : "#ffffff",
-                marginBottom: 20
-              },
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 10 }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8 }, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Mail, { size: 16, color: otpVerified ? "#16a34a" : "#dc2626" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { style: { fontSize: 13 }, children: "Email Verification Code" })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                    "span",
-                    {
-                      style: {
-                        fontSize: 11,
-                        fontWeight: 700,
-                        padding: "3px 9px",
-                        borderRadius: 999,
-                        background: otpVerified ? "#dcfce7" : "#fee2e2",
-                        color: otpVerified ? "#166534" : "#991b1b"
-                      },
-                      children: otpVerified ? "\u2713 Verified" : "Required"
-                    }
-                  )
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                    "input",
-                    {
-                      type: "email",
-                      value: customerEmail,
-                      onChange: (e) => {
-                        const val = e.target.value;
-                        setCustomerEmail(val);
-                        if (otpVerified || otpSent) {
-                          setOtpVerified(false);
-                          setOtpSent(false);
-                          setEnteredOtp("");
-                          setOtpNotice("");
-                        }
-                      },
-                      placeholder: "Enter your email address",
-                      style: {
-                        flex: 1,
-                        minWidth: 200,
-                        padding: "10px 12px",
-                        border: "1px solid #d1d5db",
-                        borderRadius: 8,
-                        fontSize: 13,
-                        background: "#fff"
-                      }
-                    }
-                  ),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                    "button",
-                    {
-                      type: "button",
-                      className: "outline",
-                      disabled: otpSending,
-                      style: { padding: "10px 14px", fontSize: 12.5 },
-                      onClick: handleSendBookingOtp,
-                      children: otpSending ? "Sending..." : otpSent ? "Resend Code" : "Send Code"
-                    }
-                  )
-                ] }),
-                accountEmail ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { fontSize: 11.5, color: "#4b5563", marginBottom: 8 }, children: [
-                  "Ready-for-pickup & status emails for this order will go to your account email: ",
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: accountEmail })
-                ] }) : customerEmail.trim().includes("@") && customerEmail.trim().includes(".") && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                  "div",
-                  {
-                    style: {
-                      fontSize: 11.5,
-                      marginBottom: 8,
-                      padding: "8px 10px",
-                      borderRadius: 8,
-                      background: detectedAccount.hasAccount ? "#ecfdf5" : "#f9fafb",
-                      border: `1px solid ${detectedAccount.hasAccount ? "#a7f3d0" : "#e5e7eb"}`,
-                      color: detectedAccount.hasAccount ? "#065f46" : "#4b5563"
-                    },
-                    children: detectedAccount.hasAccount ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "WashMyKicks Customer Account detected." }),
-                      " This booking will automatically appear in your Customer Dashboard for ",
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: customerEmail.trim().toLowerCase() }),
-                      "."
-                    ] }) : "Verify your email with the 6-digit code. If this email already has a WashMyKicks account, your booking will sync to your Customer Dashboard once verified."
-                  }
-                ),
-                otpSent && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginTop: 8 }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                    "input",
-                    {
-                      type: "text",
-                      maxLength: 6,
-                      value: enteredOtp,
-                      onChange: (e) => setEnteredOtp(e.target.value),
-                      placeholder: "6-digit code",
-                      style: {
-                        width: 170,
-                        padding: "10px 12px",
-                        border: "1px solid #d1d5db",
-                        borderRadius: 8,
-                        fontSize: 13,
-                        fontWeight: 700,
-                        letterSpacing: 3,
-                        background: "#fff"
-                      }
-                    }
-                  ),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                    "button",
-                    {
-                      type: "button",
-                      className: "primary",
-                      style: { padding: "10px 16px", fontSize: 12.5 },
-                      onClick: () => void handleVerifyOtp(),
-                      children: "Verify Code"
-                    }
-                  )
-                ] }),
-                otpNotice && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                  "div",
-                  {
-                    style: {
-                      marginTop: 8,
-                      fontSize: 12,
-                      fontWeight: 600,
-                      color: otpVerified ? "#166534" : "#b91c1c"
-                    },
-                    children: otpNotice
-                  }
-                )
-              ]
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-wizard-confirm-row", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "primary wmk-wizard-confirm-btn", onClick: handleConfirm, children: [
-            otpVerified ? "Confirm Drop-Off" : "Send Code & Confirm Drop-Off",
-            " ",
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChevronRight, { size: 16 })
-          ] }) })
-        ] })
-      ] })
-    ] });
-  }
-  function CustomerDashboard({
-    userMeta,
-    onUpdateUserMeta,
-    orders,
-    setOrders,
-    reviews,
-    setReviews,
-    servicesCatalog = services,
-    setPage,
-    onLogout,
-    initialTab = "Dashboard",
-    preselectedBranchId = 1,
-    preselectedFromMap = false
-  }) {
-    const [tab, setTab] = (0, import_react5.useState)(initialTab);
-    (0, import_react5.useEffect)(() => {
-      setTab(initialTab);
-    }, [initialTab]);
-    const [searchQuery, setSearchQuery] = (0, import_react5.useState)("");
-    const [toast, setToast] = (0, import_react5.useState)("");
-    const [mobileNavOpen, setMobileNavOpen] = (0, import_react5.useState)(false);
-    const [selectedOrderId, setSelectedOrderId] = (0, import_react5.useState)(orders[0]?.id || "WMK-2026-01842");
-    const savedPrefs = loadCustomerProfilePrefs(userMeta.email);
-    const [reviewRating, setReviewRating] = (0, import_react5.useState)(5);
-    const [reviewService, setReviewService] = (0, import_react5.useState)("Deep Cleaning");
-    const [reviewBranch, setReviewBranch] = (0, import_react5.useState)(savedPrefs?.branch || userMeta.branch || staffBranches[0]);
-    const [reviewQuote, setReviewQuote] = (0, import_react5.useState)("");
-    const [profileName, setProfileName] = (0, import_react5.useState)(savedPrefs?.name || userMeta.name);
-    const [profileEmail, setProfileEmail] = (0, import_react5.useState)(userMeta.email);
-    const [profilePhone, setProfilePhone] = (0, import_react5.useState)(savedPrefs?.phone || "");
-    const [profileBranch, setProfileBranch] = (0, import_react5.useState)(savedPrefs?.branch || userMeta.branch || staffBranches[0]);
-    (0, import_react5.useEffect)(() => {
-      const prefs = loadCustomerProfilePrefs(userMeta.email);
-      setProfileEmail(userMeta.email);
-      setProfileName(prefs?.name || userMeta.name);
-      setProfilePhone(prefs?.phone || "");
-      setProfileBranch(prefs?.branch || userMeta.branch || staffBranches[0]);
-    }, [userMeta.email]);
-    const preferredBranchId = findBranchIdByName(profileBranch);
-    const customerOrders = orders.filter(
-      (o) => !userMeta.email || o.email.trim().toLowerCase() === userMeta.email.trim().toLowerCase()
-    );
-    const activeOrders = customerOrders.filter((o) => o.status !== "Completed");
-    const completedOrders = customerOrders.filter((o) => o.status === "Completed");
-    const trackedOrder = customerOrders.find((o) => o.id === selectedOrderId) || customerOrders[0];
-    const nextAppointment = activeOrders[0] || null;
-    const customerNotifications = customerOrders.map((o) => ({
-      id: o.id,
-      title: o.status === "Ready for Pickup" ? `Ready for Pickup at ${o.branch.replace("Wash My Kicks \u2013 ", "")} \u2014 ${o.id}` : `${o.service} (${o.status}) \u2014 ${o.id}`,
-      body: o.status === "Ready for Pickup" ? `Your ${o.shoe} (${o.service}) is ready for pickup at ${o.branch}. A pickup email was sent to ${o.email || userMeta.email}.` : `Your ${o.shoe} at ${o.branch} is currently in stage: ${o.status}. Scheduled drop-off: ${o.date} at ${o.time}.`,
-      time: o.date,
-      unread: o.status !== "Completed"
-    }));
-    const unreadNotifCount = customerNotifications.filter((n) => n.unread).length;
-    const avatarInitials = profileName.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() || "").join("") || "CU";
-    const todayFormatted = (/* @__PURE__ */ new Date()).toLocaleDateString("en-US", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-      year: "numeric"
-    });
-    const sidebarItems = [
-      { key: "Dashboard", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(LayoutDashboard, { size: 17 }) },
-      { key: "Book Appointment", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Calendar, { size: 17 }) },
-      { key: "Track Shoes", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Package, { size: 17 }) },
-      {
-        key: "Notifications",
-        icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Bell, { size: 17 }),
-        badge: unreadNotifCount > 0 ? unreadNotifCount : void 0
-      },
-      { key: "Service History", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(History, { size: 17 }) },
-      { key: "Reviews", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Star, { size: 17 }) },
-      { key: "Profile", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(User, { size: 17 }) }
-    ];
-    const showToast = (msg) => {
-      setToast(msg);
-      setTimeout(() => setToast(""), 4e3);
-    };
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "dashboard", children: [
-      mobileNavOpen && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-        "div",
-        {
-          className: "sidebar-backdrop",
-          onClick: () => setMobileNavOpen(false),
-          "aria-hidden": "true"
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("aside", { className: `sidebar dark-sidebar ${mobileNavOpen ? "mobile-open" : ""}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "sidebar-top-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Brand, { onClick: () => setPage("home") }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            "button",
-            {
-              type: "button",
-              className: "sidebar-close-btn",
-              onClick: () => setMobileNavOpen(false),
-              "aria-label": "Close navigation menu",
-              children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(X, { size: 18 })
-            }
-          )
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "portal-label", children: "CUSTOMER PORTAL" }),
-        sidebarItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-          "button",
-          {
-            type: "button",
-            className: `sidebar-btn ${tab === item.key ? "selected" : ""}`,
-            onClick: () => {
-              setTab(item.key);
-              setMobileNavOpen(false);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            },
-            children: [
-              item.icon,
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: item.key }),
-              item.badge && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "sidebar-badge", children: item.badge })
-            ]
-          },
-          item.key
-        )),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-          "button",
-          {
-            type: "button",
-            className: "sidebar-btn",
-            onClick: () => {
-              setMobileNavOpen(false);
-              setPage("home");
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowLeft, { size: 17 }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Public Homepage" })
-            ]
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-          "button",
-          {
-            type: "button",
-            className: "sidebar-btn logout",
-            onClick: () => {
-              setMobileNavOpen(false);
-              onLogout();
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(LogOut, { size: 17 }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Log out" })
-            ]
-          }
-        )
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-main", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("header", { className: "dash-header", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            "button",
-            {
-              type: "button",
-              className: "dash-menu-btn",
-              onClick: () => setMobileNavOpen(true),
-              "aria-label": "Open navigation menu",
-              children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Menu, { size: 20 })
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-search", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Search, { size: 15 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-              "input",
-              {
-                value: searchQuery,
-                onChange: (e) => setSearchQuery(e.target.value),
-                placeholder: "Search your orders..."
-              }
-            )
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-user", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "dash-bell-btn", onClick: () => setTab("Notifications"), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Bell, { size: 17 }),
-              unreadNotifCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "badge-dot", children: unreadNotifCount })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-avatar", onClick: () => setTab("Profile"), style: { cursor: "pointer" }, children: avatarInitials }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-user-info", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: profileName }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("small", { children: [
-                "Customer \xB7 ",
-                profileBranch.replace("Wash My Kicks \u2013 ", "")
-              ] })
-            ] })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("nav", { className: "dash-mobile-tabs", "aria-label": "Customer portal tabs", children: sidebarItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-          "button",
-          {
-            type: "button",
-            className: `dash-mobile-tab ${tab === item.key ? "active" : ""}`,
-            onClick: () => {
-              setTab(item.key);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            },
-            children: [
-              item.icon,
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: item.key }),
-              item.badge && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dash-mobile-tab-badge", children: item.badge })
-            ]
-          },
-          item.key
-        )) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("main", { className: "dash-content", children: [
-          toast && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-            "div",
-            {
-              style: {
-                background: "#ecfdf5",
-                border: "1px solid #a7f3d0",
-                color: "#065f46",
-                padding: "12px 18px",
-                borderRadius: 12,
-                marginBottom: 20,
-                fontSize: 13,
-                fontWeight: 600,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between"
-              },
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-                  "\u2713 ",
-                  toast
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", onClick: () => setToast(""), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(X, { size: 15 }) })
-              ]
-            }
-          ),
-          tab === "Dashboard" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-breadcrumb", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "Dashboard" }),
-              " > Welcome, ",
-              profileName.split(" ")[0],
-              "."
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("h1", { style: { marginTop: 4 }, children: [
-              "Welcome, ",
-              profileName.split(" ")[0],
-              "."
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { children: [
-              profileBranch.replace("Wash My Kicks \u2013 ", ""),
-              " branch \xB7 ",
-              todayFormatted
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-grid", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("Track Shoes"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Package, { size: 18 }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Current Orders" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                    activeOrders.length,
-                    " orders"
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: activeOrders.length === 0 ? "No active orders yet" : `${activeOrders.length} in active care` })
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("Book Appointment"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon red", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Clock3, { size: 18 }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Upcoming Appointments" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: nextAppointment ? nextAppointment.date : "None" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: nextAppointment ? `${nextAppointment.time} \xB7 ${nextAppointment.branch.replace("Wash My Kicks \u2013 ", "")}` : "No scheduled drop-offs" })
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("Service History"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon green", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 18 }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Completed Services" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                    completedOrders.length,
-                    " pairs"
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: completedOrders.length === 0 ? "No completed pairs yet" : "100% quality checked" })
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("Notifications"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Bell, { size: 18 }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Recent Notifications" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                    unreadNotifCount,
-                    " unread"
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: unreadNotifCount === 0 ? "All caught up" : "Needs attention" })
-                ] })
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-action-banner", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: "Quick Actions" }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-action-banner-btns", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "primary", onClick: () => setTab("Book Appointment"), children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Calendar, { size: 15 }),
-                  " Book Appointment"
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "outline", onClick: () => setTab("Track Shoes"), children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Package, { size: 15 }),
-                  " Track Order"
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "outline", onClick: () => setTab("Reviews"), children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Star, { size: 15 }),
-                  " Leave Review"
-                ] })
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-dash-split", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-queue-card", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-queue-head", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "MY SHOE ORDERS" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: "Active & recent queue" })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "wmk-link-btn", onClick: () => setTab("Track Shoes"), children: "View all" })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "wmk-queue-table", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Job order" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Customer" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Shoe" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Service" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Branch" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Priority" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Status" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", {})
-                  ] }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: customerOrders.slice(0, 5).map((o, idx) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: o.id }) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.customer }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.shoe.split("\xB7")[0] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.service }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.branch.replace("Wash My Kicks \u2013 ", "") }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `wmk-priority-tag ${idx === 0 ? "high" : "normal"}`, children: idx === 0 ? "High" : "Normal" }) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(StatusBadge, { status: o.status }) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                      "button",
-                      {
-                        type: "button",
-                        className: "wmk-dots-btn",
-                        onClick: () => setTab("Track Shoes"),
-                        title: "Track order",
-                        children: "\u2022\u2022\u2022"
-                      }
-                    ) })
-                  ] }, o.id)) })
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-updates-card", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-updates-head", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: "Order updates" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "wmk-link-btn", onClick: () => setTab("Notifications"), children: "View all" })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-update-list", children: customerOrders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { padding: "18px 12px", textAlign: "center", color: "#6b7280", fontSize: 12.5 }, children: "No order updates yet. Book an appointment to start tracking." }) : customerOrders.slice(0, 3).map((o) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-                  "div",
-                  {
-                    className: "wmk-update-item",
-                    onClick: () => {
-                      setSelectedOrderId(o.id);
-                      setTab("Track Shoes");
-                    },
-                    children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-update-icon", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Sparkles, { size: 15 }) }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-update-body", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: o.status }),
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-                          o.id,
-                          " \xB7 ",
-                          o.date
-                        ] })
-                      ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChevronRight, { size: 15, className: "wmk-update-arrow" })
-                    ]
-                  },
-                  o.id
-                )) })
-              ] })
-            ] })
-          ] }),
-          tab === "Book Appointment" && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            CustomerBookAppointmentWizard,
-            {
-              initialBranchId: preselectedFromMap ? preselectedBranchId : preferredBranchId,
-              preselectedFromMap,
-              existingOrders: orders,
-              servicesCatalog,
-              defaultEmail: userMeta.email || profileEmail,
-              accountEmail: userMeta.email || profileEmail,
-              accountName: profileName || userMeta.name,
-              onCancel: () => setTab("Dashboard"),
-              onCompleteBooking: (newOrder) => {
-                const enrichedOrder = {
-                  ...newOrder,
-                  customer: profileName || newOrder.customer,
-                  email: userMeta.email || profileEmail || newOrder.email
-                };
-                setOrders((prev) => [enrichedOrder, ...prev]);
-                setSelectedOrderId(enrichedOrder.id);
-                showToast(
-                  `Drop-off booked! Job Order ${enrichedOrder.id} created for ${enrichedOrder.date} at ${enrichedOrder.time}. Confirmation sent to ${enrichedOrder.email}.`
-                );
-                setTab("Track Shoes");
-              }
-            }
-          ),
-          tab === "Track Shoes" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "LIVE ORDER TRACKING" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Track Shoes" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Real-time status updates and specialist documentation for your pairs." }),
-            trackedOrder ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-panel", style: { marginBottom: 18 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: trackedOrder.id }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: trackedOrder.shoe }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { style: { fontSize: 13, color: "#6b7280", margin: 0 }, children: [
-                      "Service: ",
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: trackedOrder.service }),
-                      " \xB7 Branch: ",
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: trackedOrder.branch }),
-                      " \xB7 Drop-off: ",
-                      trackedOrder.date,
-                      " (",
-                      trackedOrder.time,
-                      ")"
-                    ] })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(StatusBadge, { status: trackedOrder.status })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ServiceStatusTimeline, { currentStatus: trackedOrder.status }),
-                trackedOrder.assessmentNotes && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { background: "#f9fafb", border: "1px solid #e5e7eb", borderRadius: 12, padding: 16, marginTop: 14 }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { style: { fontSize: 12, display: "block", marginBottom: 4 }, children: [
-                    "Specialist Assessment Notes (",
-                    trackedOrder.specialist,
-                    "):"
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { style: { fontSize: 12.5, color: "#4b5563", margin: 0 }, children: trackedOrder.assessmentNotes })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-actions", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "primary", onClick: () => setTab("Reviews"), children: [
-                    "Proceed to Leave Feedback / Review ",
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 15 })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "outline", onClick: () => setTab("Book Appointment"), children: "Book Another Pair" })
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Job Order" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Sneaker Pair" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Service" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Branch" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Date" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Total" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Status" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Action" })
-                ] }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: customerOrders.map((o) => {
-                  const isCurrent = trackedOrder.id === o.id;
-                  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-                    "tr",
-                    {
-                      style: isCurrent ? { background: "#fef2f2" } : void 0,
-                      children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: o.id }) }),
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.shoe }),
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.service }),
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.branch }),
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.date }),
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: o.price }) }),
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(StatusBadge, { status: o.status }) }),
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                          "button",
-                          {
-                            type: "button",
-                            className: "confirm-change",
-                            style: isCurrent ? { fontWeight: 800, textDecoration: "underline" } : void 0,
-                            onClick: () => {
-                              setSelectedOrderId(o.id);
-                              window.scrollTo({ top: 0, behavior: "smooth" });
-                            },
-                            children: isCurrent ? "Tracking \u2713" : "Track / View"
-                          }
-                        ) })
-                      ]
-                    },
-                    o.id
-                  );
-                }) })
-              ] }) })
-            ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-panel", style: { padding: 28, textAlign: "center", color: "#6b7280" }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { style: { marginBottom: 14 }, children: "No job orders yet." }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "primary", onClick: () => setTab("Book Appointment"), children: [
-                "Book Your First Appointment ",
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 15 })
-              ] })
-            ] })
-          ] }),
-          tab === "Notifications" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "ALERTS & UPDATES" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Notifications" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Stay updated on assessments, cleaning milestones, and pickup readiness." }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", style: { display: "flex", flexDirection: "column", gap: 14 }, children: customerNotifications.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { padding: 24, textAlign: "center", color: "#6b7280" }, children: "No notifications yet. Notifications will appear here automatically once you book an appointment." }) : customerNotifications.map((n) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-              "div",
-              {
-                style: {
-                  padding: 16,
-                  borderRadius: 12,
-                  border: "1px solid #e5e7eb",
-                  background: n.unread ? "#fffbfb" : "#fff",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                  gap: 14
-                },
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { flex: "1 1 240px", minWidth: 0 }, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { style: { fontSize: 13.5, display: "block", marginBottom: 4 }, children: n.title }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { style: { fontSize: 12.5, color: "#6b7280", margin: 0 }, children: n.body }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { style: { fontSize: 11, color: "#9ca3af" }, children: n.time })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                    "button",
-                    {
-                      type: "button",
-                      className: "outline",
-                      onClick: () => {
-                        setSelectedOrderId(n.id);
-                        setTab("Track Shoes");
-                      },
-                      children: "View Order"
-                    }
-                  )
-                ]
-              },
-              n.id
-            )) })
-          ] }),
-          tab === "Service History" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "PAST & CURRENT CARE" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Service History" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Complete archive of all your sneaker care sessions with WashMyKicks." }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Job Order" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Sneaker Pair" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Service" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Branch" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Date" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Total" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Status" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Action" })
-              ] }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: customerOrders.map((o) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: o.id }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.shoe }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.service }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.branch }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.date }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: o.price }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(StatusBadge, { status: o.status }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                  "button",
-                  {
-                    type: "button",
-                    className: "confirm-change",
-                    onClick: () => {
-                      setSelectedOrderId(o.id);
-                      setTab("Track Shoes");
-                    },
-                    children: "Track / View"
-                  }
-                ) })
-              ] }, o.id)) })
-            ] }) })
-          ] }),
-          tab === "Reviews" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "CUSTOMER FEEDBACK" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Reviews" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Share your experience with our sneaker specialists." }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wizard-grid-2", style: { alignItems: "start" }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-                "form",
-                {
-                  className: "dash-panel",
-                  style: { marginTop: 0 },
-                  onSubmit: (e) => {
-                    e.preventDefault();
-                    if (!reviewQuote.trim()) return;
-                    void submitCustomerCrmInteraction({
-                      customerId: 1,
-                      interactionType: "REVIEW",
-                      customerMessage: reviewQuote,
-                      rating: reviewRating
-                    }).catch(() => null);
-                    setReviews((prev) => [
-                      {
-                        id: `r-${Date.now()}`,
-                        author: profileName,
-                        service: reviewService,
-                        branch: reviewBranch,
-                        rating: reviewRating,
-                        quote: reviewQuote,
-                        date: "March 28, 2026"
-                      },
-                      ...prev
-                    ]);
-                    setReviewQuote("");
-                    showToast("Thank you! Your review has been published.");
-                  },
-                  children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "SUBMIT FEEDBACK" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Leave a Review" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { style: { display: "block", fontSize: 12, fontWeight: 700, margin: "14px 0 6px" }, children: "Star Rating" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14 }, children: [1, 2, 3, 4, 5].map((num) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-                      "button",
-                      {
-                        type: "button",
-                        onClick: () => setReviewRating(num),
-                        style: {
-                          padding: "8px 12px",
-                          borderRadius: 8,
-                          border: "1px solid #e5e7eb",
-                          background: reviewRating >= num ? "#fef2f2" : "#fff",
-                          color: reviewRating >= num ? "#dc2626" : "#9ca3af",
-                          fontWeight: 700
-                        },
-                        children: [
-                          "\u2605 ",
-                          num
-                        ]
-                      },
-                      num
-                    )) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { style: { display: "block", fontSize: 12, fontWeight: 700, margin: "14px 0 6px" }, children: [
-                      "Service Received",
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                        "select",
-                        {
-                          value: reviewService,
-                          onChange: (e) => setReviewService(e.target.value),
-                          style: { width: "100%", padding: 11, border: "1px solid #d1d5db", borderRadius: 8, marginTop: 6 },
-                          children: services.map((s) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: s.title, children: s.title }, s.id))
-                        }
-                      )
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { style: { display: "block", fontSize: 12, fontWeight: 700, margin: "14px 0 6px" }, children: [
-                      "Branch",
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                        "select",
-                        {
-                          value: reviewBranch,
-                          onChange: (e) => setReviewBranch(e.target.value),
-                          style: { width: "100%", padding: 11, border: "1px solid #d1d5db", borderRadius: 8, marginTop: 6 },
-                          children: staffBranches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: b, children: b }, b))
-                        }
-                      )
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { style: { display: "block", fontSize: 12, fontWeight: 700, margin: "14px 0 6px" }, children: [
-                      "Your Feedback",
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                        "textarea",
-                        {
-                          required: true,
-                          rows: 3,
-                          value: reviewQuote,
-                          onChange: (e) => setReviewQuote(e.target.value),
-                          placeholder: "How did your kicks turn out?",
-                          style: { width: "100%", padding: 12, border: "1px solid #d1d5db", borderRadius: 8, marginTop: 6 }
-                        }
-                      )
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "submit", className: "primary", style: { marginTop: 12 }, children: [
-                      "Submit Review ",
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 15 })
-                    ] })
-                  ]
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-panel", style: { marginTop: 0 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "RECENT COMMUNITY REVIEWS" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Customer Stories" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: 14 }, children: reviews.map((r) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { padding: 14, border: "1px solid #f0eeeb", borderRadius: 10 }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { color: "#dc2626", fontSize: 13 }, children: "\u2605".repeat(r.rating) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { style: { fontWeight: 600, fontSize: 13.5, margin: "6px 0" }, children: [
-                    "\u201C",
-                    r.quote,
-                    "\u201D"
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("small", { style: { color: "#6b7280", fontSize: 11.5 }, children: [
-                    r.author,
-                    " \xB7 ",
-                    r.service,
-                    " \xB7 ",
-                    r.branch
-                  ] })
-                ] }, r.id)) })
-              ] })
-            ] })
-          ] }),
-          tab === "Profile" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "ACCOUNT SETTINGS" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Profile" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Manage your personal information and preferred drop-off branch." }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-              "form",
-              {
-                className: "dash-panel",
-                style: { maxWidth: 620 },
-                onSubmit: (e) => {
-                  e.preventDefault();
-                  const targetEmail = userMeta.email || profileEmail;
-                  saveCustomerProfilePrefs(targetEmail, {
-                    name: profileName.trim(),
-                    phone: profilePhone.trim(),
-                    branch: profileBranch
-                  });
-                  onUpdateUserMeta?.({
-                    name: profileName.trim() || userMeta.name,
-                    branch: profileBranch
-                  });
-                  showToast(
-                    `Profile saved. Preferred pickup branch: ${profileBranch.replace("Wash My Kicks \u2013 ", "")} (notifications go to ${targetEmail}).`
-                  );
-                },
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wizard-grid-2", children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { style: { fontSize: 12, fontWeight: 700 }, children: [
-                      "Full Name",
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                        "input",
-                        {
-                          value: profileName,
-                          onChange: (e) => setProfileName(e.target.value),
-                          style: { width: "100%", padding: 11, border: "1px solid #d1d5db", borderRadius: 8, marginTop: 6 }
-                        }
-                      )
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { style: { fontSize: 12, fontWeight: 700 }, children: [
-                      "Login Email (Pickup Notifications)",
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                        "input",
-                        {
-                          value: profileEmail,
-                          readOnly: Boolean(userMeta.email),
-                          onChange: (e) => setProfileEmail(e.target.value),
-                          style: {
-                            width: "100%",
-                            padding: 11,
-                            border: "1px solid #d1d5db",
-                            borderRadius: 8,
-                            marginTop: 6,
-                            background: userMeta.email ? "#f9fafb" : "#fff",
-                            color: "#374151"
-                          }
-                        }
-                      )
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { style: { fontSize: 12, fontWeight: 700 }, children: [
-                      "Mobile Number",
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                        "input",
-                        {
-                          value: profilePhone,
-                          onChange: (e) => setProfilePhone(e.target.value),
-                          style: { width: "100%", padding: 11, border: "1px solid #d1d5db", borderRadius: 8, marginTop: 6 }
-                        }
-                      )
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { style: { fontSize: 12, fontWeight: 700 }, children: [
-                      "Preferred Branch",
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                        "select",
-                        {
-                          value: profileBranch,
-                          onChange: (e) => setProfileBranch(e.target.value),
-                          style: { width: "100%", padding: 11, border: "1px solid #d1d5db", borderRadius: 8, marginTop: 6 },
-                          children: staffBranches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: b, children: b }, b))
-                        }
-                      )
-                    ] })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-actions", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "submit", className: "primary", children: "Save Profile Changes" }) })
-                ]
-              }
-            )
-          ] })
-        ] })
-      ] })
-    ] });
-  }
-  function StaffDashboard({
-    userMeta,
-    orders,
-    setOrders,
-    inventory,
-    setInventory,
-    onLogout
-  }) {
-    const [tab, setTab] = (0, import_react5.useState)("Dashboard");
-    const [selectedOrderId, setSelectedOrderId] = (0, import_react5.useState)(orders[0]?.id || "WMK-2026-0046");
-    const [toast, setToast] = (0, import_react5.useState)("");
-    const [mobileNavOpen, setMobileNavOpen] = (0, import_react5.useState)(false);
-    const staffPendingCount = orders.filter((o) => o.status === "Pending Assessment").length;
-    const staffInProgressCount = orders.filter((o) => o.status === "In Progress" || o.status === "Quality Check").length;
-    const staffCompletedCount = orders.filter((o) => o.status === "Completed").length;
-    const staffLowStockItems = inventory.filter(
-      (i) => (!userMeta.branch || i.branch === userMeta.branch) && getInventoryStatus(i.stock, i.target) !== "Healthy"
-    );
-    const staffAlerts = [
-      ...orders.filter((o) => o.status !== "Completed").map((o) => ({
-        id: `order-${o.id}`,
-        title: o.status === "Pending Assessment" ? `New Drop-Off Assigned \u2014 ${o.id}` : `Service Update Needed (${o.status}) \u2014 ${o.id}`,
-        body: o.status === "Pending Assessment" ? `${o.customer} dropped off ${o.shoe} for ${o.service} at ${o.branch.replace("Wash My Kicks \u2013 ", "")}. Please complete initial Shoe Assessment.` : `${o.shoe} (${o.service}) is currently "${o.status}". Update 4-Angle Documentation or service status.`,
-        targetTab: o.status === "Pending Assessment" ? "Shoe Assessment" : "Before & After Documentation",
-        orderId: o.id
-      })),
-      ...staffLowStockItems.map((item) => ({
-        id: `inv-${item.id}`,
-        title: `Branch Inventory Low Alert \u2014 ${item.branch.replace("Wash My Kicks \u2013 ", "")}`,
-        body: `${item.name} is down to ${item.stock} / ${item.target} units. Check the Inventory module to restock or transfer.`,
-        targetTab: "Inventory"
-      }))
-    ];
-    const staffUnreadCount = staffAlerts.length;
-    const staffInitials = userMeta.name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() || "").join("") || "ST";
-    const staffTodayStr = (/* @__PURE__ */ new Date()).toLocaleDateString("en-US", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-      year: "numeric"
-    });
-    const sidebarItems = [
-      { key: "Dashboard", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(LayoutDashboard, { size: 17 }) },
-      { key: "Job Orders", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ClipboardCheck, { size: 17 }) },
-      { key: "Shoe Assessment", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Wrench, { size: 17 }) },
-      { key: "Before & After Documentation", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Camera, { size: 17 }) },
-      { key: "Assigned Services", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Briefcase, { size: 17 }) },
-      { key: "Inventory", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Package, { size: 17 }) },
-      { key: "Customers", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Users, { size: 17 }) },
-      {
-        key: "Notifications",
-        icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Bell, { size: 17 }),
-        badge: staffUnreadCount > 0 ? staffUnreadCount : void 0
-      }
-    ];
-    const showToast = (msg) => {
-      setToast(msg);
-      setTimeout(() => setToast(""), 4e3);
-    };
-    const updateOrderStatus = (id, nextStatus) => {
-      void applyOrderStatusUpdate({
-        id,
-        nextStatus,
-        orders,
-        setOrders,
-        showToast,
-        actorName: userMeta.name
-      });
-    };
-    const handleUploadAnglePhoto = (orderId, angle, side, dataUrl) => {
-      setOrders(
-        (prev) => prev.map(
-          (o) => o.id === orderId ? {
-            ...o,
-            docs: {
-              ...o.docs,
-              [angle]: {
-                ...o.docs[angle],
-                [side]: dataUrl
-              }
-            }
-          } : o
-        )
-      );
-      void uploadAssessmentPhotoToStorage({
-        branchId: 1,
-        orderId: Number(orderId.replace(/\D/g, "")) || 46,
-        assessmentId: Number(orderId.replace(/\D/g, "")) || 46,
-        side,
-        angle,
-        fileOrDataUrl: dataUrl
-      }).catch(() => null);
-      const angleNames = {
-        left: "Left side",
-        right: "Right side",
-        toe: "Toe box",
-        sole: "Outsole / Sole"
-      };
-      showToast(`Uploaded ${angleNames[angle]} (${side.toUpperCase()}) photo for ${orderId}.`);
-    };
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "dashboard", children: [
-      mobileNavOpen && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-        "div",
-        {
-          className: "sidebar-backdrop",
-          onClick: () => setMobileNavOpen(false),
-          "aria-hidden": "true"
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("aside", { className: `sidebar dark-sidebar ${mobileNavOpen ? "mobile-open" : ""}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "sidebar-top-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Brand, {}),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            "button",
-            {
-              type: "button",
-              className: "sidebar-close-btn",
-              onClick: () => setMobileNavOpen(false),
-              "aria-label": "Close navigation menu",
-              children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(X, { size: 18 })
-            }
-          )
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "portal-label", children: "STAFF PORTAL" }),
-        sidebarItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-          "button",
-          {
-            type: "button",
-            className: `sidebar-btn ${tab === item.key ? "selected" : ""}`,
-            onClick: () => {
-              setTab(item.key);
-              setMobileNavOpen(false);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            },
-            children: [
-              item.icon,
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: item.key }),
-              item.badge && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "sidebar-badge", children: item.badge })
-            ]
-          },
-          item.key
-        )),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-          "button",
-          {
-            type: "button",
-            className: "sidebar-btn logout",
-            onClick: () => {
-              setMobileNavOpen(false);
-              onLogout();
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(LogOut, { size: 17 }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Log out" })
-            ]
-          }
-        )
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-main", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("header", { className: "dash-header", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            "button",
-            {
-              type: "button",
-              className: "dash-menu-btn",
-              onClick: () => setMobileNavOpen(true),
-              "aria-label": "Open navigation menu",
-              children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Menu, { size: 20 })
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-search", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Search, { size: 15 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { placeholder: "Search orders and customers..." })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-user", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "dash-bell-btn", onClick: () => setTab("Notifications"), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Bell, { size: 17 }),
-              staffUnreadCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "badge-dot", children: staffUnreadCount })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-avatar", children: staffInitials }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-user-info", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: userMeta.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("small", { children: [
-                "Staff \xB7 ",
-                (userMeta.branch || "Wash My Kicks \u2013 Pasig City").replace("Wash My Kicks \u2013 ", "")
-              ] })
-            ] })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("nav", { className: "dash-mobile-tabs", "aria-label": "Staff portal tabs", children: sidebarItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-          "button",
-          {
-            type: "button",
-            className: `dash-mobile-tab ${tab === item.key ? "active" : ""}`,
-            onClick: () => {
-              setTab(item.key);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            },
-            children: [
-              item.icon,
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: item.key }),
-              item.badge && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dash-mobile-tab-badge", children: item.badge })
-            ]
-          },
-          item.key
-        )) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("main", { className: "dash-content", children: [
-          toast && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-            "div",
-            {
-              style: {
-                background: "#ecfdf5",
-                border: "1px solid #a7f3d0",
-                color: "#065f46",
-                padding: "12px 18px",
-                borderRadius: 12,
-                marginBottom: 20,
-                fontSize: 13,
-                fontWeight: 600
-              },
-              children: [
-                "\u2713 ",
-                toast
-              ]
-            }
-          ),
-          tab === "Dashboard" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-breadcrumb", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "Dashboard" }),
-              " > Welcome, ",
-              userMeta.name.split(" ")[0],
-              "."
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("h1", { style: { marginTop: 4 }, children: [
-              "Welcome, ",
-              userMeta.name.split(" ")[0],
-              "."
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { children: [
-              (userMeta.branch || "Wash My Kicks \u2013 Pasig City").replace("Wash My Kicks \u2013 ", ""),
-              " branch \xB7 ",
-              staffTodayStr
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-grid", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("Job Orders"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Package, { size: 18 }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Assigned Orders" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                    orders.length,
-                    " orders"
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: orders.length === 0 ? "No active orders yet" : "Live branch queue" })
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("Assigned Services"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon red", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Clock3, { size: 18 }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Orders In Progress" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                    staffInProgressCount,
-                    " pairs"
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: staffInProgressCount === 0 ? "No pairs in progress" : "Active service stage" })
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("Job Orders"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon green", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 18 }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Orders Completed" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                    staffCompletedCount,
-                    " pairs"
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: staffCompletedCount === 0 ? "No completed pairs yet" : "Quality checked" })
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("Shoe Assessment"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Sparkles, { size: 18 }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Pending Assessments" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                    staffPendingCount,
-                    " pairs"
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: staffPendingCount === 0 ? "All assessed" : "Needs attention" })
-                ] })
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-action-banner", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: "Quick Actions" }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-action-banner-btns", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "primary", onClick: () => setTab("Shoe Assessment"), children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Sparkles, { size: 15 }),
-                  " Create Assessment"
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "outline", onClick: () => setTab("Before & After Documentation"), children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Camera, { size: 15 }),
-                  " Upload Photos"
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "outline", onClick: () => setTab("Assigned Services"), children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Settings, { size: 15 }),
-                  " Update Status"
-                ] })
-              ] })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-dash-split", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-queue-card", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-queue-head", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "MY ASSIGNED ORDERS" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: "Today's priority queue" })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "wmk-link-btn", onClick: () => setTab("Job Orders"), children: "View all" })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "wmk-queue-table", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Job order" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Customer" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Shoe" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Service" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Branch" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Priority" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Status" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", {})
-                  ] }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: orders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 8, style: { textAlign: "center", color: "#6b7280", padding: 18 }, children: "No orders yet." }) }) : orders.slice(0, 5).map((row, idx) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: row.id }) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: row.customer }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: row.shoe }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: row.service }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: row.branch.replace("Wash My Kicks \u2013 ", "") }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `wmk-priority-tag ${idx === 0 ? "high" : "normal"}`, children: idx === 0 ? "High" : "Normal" }) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(StatusBadge, { status: row.status }) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                      "button",
-                      {
-                        type: "button",
-                        className: "wmk-dots-btn",
-                        onClick: () => {
-                          setSelectedOrderId(row.id);
-                          setTab("Shoe Assessment");
-                        },
-                        title: "Open order actions",
-                        children: "\u2022\u2022\u2022"
-                      }
-                    ) })
-                  ] }, row.id)) })
-                ] })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-updates-card", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-updates-head", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: "Branch updates" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "wmk-link-btn", onClick: () => setTab("Notifications"), children: "View all" })
-                ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-update-list", children: orders.length === 0 && staffLowStockItems.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { padding: "14px 4px", color: "#6b7280", fontSize: 13 }, children: "No branch updates yet. Updates will appear here as orders are booked or inventory changes." }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_jsx_runtime3.Fragment, { children: orders.slice(0, 3).map((ord) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-                  "div",
-                  {
-                    className: "wmk-update-item",
-                    onClick: () => {
-                      setSelectedOrderId(ord.id);
-                      setTab(ord.status === "Pending Assessment" ? "Shoe Assessment" : "Before & After Documentation");
-                    },
-                    children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-update-icon", children: ord.status === "Completed" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 15 }) : ord.status === "Pending Assessment" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Sparkles, { size: 15 }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Camera, { size: 15 }) }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-update-body", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: ord.status === "Pending Assessment" ? "Assessment requested" : ord.status }),
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-                          ord.id,
-                          " \xB7 ",
-                          ord.date
-                        ] })
-                      ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChevronRight, { size: 15, className: "wmk-update-arrow" })
-                    ]
-                  },
-                  ord.id
-                )) }) })
-              ] })
-            ] })
-          ] }),
-          tab === "Job Orders" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 14 }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "BRANCH QUEUE" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Job Orders" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Select a job order to update service progress or proceed to shoe assessment & documentation." })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-                "button",
-                {
-                  type: "button",
-                  className: "outline",
-                  style: { display: "inline-flex", alignItems: "center", gap: 6 },
-                  onClick: () => {
-                    const fileName = `WashMyKicks_Staff_JobOrders_${exportDateStamp()}.xlsx`;
-                    downloadExcel(fileName, [
-                      {
-                        name: "Job Orders",
-                        headers: ["Job Order ID", "Customer", "Email", "Shoe Pair", "Service", "Branch", "Date", "Time", "Price (PHP)", "Assessed", "Status"],
-                        rows: orders.map((o) => [
-                          o.id,
-                          o.customer,
-                          o.email,
-                          o.shoe,
-                          o.service,
-                          o.branch,
-                          o.date,
-                          o.time,
-                          pesoToNumber(o.price),
-                          o.assessed ? "Yes" : "Pending",
-                          o.status
-                        ])
-                      }
-                    ]);
-                    showToast(`Exported ${orders.length} job orders to ${fileName}.`);
-                  },
-                  children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Download, { size: 15 }),
-                    " Export Job Orders (.xlsx)"
-                  ]
-                }
-              )
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Job Order" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Customer" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Shoe Pair" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Service" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Assessed" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Status" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Update Status" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Workflow" })
-              ] }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: orders.map((o) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: o.id }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.customer }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.shoe }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.service }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.assessed ? "\u2714 Yes" : "Pending" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(StatusBadge, { status: o.status }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                  StatusSelect,
-                  {
-                    value: o.status,
-                    onChange: (next) => updateOrderStatus(o.id, next)
-                  }
-                ) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { style: { display: "flex", gap: 8 }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                    "button",
-                    {
-                      type: "button",
-                      className: "outline",
-                      style: { padding: "6px 10px", fontSize: 11 },
-                      onClick: () => {
-                        setSelectedOrderId(o.id);
-                        setTab("Shoe Assessment");
-                      },
-                      children: "Assess"
-                    }
-                  ),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-                    "button",
-                    {
-                      type: "button",
-                      className: "primary",
-                      style: { padding: "6px 10px", fontSize: 11 },
-                      onClick: () => {
-                        setSelectedOrderId(o.id);
-                        setTab("Before & After Documentation");
-                      },
-                      children: [
-                        "4-Angle Docs ",
-                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 12 })
-                      ]
-                    }
-                  )
-                ] })
-              ] }, o.id)) })
-            ] }) })
-          ] }),
-          tab === "Shoe Assessment" && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            StaffShoeAssessmentModule,
-            {
-              orders,
-              selectedOrderId,
-              onSelectOrder: setSelectedOrderId,
-              onSaveDraft: (msg, draftUpdate) => {
-                if (draftUpdate) {
-                  setOrders(
-                    (prev) => prev.map(
-                      (o) => o.id === draftUpdate.orderId ? {
-                        ...o,
-                        shoe: draftUpdate.shoeLabel || o.shoe,
-                        shoeBrand: draftUpdate.shoeBrand || o.shoeBrand,
-                        shoeModel: draftUpdate.shoeModel || o.shoeModel,
-                        specialist: userMeta.name,
-                        assessmentNotes: draftUpdate.notes,
-                        conditionTags: draftUpdate.conditions
-                      } : o
-                    )
-                  );
-                }
-                showToast(msg);
-              },
-              onUploadIntakePhoto: (orderId, angle, url) => handleUploadAnglePhoto(orderId, angle, "before", url),
-              onCompleteAssessment: (orderId, notes, conditions, shoeLabel, shoeBrand, shoeModel) => {
-                void upsertShoeAssessmentRecord({
-                  orderId: Number(orderId.replace(/\D/g, "")) || 46,
-                  shoeCondition: conditions.join(", "),
-                  damageFindings: notes,
-                  recommendations: "Restoration + Deep Clean",
-                  serviceNotes: notes,
-                  assessmentStatus: "Completed"
-                }).catch(() => null);
-                setOrders(
-                  (prev) => prev.map(
-                    (o) => o.id === orderId ? {
-                      ...o,
-                      shoe: shoeLabel || o.shoe,
-                      shoeBrand: shoeBrand ?? o.shoeBrand,
-                      shoeModel: shoeModel ?? o.shoeModel,
-                      specialist: userMeta.name,
-                      assessed: true,
-                      status: "In Progress",
-                      stageIndex: 3,
-                      assessmentNotes: notes,
-                      conditionTags: conditions
-                    } : o
-                  )
-                );
-                showToast(`Assessment completed for ${orderId} by ${userMeta.name}. Order moved to "In Progress".`);
-              }
-            }
-          ),
-          tab === "Before & After Documentation" && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            BeforeAfterDocumentationModule,
-            {
-              orders,
-              selectedOrderId,
-              onSelectOrder: setSelectedOrderId,
-              onUploadAnglePhoto: handleUploadAnglePhoto,
-              onUpdateOrderStatus: updateOrderStatus,
-              onBackToDashboard: () => setTab("Dashboard")
-            }
-          ),
-          tab === "Assigned Services" && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            StaffAssignedServicesModule,
-            {
-              orders,
-              selectedOrderId,
-              onSelectOrder: setSelectedOrderId,
-              onSaveStatus: updateOrderStatus,
-              onOpenDocumentation: (id) => {
-                setSelectedOrderId(id);
-                setTab("Before & After Documentation");
-              },
-              onBackToDashboard: () => setTab("Dashboard")
-            }
-          ),
-          tab === "Inventory" && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            InventoryManagementModule,
-            {
-              roleLabel: "STAFF",
-              branches: staffBranches,
-              defaultBranch: userMeta.branch || staffBranches[0],
-              inventory,
-              setInventory,
-              onBackToDashboard: () => setTab("Dashboard"),
-              onNotify: showToast
-            }
-          ),
-          tab === "Customers" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 14 }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "BRANCH DIRECTORY" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Customers" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Customers with active or recent shoe orders at your branch." })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-                "button",
-                {
-                  type: "button",
-                  className: "outline",
-                  style: { display: "inline-flex", alignItems: "center", gap: 6 },
-                  onClick: () => {
-                    const fileName = `WashMyKicks_Branch_Customers_${exportDateStamp()}.xlsx`;
-                    downloadExcel(fileName, [
-                      {
-                        name: "Branch Customers",
-                        headers: ["Customer Name", "Email", "Active Pair", "Service", "Branch", "Order Status"],
-                        rows: orders.map((o) => [o.customer, o.email, o.shoe, o.service, o.branch, o.status])
-                      }
-                    ]);
-                    showToast(`Exported ${orders.length} customer records to ${fileName}.`);
-                  },
-                  children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Download, { size: 15 }),
-                    " Export Customers (.xlsx)"
-                  ]
-                }
-              )
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Customer Name" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Email" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Active Pair" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Service" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Order Status" })
-              ] }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: orders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 5, style: { textAlign: "center", color: "#6b7280", padding: 18 }, children: "No customer orders recorded at your branch yet." }) }) : orders.map((o) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: o.customer }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.email }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.shoe }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.service }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(StatusBadge, { status: o.status }) })
-              ] }, o.id)) })
-            ] }) })
-          ] }),
-          tab === "Notifications" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "STAFF ALERTS" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Notifications" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Branch drop-off alerts, documentation checks, and low-stock notifications." }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", style: { display: "flex", flexDirection: "column", gap: 12 }, children: staffAlerts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { padding: 18, textAlign: "center", color: "#6b7280", fontSize: 13.5 }, children: "No branch notifications or alerts yet. Alerts will appear here when customers book appointments or stock runs low." }) : staffAlerts.map((alert) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-              "div",
-              {
-                style: { padding: 14, border: "1px solid #e5e7eb", borderRadius: 10, cursor: "pointer" },
-                onClick: () => {
-                  if (alert.orderId) setSelectedOrderId(alert.orderId);
-                  setTab(alert.targetTab);
-                },
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: alert.title }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { style: { fontSize: 12.5, color: "#6b7280", margin: "4px 0 0" }, children: alert.body })
-                ]
-              },
-              alert.id
-            )) })
-          ] })
-        ] })
-      ] })
-    ] });
   }
   function AdminDashboard({
     userMeta,
@@ -35086,38 +31581,80 @@ ${suffix}`;
     onLogout
   }) {
     const [tab, setTab] = (0, import_react5.useState)("Dashboard");
+    const [searchQuery, setSearchQuery] = (0, import_react5.useState)("");
     const [toast, setToast] = (0, import_react5.useState)("");
+    const toastTimerRef = (0, import_react5.useRef)(null);
     const [mobileNavOpen, setMobileNavOpen] = (0, import_react5.useState)(false);
+    (0, import_react5.useEffect)(() => {
+      if (!mobileNavOpen) return;
+      const handleKeyDown = (e) => {
+        if (e.key === "Escape") setMobileNavOpen(false);
+      };
+      window.addEventListener("keydown", handleKeyDown);
+      return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [mobileNavOpen]);
+    (0, import_react5.useEffect)(() => {
+      return () => {
+        if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+      };
+    }, []);
     const [editingServiceId, setEditingServiceId] = (0, import_react5.useState)(null);
     const [newSvcTitle, setNewSvcTitle] = (0, import_react5.useState)("");
     const [newSvcCopy, setNewSvcCopy] = (0, import_react5.useState)("");
     const [newSvcPrice, setNewSvcPrice] = (0, import_react5.useState)("\u20B1500");
-    const [newSvcDuration, setNewSvcDuration] = (0, import_react5.useState)("2\u20134 days");
+    const [newSvcDuration, setNewSvcDuration] = (0, import_react5.useState)("2-4 days");
     const [usersList, setUsersList] = (0, import_react5.useState)(() => loadCachedProductionData().users);
     const [auditLogs, setAuditLogs] = (0, import_react5.useState)([]);
     (0, import_react5.useEffect)(() => {
       fetchLiveProductionData().then((res) => {
         if (res.users.length > 0) setUsersList(res.users);
-        if (res.auditLogs.length > 0) setAuditLogs(res.auditLogs);
+        if (res.auditLogs.length > 0) setAuditLogs(res.auditLogs.map(mapErdAuditLog));
       }).catch(() => {
       });
     }, [orders.length]);
     const sidebarItems = [
-      { key: "Dashboard", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(LayoutDashboard, { size: 17 }) },
-      { key: "Branches", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Building2, { size: 17 }) },
-      { key: "Services", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Sparkles, { size: 17 }) },
-      { key: "Inventory", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Package, { size: 17 }) },
-      { key: "CRM", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Users, { size: 17 }) },
-      { key: "Job Orders", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ClipboardCheck, { size: 17 }) },
-      { key: "Reports", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChartColumn, { size: 17 }) },
-      { key: "Audit Trail", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(FileText, { size: 17 }) },
-      { key: "User Management", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ShieldCheck, { size: 17 }) },
-      { key: "Settings", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Settings, { size: 17 }) }
+      { key: "Dashboard", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(LayoutDashboard, { size: 17, "aria-hidden": "true" }) },
+      { key: "Branches", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Building2, { size: 17, "aria-hidden": "true" }) },
+      { key: "Services", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Sparkles, { size: 17, "aria-hidden": "true" }) },
+      { key: "Inventory", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Package, { size: 17, "aria-hidden": "true" }) },
+      { key: "CRM", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Users, { size: 17, "aria-hidden": "true" }) },
+      { key: "Job Orders", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ClipboardCheck, { size: 17, "aria-hidden": "true" }) },
+      { key: "Reports", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChartColumn, { size: 17, "aria-hidden": "true" }) },
+      { key: "Audit Trail", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(FileText, { size: 17, "aria-hidden": "true" }) },
+      { key: "User Management", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ShieldCheck, { size: 17, "aria-hidden": "true" }) },
+      { key: "Settings", icon: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Settings, { size: 17, "aria-hidden": "true" }) }
     ];
     const showToast = (msg) => {
       setToast(msg);
-      setTimeout(() => setToast(""), 4e3);
+      if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = window.setTimeout(() => setToast(""), 4e3);
     };
+    const normalizedSearch = searchQuery.trim().toLowerCase();
+    const filteredOrders = normalizedSearch ? orders.filter(
+      (o) => [o.id, o.customer, o.email, o.shoe, o.service, o.branch, o.specialist, o.status].some(
+        (v) => String(v || "").toLowerCase().includes(normalizedSearch)
+      )
+    ) : orders;
+    const filteredUsers = normalizedSearch ? usersList.filter(
+      (u) => [u.id, u.name, u.email, u.role, u.branch].some(
+        (v) => String(v || "").toLowerCase().includes(normalizedSearch)
+      )
+    ) : usersList;
+    const filteredBranches = normalizedSearch ? wizardBranches.filter(
+      (b) => [String(b.id).padStart(2, "0"), b.name, b.address, "active"].some(
+        (v) => String(v || "").toLowerCase().includes(normalizedSearch)
+      )
+    ) : wizardBranches;
+    const filteredServices = normalizedSearch ? servicesCatalog.filter(
+      (svc) => [svc.id, svc.title, svc.copy, svc.price, svc.duration, svc.archived ? "archived hidden" : "active"].some(
+        (v) => String(v || "").toLowerCase().includes(normalizedSearch)
+      )
+    ) : servicesCatalog;
+    const filteredAuditLogs = normalizedSearch ? auditLogs.filter(
+      (log) => [log.time, log.actor, log.role, log.action, log.target].some(
+        (v) => String(v || "").toLowerCase().includes(normalizedSearch)
+      )
+    ) : auditLogs;
     const lowStockCount = inventory.filter(
       (i) => getInventoryStatus(i.stock, i.target) !== "Healthy"
     ).length;
@@ -35141,54 +31678,65 @@ ${suffix}`;
           "aria-hidden": "true"
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("aside", { className: `sidebar dark-sidebar ${mobileNavOpen ? "mobile-open" : ""}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "sidebar-top-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Brand, {}),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-            "button",
-            {
-              type: "button",
-              className: "sidebar-close-btn",
-              onClick: () => setMobileNavOpen(false),
-              "aria-label": "Close navigation menu",
-              children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(X, { size: 18 })
-            }
-          )
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "portal-label", children: "ADMINISTRATOR PORTAL" }),
-        sidebarItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-          "button",
-          {
-            type: "button",
-            className: `sidebar-btn ${tab === item.key ? "selected" : ""}`,
-            onClick: () => {
-              setTab(item.key);
-              setMobileNavOpen(false);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            },
-            children: [
-              item.icon,
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: item.key })
-            ]
-          },
-          item.key
-        )),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-          "button",
-          {
-            type: "button",
-            className: "sidebar-btn logout",
-            onClick: () => {
-              setMobileNavOpen(false);
-              onLogout();
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(LogOut, { size: 17 }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Log out" })
-            ]
-          }
-        )
-      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+        "aside",
+        {
+          id: "admin-sidebar-nav",
+          "aria-label": "Administrator portal navigation",
+          role: mobileNavOpen ? "dialog" : void 0,
+          "aria-modal": mobileNavOpen ? true : void 0,
+          className: `sidebar dark-sidebar ${mobileNavOpen ? "mobile-open" : ""}`,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "sidebar-top-row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Brand, {}),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: "sidebar-close-btn",
+                  onClick: () => setMobileNavOpen(false),
+                  "aria-label": "Close navigation menu",
+                  children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(X, { size: 18, "aria-hidden": "true" })
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "portal-label", children: "ADMINISTRATOR PORTAL" }),
+            sidebarItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+              "button",
+              {
+                type: "button",
+                "aria-current": tab === item.key ? "page" : void 0,
+                className: `sidebar-btn ${tab === item.key ? "selected" : ""}`,
+                onClick: () => {
+                  setTab(item.key);
+                  setMobileNavOpen(false);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                },
+                children: [
+                  item.icon,
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: item.key })
+                ]
+              },
+              item.key
+            )),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "sidebar-btn logout",
+                onClick: () => {
+                  setMobileNavOpen(false);
+                  onLogout();
+                },
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(LogOut, { size: 17, "aria-hidden": "true" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Log out" })
+                ]
+              }
+            )
+          ]
+        }
+      ),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-main", children: [
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("header", { className: "dash-header", children: [
           /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
@@ -35198,19 +31746,48 @@ ${suffix}`;
               className: "dash-menu-btn",
               onClick: () => setMobileNavOpen(true),
               "aria-label": "Open navigation menu",
-              children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Menu, { size: 20 })
+              "aria-expanded": mobileNavOpen,
+              "aria-controls": "admin-sidebar-nav",
+              children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Menu, { size: 20, "aria-hidden": "true" })
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-search", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Search, { size: 15 }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { placeholder: "Search orders and customers..." })
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Search, { size: 15, "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+              "input",
+              {
+                "aria-label": "Search orders and customers",
+                value: searchQuery,
+                onChange: (e) => setSearchQuery(e.target.value),
+                placeholder: "Search orders and customers..."
+              }
+            ),
+            searchQuery && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "wmk-search-clear-btn",
+                "aria-label": "Clear search",
+                onClick: () => setSearchQuery(""),
+                children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(X, { size: 14, "aria-hidden": "true" })
+              }
+            )
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-user", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "dash-bell-btn", onClick: () => setTab("Audit Trail"), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Bell, { size: 17 }),
-              orders.length + lowStockCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "badge-dot", children: orders.length + lowStockCount })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-avatar", children: adminInitials }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "dash-bell-btn",
+                "aria-label": "Audit trail alerts",
+                onClick: () => setTab("Audit Trail"),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Bell, { size: 17, "aria-hidden": "true" }),
+                  orders.length + lowStockCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "badge-dot", children: orders.length + lowStockCount })
+                ]
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-avatar", "aria-hidden": "true", children: adminInitials }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-user-info", children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: userMeta.name }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Administrator" })
@@ -35221,6 +31798,7 @@ ${suffix}`;
           "button",
           {
             type: "button",
+            "aria-current": tab === item.key ? "page" : void 0,
             className: `dash-mobile-tab ${tab === item.key ? "active" : ""}`,
             onClick: () => {
               setTab(item.key);
@@ -35234,25 +31812,22 @@ ${suffix}`;
           item.key
         )) }),
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("main", { className: "dash-content", children: [
-          toast && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-            "div",
-            {
-              style: {
-                background: "#ecfdf5",
-                border: "1px solid #a7f3d0",
-                color: "#065f46",
-                padding: "12px 18px",
-                borderRadius: 12,
-                marginBottom: 20,
-                fontSize: 13,
-                fontWeight: 600
-              },
-              children: [
-                "\u2713 ",
-                toast
-              ]
-            }
-          ),
+          toast && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-toast", role: "status", "aria-live": "polite", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { style: { display: "inline-flex", alignItems: "center", gap: 8 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 15, "aria-hidden": "true" }),
+              toast
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "wmk-icon-btn",
+                "aria-label": "Dismiss notification",
+                onClick: () => setToast(""),
+                children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(X, { size: 15, "aria-hidden": "true" })
+              }
+            )
+          ] }),
           tab === "Dashboard" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-breadcrumb", children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "Dashboard" }),
@@ -35270,8 +31845,8 @@ ${suffix}`;
               adminTodayStr
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-grid", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("Job Orders"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Package, { size: 18 }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("Job Orders"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Package, { size: 18, "aria-hidden": "true" }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Total Orders" }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
@@ -35281,8 +31856,8 @@ ${suffix}`;
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Live database orders" })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("Job Orders"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon red", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Clock3, { size: 18 }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("Job Orders"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon red", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Clock3, { size: 18, "aria-hidden": "true" }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Orders In Progress" }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
@@ -35292,8 +31867,8 @@ ${suffix}`;
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Across 7 active branches" })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("Job Orders"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon green", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 18 }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("Job Orders"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon green", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 18, "aria-hidden": "true" }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Completed Orders" }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
@@ -35303,8 +31878,8 @@ ${suffix}`;
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Quality checked" })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("Job Orders"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Sparkles, { size: 18 }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("Job Orders"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Sparkles, { size: 18, "aria-hidden": "true" }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Ready for Pickup" }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
@@ -35314,16 +31889,16 @@ ${suffix}`;
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Awaiting customer claim" })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("CRM"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Users, { size: 18 }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("CRM"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Users, { size: 18, "aria-hidden": "true" }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Active Customers" }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: usersList.length }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Registered accounts" })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-card", onClick: () => setTab("Inventory"), style: { cursor: "pointer" }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon red", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Bell, { size: 18 }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("Inventory"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon red", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Bell, { size: 18, "aria-hidden": "true" }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Inventory Alerts" }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
@@ -35333,39 +31908,31 @@ ${suffix}`;
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: lowStockCount === 0 ? "Stock healthy" : "Needs attention" })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-                "div",
-                {
-                  className: "wmk-inv-kpi-card span-2",
-                  onClick: () => setTab("Reports"),
-                  style: { cursor: "pointer" },
-                  children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon green", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChartColumn, { size: 18 }) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Revenue Summary" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                        "\u20B1",
-                        adminRevenueTotal.toLocaleString()
-                      ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Gross revenue from live orders across all branches" })
-                    ] })
-                  ]
-                }
-              )
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "wmk-kpi-btn span-2", onClick: () => setTab("Reports"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-inv-kpi-icon green", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChartColumn, { size: 18, "aria-hidden": "true" }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Revenue Summary" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
+                    "\u20B1",
+                    adminRevenueTotal.toLocaleString()
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Gross revenue from live orders across all branches" })
+                ] })
+              ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-action-banner", children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: "Quick Actions" }) }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-action-banner-btns", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "primary", onClick: () => setTab("Inventory"), children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Package, { size: 15 }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Package, { size: 15, "aria-hidden": "true" }),
                   " Manage Inventory"
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "outline", onClick: () => setTab("Reports"), children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChartColumn, { size: 15 }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChartColumn, { size: 15, "aria-hidden": "true" }),
                   " Revenue Reports"
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "outline", onClick: () => setTab("Branches"), children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Building2, { size: 15 }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Building2, { size: 15, "aria-hidden": "true" }),
                   " Branch Network"
                 ] })
               ] })
@@ -35373,13 +31940,10 @@ ${suffix}`;
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-dash-split", style: { marginBottom: 18 }, children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-queue-card", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-queue-head", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "ALL-BRANCH JOB ORDERS" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: "Today's priority queue" })
-                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: "Today's priority queue" }) }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "wmk-link-btn", onClick: () => setTab("Job Orders"), children: "View all" })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "wmk-queue-table", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "wmk-queue-table", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Job order" }),
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Customer" }),
@@ -35388,14 +31952,21 @@ ${suffix}`;
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Branch" }),
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Priority" }),
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Status" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", {})
+                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { "aria-label": "Actions" })
                   ] }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: orders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 8, style: { textAlign: "center", color: "#6b7280", padding: 18 }, children: "No orders yet." }) }) : orders.slice(0, 5).map((row, idx) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: filteredOrders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 8, className: "wmk-empty-state", children: normalizedSearch ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+                      "No orders match \u201C",
+                      searchQuery.trim(),
+                      "\u201D."
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+                  ] }) : "No orders yet." }) }) : filteredOrders.slice(0, 5).map((row, idx) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: row.id }) }),
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: row.customer }),
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: row.shoe }),
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: row.service }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: row.branch.replace("Wash My Kicks \u2013 ", "") }),
+                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: formatBranchShortName(row.branch) }),
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `wmk-priority-tag ${idx === 0 ? "high" : "normal"}`, children: idx === 0 ? "High" : "Normal" }) }),
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(StatusBadge, { status: row.status }) }),
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
@@ -35403,53 +31974,70 @@ ${suffix}`;
                       {
                         type: "button",
                         className: "wmk-dots-btn",
-                        onClick: () => setTab("Job Orders"),
+                        "aria-label": `Manage order ${row.id}`,
                         title: "Manage order",
-                        children: "\u2022\u2022\u2022"
+                        onClick: () => setTab("Job Orders"),
+                        children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Ellipsis, { size: 16, "aria-hidden": "true" })
                       }
                     ) })
                   ] }, row.id)) })
-                ] })
+                ] }) })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-updates-card", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-updates-head", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: "Branch updates" }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "wmk-link-btn", onClick: () => setTab("Audit Trail"), children: "View all" })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-update-list", children: orders.length === 0 && lowStockCount === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { padding: "14px 4px", color: "#6b7280", fontSize: 13 }, children: "No network updates yet. Updates will appear here as orders are booked or inventory changes." }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-                  lowStockCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-update-item", onClick: () => setTab("Inventory"), children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-update-icon", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Bell, { size: 15 }) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-update-body", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "Low stock alert" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-                        lowStockCount,
-                        " item(s) need restock"
-                      ] })
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChevronRight, { size: 15, className: "wmk-update-arrow" })
-                  ] }),
-                  orders.slice(0, 3).map((ord) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-update-item", onClick: () => setTab("Job Orders"), children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-update-icon", children: ord.status === "Completed" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 15 }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Camera, { size: 15 }) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-update-body", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: ord.status }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-                        ord.id,
-                        " \xB7 ",
-                        ord.branch.replace("Wash My Kicks \u2013 ", "")
-                      ] })
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChevronRight, { size: 15, className: "wmk-update-arrow" })
-                  ] }, ord.id))
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-update-list", children: orders.length === 0 && lowStockCount === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-empty-state", children: "No network updates yet. Updates appear when customers book orders or inventory changes." }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+                  lowStockCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+                    "button",
+                    {
+                      type: "button",
+                      className: "wmk-update-item",
+                      onClick: () => setTab("Inventory"),
+                      children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-update-icon", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Bell, { size: 15, "aria-hidden": "true" }) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-update-body", children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "Low stock alert" }),
+                          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+                            lowStockCount,
+                            " item(s) need restock"
+                          ] })
+                        ] }),
+                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChevronRight, { size: 15, className: "wmk-update-arrow", "aria-hidden": "true" })
+                      ]
+                    }
+                  ),
+                  orders.slice(0, 3).map((ord) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+                    "button",
+                    {
+                      type: "button",
+                      className: "wmk-update-item",
+                      onClick: () => setTab("Job Orders"),
+                      children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-update-icon", children: ord.status === "Completed" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 15, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Camera, { size: 15, "aria-hidden": "true" }) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-update-body", children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: ord.status }),
+                          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+                            ord.id,
+                            " \xB7 ",
+                            formatBranchShortName(ord.branch)
+                          ] })
+                        ] }),
+                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ChevronRight, { size: 15, className: "wmk-update-arrow", "aria-hidden": "true" })
+                      ]
+                    },
+                    ord.id
+                  ))
                 ] }) })
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "charts-grid", children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-panel", style: { marginTop: 0 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "CHART 1 \xB7 BRANCH VOLUME" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Orders Per Branch" }),
                 staffBranches.map((fullBranch) => {
-                  const shortName = fullBranch.replace("Wash My Kicks \u2013 ", "");
-                  const count = orders.filter((o) => o.branch === fullBranch || o.branch.includes(shortName)).length;
+                  const shortName = formatBranchShortName(fullBranch);
+                  const count = orders.filter((o) => sameBranch(o.branch, fullBranch)).length;
                   const pct = orders.length > 0 ? Math.round(count / orders.length * 100) : 0;
                   return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "chart-bar-row", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "chart-bar-label", children: [
@@ -35464,7 +32052,6 @@ ${suffix}`;
                 })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-panel", style: { marginTop: 0 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "CHART 2 \xB7 FINANCIAL PERFORMANCE" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Daily Revenue Trends" }),
                 (() => {
                   const byDate = /* @__PURE__ */ new Map();
@@ -35475,9 +32062,9 @@ ${suffix}`;
                   const entries = Array.from(byDate.entries()).slice(0, 5);
                   const maxRev = Math.max(1, ...entries.map(([, r]) => r));
                   if (entries.length === 0) {
-                    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { padding: "18px 4px", color: "#6b7280", fontSize: 13 }, children: "No revenue recorded yet. Daily revenue bars will populate automatically day by day as orders are booked." });
+                    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-empty-state", children: "No revenue recorded yet. Bars update when customers book orders." });
                   }
-                  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_jsx_runtime3.Fragment, { children: entries.map(([dateLabel, rev]) => {
+                  return entries.map(([dateLabel, rev]) => {
                     const pct = Math.round(rev / maxRev * 100);
                     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "chart-bar-row", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "chart-bar-label", children: [
@@ -35487,15 +32074,14 @@ ${suffix}`;
                           rev.toLocaleString()
                         ] })
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "chart-bar-track", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "chart-bar-fill", style: { width: `${pct}%`, background: "#111827" } }) })
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "chart-bar-track", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "chart-bar-fill", style: { width: `${pct}%`, background: "var(--wmk-ink, #141414)" } }) })
                     ] }, dateLabel);
-                  }) });
+                  });
                 })()
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-panel", style: { marginTop: 0 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "CHART 3 \xB7 CONSUMABLES TRACKING" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Inventory Usage" }),
-                inventory.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { padding: "18px 4px", color: "#6b7280", fontSize: 13 }, children: "No branch inventory items recorded yet. Add stock items in the Inventory tab to track utilization." }) : inventory.slice(0, 5).map((item) => {
+                inventory.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-empty-state", children: "No branch inventory items recorded yet. Add stock items in Inventory to track usage." }) : inventory.slice(0, 5).map((item) => {
                   const usedPct = Math.min(96, Math.max(0, 100 - Math.round(item.stock / Math.max(item.target, 1) * 100)));
                   return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "chart-bar-row", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "chart-bar-label", children: [
@@ -35511,7 +32097,7 @@ ${suffix}`;
                         className: "chart-bar-fill",
                         style: {
                           width: `${usedPct}%`,
-                          background: usedPct > 70 ? "#dc2626" : "#2563eb"
+                          background: usedPct > 70 ? "var(--wmk-accent, #c81e1e)" : "var(--wmk-info-text, #1d4ed8)"
                         }
                       }
                     ) })
@@ -35519,7 +32105,6 @@ ${suffix}`;
                 })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-panel", style: { marginTop: 0 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "CHART 4 \xB7 SERVICE MIX" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Service Popularity" }),
                 servicesCatalog.filter((s) => !s.archived).map((svc) => {
                   const count = orders.filter((o) => o.service.toLowerCase() === svc.title.toLowerCase()).length;
@@ -35539,45 +32124,48 @@ ${suffix}`;
                         "%)"
                       ] })
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "chart-bar-track", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "chart-bar-fill", style: { width: `${pct}%`, background: "#059669" } }) })
+                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "chart-bar-track", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "chart-bar-fill", style: { width: `${pct}%`, background: "var(--wmk-success-text, #065f46)" } }) })
                   ] }, svc.id);
                 })
               ] })
             ] })
           ] }),
           tab === "Branches" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "NETWORK MANAGEMENT" }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Branches" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Monitor branch capacity, assigned specialists, and daily order volume." }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Active WashMyKicks shops, addresses, and operational status." }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "#" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Branch Name" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Address" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Lead Specialist" }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Team" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Status" })
               ] }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: wizardBranches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { children: [
-                  "0",
-                  b.id
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: filteredBranches.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 5, className: "wmk-empty-state", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+                  "No branches match \u201C",
+                  searchQuery.trim(),
+                  "\u201D."
                 ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+              ] }) }) }) : filteredBranches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: String(b.id).padStart(2, "0") }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: b.name }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: b.address }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: b.comingSoon ? "TBA" : "Assigned Branch Team" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `status-pill ${b.comingSoon ? "amber" : "green"}`, children: b.comingSoon ? "Coming Soon" : "Active" }) })
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: "Assigned Branch Team" }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "status-pill green", children: "Active" }) })
               ] }, b.id)) })
-            ] }) })
+            ] }) }) })
           ] }),
           tab === "Services" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "SHOE SERVICE CATALOG MANAGEMENT" }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Services Catalog" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Add, edit pricing & turnaround duration, or archive and restore services across all WashMyKicks branches." }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Add, edit pricing and turnaround duration, or archive and restore services across all 7 branches." }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-panel", style: { marginBottom: 18 }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { style: { margin: "0 0 12px", fontSize: 15 }, children: "Add New Sneaker Care Service" }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { style: { margin: "0 0 12px", fontSize: 16 }, children: "Add New Sneaker Care Service" }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
                 "form",
                 {
+                  className: "wmk-service-form-grid",
                   onSubmit: (e) => {
                     e.preventDefault();
                     if (!newSvcTitle.trim()) return;
@@ -35591,7 +32179,7 @@ ${suffix}`;
                         copy: newSvcCopy.trim() || "Specialized sneaker care treatment.",
                         price: newSvcPrice.trim() || "\u20B1500",
                         numericPrice: numPrice,
-                        duration: newSvcDuration.trim() || "2\u20134 days",
+                        duration: newSvcDuration.trim() || "2-4 days",
                         archived: false
                       }
                     ]);
@@ -35599,69 +32187,72 @@ ${suffix}`;
                     setNewSvcTitle("");
                     setNewSvcCopy("");
                   },
-                  style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10, alignItems: "end" },
                   children: [
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { style: { display: "block", fontSize: 11.5, fontWeight: 700, marginBottom: 4 }, children: "Service Name" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { htmlFor: "admin-new-svc-title", style: { display: "block", fontSize: 11.5, fontWeight: 700, marginBottom: 4 }, children: "Service Name" }),
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
                         "input",
                         {
+                          id: "admin-new-svc-title",
                           type: "text",
+                          className: "wmk-field-input",
                           value: newSvcTitle,
                           onChange: (e) => setNewSvcTitle(e.target.value),
-                          placeholder: "e.g. Suede & Nubuck Revival",
-                          style: { width: "100%", padding: "9px 11px", border: "1px solid #d1d5db", borderRadius: 8, fontSize: 12.5 }
+                          placeholder: "e.g. Suede & Nubuck Revival"
                         }
                       )
                     ] }),
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { style: { display: "block", fontSize: 11.5, fontWeight: 700, marginBottom: 4 }, children: "Description" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { htmlFor: "admin-new-svc-copy", style: { display: "block", fontSize: 11.5, fontWeight: 700, marginBottom: 4 }, children: "Description" }),
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
                         "input",
                         {
+                          id: "admin-new-svc-copy",
                           type: "text",
+                          className: "wmk-field-input",
                           value: newSvcCopy,
                           onChange: (e) => setNewSvcCopy(e.target.value),
-                          placeholder: "Service details...",
-                          style: { width: "100%", padding: "9px 11px", border: "1px solid #d1d5db", borderRadius: 8, fontSize: 12.5 }
+                          placeholder: "Service details..."
                         }
                       )
                     ] }),
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { style: { display: "block", fontSize: 11.5, fontWeight: 700, marginBottom: 4 }, children: "Price" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { htmlFor: "admin-new-svc-price", style: { display: "block", fontSize: 11.5, fontWeight: 700, marginBottom: 4 }, children: "Price" }),
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
                         "input",
                         {
+                          id: "admin-new-svc-price",
                           type: "text",
+                          className: "wmk-field-input",
                           value: newSvcPrice,
                           onChange: (e) => setNewSvcPrice(e.target.value),
-                          placeholder: "\u20B1750",
-                          style: { width: "100%", padding: "9px 11px", border: "1px solid #d1d5db", borderRadius: 8, fontSize: 12.5 }
+                          placeholder: "\u20B1750"
                         }
                       )
                     ] }),
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { style: { display: "block", fontSize: 11.5, fontWeight: 700, marginBottom: 4 }, children: "Turnaround" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { htmlFor: "admin-new-svc-duration", style: { display: "block", fontSize: 11.5, fontWeight: 700, marginBottom: 4 }, children: "Turnaround" }),
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
                         "input",
                         {
+                          id: "admin-new-svc-duration",
                           type: "text",
+                          className: "wmk-field-input",
                           value: newSvcDuration,
                           onChange: (e) => setNewSvcDuration(e.target.value),
-                          placeholder: "3\u20135 days",
-                          style: { width: "100%", padding: "9px 11px", border: "1px solid #d1d5db", borderRadius: 8, fontSize: 12.5 }
+                          placeholder: "3-5 days"
                         }
                       )
                     ] }),
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "submit", className: "primary", style: { padding: "10px 14px", fontSize: 12.5 }, children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Plus, { size: 15 }),
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Plus, { size: 15, "aria-hidden": "true" }),
                       " Add Service"
                     ] })
                   ]
                 }
               )
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Code" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Service Title" }),
@@ -35671,118 +32262,138 @@ ${suffix}`;
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Catalog Status" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Actions" })
               ] }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: servicesCatalog.map((svc) => {
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: filteredServices.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 7, className: "wmk-empty-state", children: normalizedSearch ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+                  "No services match \u201C",
+                  searchQuery.trim(),
+                  "\u201D."
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+              ] }) : "No services configured yet." }) }) : filteredServices.map((svc) => {
                 const isEditing = editingServiceId === svc.id;
-                return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { style: svc.archived ? { opacity: 0.65, background: "#f9fafb" } : void 0, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                    "#",
-                    svc.id
-                  ] }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: isEditing ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                    "input",
-                    {
-                      type: "text",
-                      value: svc.title,
-                      onChange: (e) => {
-                        const v = e.target.value;
-                        setServicesCatalog(
-                          (prev) => prev.map((x) => x.id === svc.id ? { ...x, title: v } : x)
-                        );
-                      },
-                      style: { padding: "5px 8px", border: "1px solid #d1d5db", borderRadius: 6, width: "100%" }
-                    }
-                  ) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: svc.title }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: isEditing ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                    "input",
-                    {
-                      type: "text",
-                      value: svc.copy,
-                      onChange: (e) => {
-                        const v = e.target.value;
-                        setServicesCatalog(
-                          (prev) => prev.map((x) => x.id === svc.id ? { ...x, copy: v } : x)
-                        );
-                      },
-                      style: { padding: "5px 8px", border: "1px solid #d1d5db", borderRadius: 6, width: "100%" }
-                    }
-                  ) : svc.copy }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: isEditing ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                    "input",
-                    {
-                      type: "text",
-                      value: svc.price,
-                      onChange: (e) => {
-                        const v = e.target.value;
-                        setServicesCatalog(
-                          (prev) => prev.map(
-                            (x) => x.id === svc.id ? { ...x, price: v, numericPrice: pesoToNumber(v) || x.numericPrice } : x
-                          )
-                        );
-                      },
-                      style: { padding: "5px 8px", border: "1px solid #d1d5db", borderRadius: 6, width: 95 }
-                    }
-                  ) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: svc.price }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: isEditing ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                    "input",
-                    {
-                      type: "text",
-                      value: svc.duration,
-                      onChange: (e) => {
-                        const v = e.target.value;
-                        setServicesCatalog(
-                          (prev) => prev.map((x) => x.id === svc.id ? { ...x, duration: v } : x)
-                        );
-                      },
-                      style: { padding: "5px 8px", border: "1px solid #d1d5db", borderRadius: 6, width: 95 }
-                    }
-                  ) : svc.duration }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `status-pill ${svc.archived ? "gray" : "green"}`, children: svc.archived ? "Archived (Hidden)" : "Active" }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { style: { display: "flex", gap: 6, flexWrap: "wrap" }, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                      "button",
-                      {
-                        type: "button",
-                        className: "outline",
-                        style: { padding: "5px 10px", fontSize: 11.5 },
-                        onClick: () => {
-                          if (isEditing) {
-                            setEditingServiceId(null);
-                            showToast(`Saved changes to ${svc.title}.`);
-                          } else {
-                            setEditingServiceId(svc.id);
+                return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+                  "tr",
+                  {
+                    style: svc.archived ? { background: "var(--wmk-surface-muted, #f8f7f4)" } : void 0,
+                    children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
+                        "#",
+                        svc.id
+                      ] }) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: isEditing ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                        "input",
+                        {
+                          type: "text",
+                          "aria-label": `Title for service ${svc.id}`,
+                          className: "wmk-field-input",
+                          value: svc.title,
+                          onChange: (e) => {
+                            const v = e.target.value;
+                            setServicesCatalog(
+                              (prev) => prev.map((x) => x.id === svc.id ? { ...x, title: v } : x)
+                            );
                           }
-                        },
-                        children: isEditing ? "Save" : "Edit"
-                      }
-                    ),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-                      "button",
-                      {
-                        type: "button",
-                        className: svc.archived ? "primary" : "outline",
-                        style: { padding: "5px 10px", fontSize: 11.5, display: "inline-flex", alignItems: "center", gap: 4 },
-                        onClick: () => {
-                          const nextArchived = !svc.archived;
-                          setServicesCatalog(
-                            (prev) => prev.map((x) => x.id === svc.id ? { ...x, archived: nextArchived } : x)
-                          );
-                          showToast(
-                            nextArchived ? `Archived "${svc.title}" (hidden from booking wizard).` : `Restored "${svc.title}" to active booking catalog.`
-                          );
-                        },
-                        children: svc.archived ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(RotateCcw, { size: 12 }),
-                          " Restore"
-                        ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-                          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Archive, { size: 12 }),
-                          " Archive"
-                        ] })
-                      }
-                    )
-                  ] })
-                ] }, svc.id);
+                        }
+                      ) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: svc.title }) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: isEditing ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                        "input",
+                        {
+                          type: "text",
+                          "aria-label": `Description for service ${svc.id}`,
+                          className: "wmk-field-input",
+                          value: svc.copy,
+                          onChange: (e) => {
+                            const v = e.target.value;
+                            setServicesCatalog(
+                              (prev) => prev.map((x) => x.id === svc.id ? { ...x, copy: v } : x)
+                            );
+                          }
+                        }
+                      ) : svc.copy }),
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: isEditing ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                        "input",
+                        {
+                          type: "text",
+                          "aria-label": `Price for service ${svc.id}`,
+                          className: "wmk-field-input",
+                          value: svc.price,
+                          onChange: (e) => {
+                            const v = e.target.value;
+                            setServicesCatalog(
+                              (prev) => prev.map(
+                                (x) => x.id === svc.id ? { ...x, price: v, numericPrice: pesoToNumber(v) || x.numericPrice } : x
+                              )
+                            );
+                          },
+                          style: { width: 100 }
+                        }
+                      ) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: svc.price }) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: isEditing ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                        "input",
+                        {
+                          type: "text",
+                          "aria-label": `Turnaround for service ${svc.id}`,
+                          className: "wmk-field-input",
+                          value: svc.duration,
+                          onChange: (e) => {
+                            const v = e.target.value;
+                            setServicesCatalog(
+                              (prev) => prev.map((x) => x.id === svc.id ? { ...x, duration: v } : x)
+                            );
+                          },
+                          style: { width: 100 }
+                        }
+                      ) : svc.duration }),
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `status-pill ${svc.archived ? "gray" : "green"}`, children: svc.archived ? "Archived (Hidden)" : "Active" }) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", gap: 6, flexWrap: "wrap" }, children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                          "button",
+                          {
+                            type: "button",
+                            className: "outline wmk-btn-xs",
+                            "aria-label": isEditing ? `Save changes to ${svc.title}` : `Edit ${svc.title}`,
+                            onClick: () => {
+                              if (isEditing) {
+                                setEditingServiceId(null);
+                                showToast(`Saved changes to ${svc.title}.`);
+                              } else {
+                                setEditingServiceId(svc.id);
+                              }
+                            },
+                            children: isEditing ? "Save" : "Edit"
+                          }
+                        ),
+                        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                          "button",
+                          {
+                            type: "button",
+                            className: `${svc.archived ? "primary" : "outline"} wmk-btn-xs`,
+                            "aria-label": svc.archived ? `Restore ${svc.title}` : `Archive ${svc.title}`,
+                            onClick: () => {
+                              const nextArchived = !svc.archived;
+                              setServicesCatalog(
+                                (prev) => prev.map((x) => x.id === svc.id ? { ...x, archived: nextArchived } : x)
+                              );
+                              showToast(
+                                nextArchived ? `Archived "${svc.title}" (hidden from booking form).` : `Restored "${svc.title}" to active booking catalog.`
+                              );
+                            },
+                            children: svc.archived ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+                              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(RotateCcw, { size: 12, "aria-hidden": "true" }),
+                              " Restore"
+                            ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+                              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Archive, { size: 12, "aria-hidden": "true" }),
+                              " Archive"
+                            ] })
+                          }
+                        )
+                      ] }) })
+                    ]
+                  },
+                  svc.id
+                );
               }) })
-            ] }) })
+            ] }) }) })
           ] }),
           tab === "Inventory" && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
             InventoryManagementModule,
@@ -35801,7 +32412,7 @@ ${suffix}`;
               crmMap.set(u.email.toLowerCase(), {
                 name: u.name,
                 email: u.email,
-                branch: (u.branch || "Pasig City").replace("Wash My Kicks \u2013 ", ""),
+                branch: formatBranchShortName(u.branch || "Pasig City"),
                 pairs: 0
               });
             });
@@ -35814,21 +32425,25 @@ ${suffix}`;
                 crmMap.set(key, {
                   name: o.customer,
                   email: o.email,
-                  branch: o.branch.replace("Wash My Kicks \u2013 ", ""),
+                  branch: formatBranchShortName(o.branch),
                   pairs: o.status === "Completed" ? 1 : 0
                 });
               }
             });
-            const crmProfiles = Array.from(crmMap.values()).map((c) => ({
+            const allCrmProfiles = Array.from(crmMap.values()).map((c) => ({
               ...c,
               tier: c.pairs >= 10 ? "VIP Sneakerhead" : c.pairs >= 5 ? "Gold Member" : c.pairs >= 1 ? "Silver Member" : "Member"
             }));
+            const crmProfiles = normalizedSearch ? allCrmProfiles.filter(
+              (c) => [c.name, c.email, c.branch, c.tier].some(
+                (v) => String(v || "").toLowerCase().includes(normalizedSearch)
+              )
+            ) : allCrmProfiles;
             return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 14 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-card-header-row", style: { marginBottom: 14 }, children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "CUSTOMER RELATIONSHIP MANAGEMENT" }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "CRM" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Customer profiles, lifetime sneaker care value, and retention insights." })
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Customer profiles, completed pairs, and loyalty tiers." })
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
                   "button",
@@ -35837,7 +32452,7 @@ ${suffix}`;
                     className: "outline",
                     style: { display: "inline-flex", alignItems: "center", gap: 6 },
                     onClick: () => {
-                      const crmRows = crmProfiles.map((c) => [c.name, c.email, c.branch, c.pairs, c.tier]);
+                      const crmRows = allCrmProfiles.map((c) => [c.name, c.email, c.branch, c.pairs, c.tier]);
                       const fileName = `WashMyKicks_CRM_Customers_${exportDateStamp()}.xlsx`;
                       downloadExcel(fileName, [
                         {
@@ -35849,13 +32464,13 @@ ${suffix}`;
                       showToast(`Exported ${crmRows.length} CRM customer profiles to ${fileName}.`);
                     },
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Download, { size: 15 }),
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Download, { size: 15, "aria-hidden": "true" }),
                       " Export Customers (.xlsx)"
                     ]
                   }
                 )
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Customer" }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Email" }),
@@ -35863,7 +32478,14 @@ ${suffix}`;
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Completed Pairs" }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Loyalty Tier" })
                 ] }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: crmProfiles.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 5, style: { textAlign: "center", color: "#6b7280", padding: 18 }, children: "No customer profiles recorded yet." }) }) : crmProfiles.map((c) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: crmProfiles.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 5, className: "wmk-empty-state", children: normalizedSearch ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+                    "No customer profiles match \u201C",
+                    searchQuery.trim(),
+                    "\u201D."
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+                ] }) : "No customer profiles recorded yet." }) }) : crmProfiles.map((c) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: c.name }) }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: c.email }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: c.branch }),
@@ -35872,16 +32494,15 @@ ${suffix}`;
                     " pairs"
                   ] }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "status-pill blue", children: c.tier }) })
-                ] }, c.email)) })
-              ] }) })
+                ] }, c.email || c.name)) })
+              ] }) }) })
             ] });
           })(),
           tab === "Job Orders" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 14 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wmk-card-header-row", style: { marginBottom: 14 }, children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "ALL-BRANCH JOB ORDERS" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Job Orders" }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Complete visibility and specialist assignment across all branches." })
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Track orders and assign specialists across all 7 branches." })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
                 "button",
@@ -35914,13 +32535,13 @@ ${suffix}`;
                     showToast(`Exported ${orders.length} job orders to ${fileName}.`);
                   },
                   children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Download, { size: 15 }),
+                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Download, { size: 15, "aria-hidden": "true" }),
                     " Export Job Orders (.xlsx)"
                   ]
                 }
               )
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Job Order" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Customer" }),
@@ -35931,15 +32552,24 @@ ${suffix}`;
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Status" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Update Status" })
               ] }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: orders.map((o) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: filteredOrders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 8, className: "wmk-empty-state", children: normalizedSearch ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+                  "No orders match \u201C",
+                  searchQuery.trim(),
+                  "\u201D."
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+              ] }) : "No job orders recorded yet." }) }) : filteredOrders.map((o) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: o.id }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.customer }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.shoe }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.service }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: o.branch }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: formatBranchShortName(o.branch) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
                   "select",
                   {
+                    "aria-label": `Assign specialist for ${o.id}`,
+                    className: "wmk-field-input",
                     value: o.specialist,
                     onChange: (e) => {
                       const nextSpec = e.target.value;
@@ -35948,7 +32578,7 @@ ${suffix}`;
                       );
                       showToast(`Assigned ${nextSpec} to ${o.id}.`);
                     },
-                    style: { padding: "5px 8px", border: "1px solid #d1d5db", borderRadius: 6, fontSize: 12 },
+                    style: { padding: "5px 8px", fontSize: 12, minWidth: 160 },
                     children: Array.from(
                       /* @__PURE__ */ new Set([
                         o.specialist || "Pending Specialist Assessment",
@@ -35975,7 +32605,7 @@ ${suffix}`;
                   }
                 ) })
               ] }, o.id)) })
-            ] }) })
+            ] }) }) })
           ] }),
           tab === "Reports" && (() => {
             const avgTicket = orders.length > 0 ? Math.round(adminRevenueTotal / orders.length) : 0;
@@ -35999,51 +32629,50 @@ ${suffix}`;
             });
             const dailyRows = Array.from(dailyMap.values());
             return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "ANALYTICS & EXPORTS" }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Reports" }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Live financial summaries, day-by-day revenue logs, and branch KPI exports." }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-panel", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-stats", style: { marginBottom: 20 }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Gross Revenue" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                      "\u20B1",
-                      adminRevenueTotal.toLocaleString()
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: orders.length === 0 ? "No orders recorded yet" : `From ${orders.length} live orders` })
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-stats", style: { marginBottom: 18 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Gross Revenue" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
+                    "\u20B1",
+                    adminRevenueTotal.toLocaleString()
                   ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Avg. Ticket Value" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                      "\u20B1",
-                      avgTicket.toLocaleString()
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: orders.length === 0 ? "Awaiting bookings" : "Live average order value" })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Completed Pairs" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
-                      adminCompletedCount,
-                      " pairs"
-                    ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: orders.length === 0 ? "0% completed" : "Across all 7 branches" })
-                  ] }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Registered Users" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: usersList.length }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Verified accounts" })
-                  ] })
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: orders.length === 0 ? "No orders recorded yet" : `From ${orders.length} live orders` })
                 ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Avg. Ticket Value" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
+                    "\u20B1",
+                    avgTicket.toLocaleString()
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: orders.length === 0 ? "Awaiting bookings" : "Live average order value" })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Completed Pairs" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
+                    adminCompletedCount,
+                    " pairs"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: orders.length === 0 ? "0% completed" : "Across all 7 branches" })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Registered Users" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: usersList.length }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Verified accounts" })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-panel", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { marginBottom: 20 }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { style: { fontSize: 15, margin: "0 0 10px" }, children: "Day-by-Day Revenue & Operations Log" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { style: { fontSize: 16, margin: "0 0 10px" }, children: "Day-by-Day Revenue & Operations Log" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Date" }),
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Orders Booked" }),
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Completed Pairs" }),
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Daily Gross Revenue" })
                     ] }) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: dailyRows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 4, style: { textAlign: "center", color: "#6b7280", padding: 18 }, children: "No daily report entries yet. Financial reports will automatically populate day by day as orders are created." }) }) : dailyRows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: dailyRows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 4, className: "wmk-empty-state", children: "No daily report entries yet. Entries appear when customers book orders." }) }) : dailyRows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: row.date }) }),
                       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("td", { children: [
                         row.totalOrders,
@@ -36058,7 +32687,7 @@ ${suffix}`;
                         row.revenue.toLocaleString()
                       ] }) })
                     ] }, row.date)) })
-                  ] })
+                  ] }) })
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
                   "button",
@@ -36127,10 +32756,10 @@ ${suffix}`;
                           ])
                         }
                       ]);
-                      showToast(`Exported multi-sheet Excel workbook ${fileName}`);
+                      showToast(`Exported multi-sheet Excel workbook ${fileName}.`);
                     },
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Download, { size: 16 }),
+                      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Download, { size: 16, "aria-hidden": "true" }),
                       " Export Full Financial & Operations Report (.xlsx)"
                     ]
                   }
@@ -36139,10 +32768,9 @@ ${suffix}`;
             ] });
           })(),
           tab === "Audit Trail" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "SECURITY & COMPLIANCE LOGS" }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Audit Trail" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Immutable chronological record of role logins, status changes, and inventory updates." }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Chronological record of role logins, status changes, and inventory updates." }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Timestamp" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Actor" }),
@@ -36150,20 +32778,26 @@ ${suffix}`;
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Action" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Target" })
               ] }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: auditLogs.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 5, style: { textAlign: "center", color: "#6b7280", padding: 18 }, children: "No audit trail entries recorded yet." }) }) : auditLogs.map((log, i) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: filteredAuditLogs.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 5, className: "wmk-empty-state", children: normalizedSearch ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+                  "No audit logs match \u201C",
+                  searchQuery.trim(),
+                  "\u201D."
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+              ] }) : "No audit trail entries recorded yet." }) }) : filteredAuditLogs.map((log, i) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: log.time }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: log.actor }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "status-pill gray", children: log.role }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: log.action }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: log.target })
-              ] }, i)) })
-            ] }) })
+              ] }, `${log.time}-${i}`)) })
+            ] }) }) })
           ] }),
           tab === "User Management" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "ROLE & ACCOUNT ADMINISTRATION" }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "User Management" }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Manage Customer, Staff, and Administrator accounts and role permissions." }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "ID" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Full Name" }),
@@ -36173,19 +32807,26 @@ ${suffix}`;
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Status" }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Action" })
               ] }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: usersList.map((u) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: filteredUsers.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { colSpan: 7, className: "wmk-empty-state", children: normalizedSearch ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+                  "No users match \u201C",
+                  searchQuery.trim(),
+                  "\u201D."
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+              ] }) : "No registered accounts yet." }) }) : filteredUsers.map((u) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: u.id }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: u.name }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: u.email }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "status-pill blue", children: u.role }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: u.branch }),
+                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: formatBranchShortName(u.branch) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `status-pill ${u.active ? "green" : "gray"}`, children: u.active ? "Active" : "Suspended" }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
                   "button",
                   {
                     type: "button",
-                    className: "outline",
-                    style: { padding: "5px 10px", fontSize: 11 },
+                    className: "outline wmk-btn-xs",
+                    "aria-label": u.active ? `Suspend ${u.name}` : `Activate ${u.name}`,
                     onClick: () => {
                       setUsersList(
                         (prev) => prev.map((x) => x.id === u.id ? { ...x, active: !x.active } : x)
@@ -36196,15 +32837,14 @@ ${suffix}`;
                   }
                 ) })
               ] }, u.id)) })
-            ] }) })
+            ] }) }) })
           ] }),
           tab === "Settings" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "SYSTEM CONFIGURATION" }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h1", { children: "Settings" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Configure Role-Based Access Control (RBAC) policies and global system preferences." }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "Review Role-Based Access Control (RBAC) policies and run database backup manifests." }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-panel", children: [
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { children: "Role-Based Access Control (RBAC) Policy Matrix" }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("table", { className: "data-table", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Module / Capability" }),
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Customer Role" }),
@@ -36212,29 +32852,38 @@ ${suffix}`;
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: "Administrator Role" })
                 ] }) }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("tbody", { children: [
-                  ["Homepage & Public Pages", "\u2714 Allowed", "\u2714 Allowed", "\u2714 Allowed"],
-                  ["Book Appointment & Track Order", "\u2714 Allowed", "\u2716 Restricted", "\u2714 Allowed"],
-                  ["Reviews & Customer Profile", "\u2714 Allowed", "\u2716 Restricted", "\u2714 Allowed"],
-                  ["Job Orders & Status Updates", "\u2716 Restricted", "\u2714 Allowed", "\u2714 Allowed"],
-                  ["Shoe Assessments & Documentation", "\u2716 Restricted", "\u2714 Allowed", "\u2714 Allowed"],
-                  ["Inventory Management", "\u2716 Restricted", "\u2714 Allowed", "\u2714 Allowed"],
-                  ["Revenue Reports & CRM", "\u2716 Restricted", "\u2716 Restricted", "\u2714 Allowed"],
-                  ["Audit Trail & User Management", "\u2716 Restricted", "\u2716 Restricted", "\u2714 Allowed"],
-                  ["System Settings", "\u2716 Restricted", "\u2716 Restricted", "\u2714 Allowed"]
+                  ["Homepage & Public Pages", true, true, true],
+                  ["Book Appointment & Track Order", true, false, true],
+                  ["Reviews & Customer Profile", true, false, true],
+                  ["Job Orders & Status Updates", false, true, true],
+                  ["Shoe Assessments & Documentation", false, true, true],
+                  ["Inventory Management", false, true, true],
+                  ["Revenue Reports & CRM", false, false, true],
+                  ["Audit Trail & User Management", false, false, true],
+                  ["System Settings", false, false, true]
                 ].map(([mod, cust, stf, adm]) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
                   /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: mod }) }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { style: { color: String(cust).startsWith("\u2714") ? "#059669" : "#dc2626", fontWeight: 600 }, children: cust }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { style: { color: String(stf).startsWith("\u2714") ? "#059669" : "#dc2626", fontWeight: 600 }, children: stf }),
-                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { style: { color: "#059669", fontWeight: 700 }, children: adm })
-                ] }, String(mod))) })
-              ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: cust ? "wmk-status-allowed" : "wmk-status-restricted", children: [
+                    cust ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(X, { size: 14, "aria-hidden": "true" }),
+                    cust ? "Allowed" : "Restricted"
+                  ] }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: stf ? "wmk-status-allowed" : "wmk-status-restricted", children: [
+                    stf ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(X, { size: 14, "aria-hidden": "true" }),
+                    stf ? "Allowed" : "Restricted"
+                  ] }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: adm ? "wmk-status-allowed" : "wmk-status-restricted", children: [
+                    adm ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Check, { size: 14, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(X, { size: 14, "aria-hidden": "true" }),
+                    adm ? "Allowed" : "Restricted"
+                  ] }) })
+                ] }, mod)) })
+              ] }) }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dash-actions", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
                   "button",
                   {
                     type: "button",
                     className: "primary",
-                    onClick: () => showToast("System & RBAC policies saved to system_settings."),
+                    onClick: () => showToast("System and RBAC policies saved to system_settings."),
                     children: "Save System Configuration"
                   }
                 ),
@@ -36245,7 +32894,7 @@ ${suffix}`;
                     className: "outline",
                     onClick: () => {
                       void triggerDatabaseBackupManifest().catch(() => null);
-                      showToast("Daily database backup manifest & integrity snapshot recorded in audit_logs.");
+                      showToast("Daily database backup manifest and integrity snapshot recorded in audit_logs.");
                     },
                     children: "Run Daily Backup Snapshot"
                   }
@@ -36253,6 +32902,3188 @@ ${suffix}`;
               ] })
             ] })
           ] })
+        ] })
+      ] })
+    ] });
+  }
+
+  // src/pages/AuthPages.tsx
+  var import_react6 = __toESM(require_react(), 1);
+  var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+  function RoleLogin({
+    role,
+    setPage,
+    onLoginSuccess
+  }) {
+    const isCustomer = role === "customer";
+    const isStaff = role === "staff";
+    const isAdmin = role === "admin";
+    const [email, setEmail] = (0, import_react6.useState)("");
+    const [password, setPassword] = (0, import_react6.useState)("");
+    const [employeeId, setEmployeeId] = (0, import_react6.useState)("");
+    const [branch, setBranch] = (0, import_react6.useState)(staffBranches[0]);
+    const [isCreatingAccount, setIsCreatingAccount] = (0, import_react6.useState)(false);
+    const [fullName, setFullName] = (0, import_react6.useState)("");
+    const [forgotMessage, setForgotMessage] = (0, import_react6.useState)("");
+    const [isErrorMsg, setIsErrorMsg] = (0, import_react6.useState)(false);
+    const [isSubmitting, setIsSubmitting] = (0, import_react6.useState)(false);
+    const roleLabel = isAdmin ? "Administrator" : isStaff ? "Staff" : "Customer";
+    const deriveDisplayName = (emailStr, providedName) => {
+      if (providedName && providedName.trim()) return providedName.trim();
+      const local = (emailStr || "").split("@")[0] || "";
+      const cleaned = local.replace(/[0-9]+/g, " ").replace(/[._-]+/g, " ").trim();
+      if (!cleaned) return local || roleLabel;
+      return cleaned.split(/\s+/).map((p) => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join(" ");
+    };
+    const handleSubmit = async (e) => {
+      e.preventDefault();
+      if (isSubmitting) return;
+      setForgotMessage("");
+      setIsErrorMsg(false);
+      setIsSubmitting(true);
+      try {
+        const roleEnum = isAdmin ? "ADMINISTRATOR" : isStaff ? "STAFF" : "CUSTOMER";
+        const branchIdx = Math.max(1, staffBranches.indexOf(branch) + 1);
+        if (isCreatingAccount) {
+          if (!isCustomer) {
+            throw new Error("An administrator provisions staff and admin accounts.");
+          }
+          const parts = (fullName.trim() || deriveDisplayName(email)).split(" ");
+          const regRes = await registerCustomerAccount({
+            email,
+            password,
+            firstName: parts[0] || roleLabel,
+            lastName: parts.slice(1).join(" ") || "Account",
+            role: "CUSTOMER"
+          });
+          const metaName = deriveDisplayName(
+            email,
+            fullName || [regRes.user?.user_metadata?.first_name, regRes.user?.user_metadata?.last_name].filter(Boolean).join(" ")
+          );
+          onLoginSuccess(role, {
+            email: email.trim(),
+            employeeId: isStaff ? employeeId.trim() : void 0,
+            branch: isStaff ? branch : void 0,
+            name: metaName
+          });
+          return;
+        }
+        const authRes = await signInWithRole({
+          email,
+          password,
+          expectedRole: roleEnum,
+          branchId: isStaff ? branchIdx : void 0,
+          branchName: isStaff ? branch : void 0,
+          employeeId: isStaff ? employeeId : void 0
+        });
+        const meta = authRes.user?.user_metadata || {};
+        const resolvedName = deriveDisplayName(
+          email,
+          [meta.first_name, meta.last_name].filter(Boolean).join(" ")
+        );
+        const resolvedBranch = isStaff ? String(meta.branch_name || branch) : void 0;
+        const resolvedEmpId = isStaff ? String(meta.employee_id || employeeId) : void 0;
+        onLoginSuccess(role, {
+          email: email.trim(),
+          employeeId: resolvedEmpId,
+          branch: resolvedBranch,
+          name: resolvedName
+        });
+      } catch (err) {
+        setIsErrorMsg(true);
+        const message = err instanceof Error ? err.message : "";
+        setForgotMessage(
+          message || "Sign-in failed. Check your email and password, or confirm your account is registered."
+        );
+      } finally {
+        setIsSubmitting(false);
+      }
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "auth-screen", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "auth-story", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Brand, { onClick: () => setPage("home") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("h1", { children: [
+            "Track your pair",
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("br", {}),
+            "to pickup."
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: "Drop off your sneakers at any of our 7 branches, get 4-angle before-and-after photos, and pay at the counter after we check your pair." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "auth-rbac-preview", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h4", { children: "Shop Hours & Locations" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 8, fontSize: 12.5 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: "Flagship Store:" }),
+              " West Capitol Dr., Brgy. Kapitolyo, Pasig City"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: "Store Hours:" }),
+              " Open Daily, 10:00 AM - 8:00 PM"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: "Branches:" }),
+              " Pasig \xB7 San Juan \xB7 Quezon City \xB7 Pateros \xB7 Montalban \xB7 Morong \xB7 Bacoor"
+            ] })
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "auth-form-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("form", { className: "auth-form", onSubmit: handleSubmit, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "auth-mobile-brand", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Brand, { onClick: () => setPage("home") }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "back-link", onClick: () => setPage("home"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ArrowLeft, { size: 14, "aria-hidden": "true" }),
+          " Back to Home"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h1", { children: isCreatingAccount ? `Create ${roleLabel} Account` : `${roleLabel} Sign In` }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: isCustomer ? isCreatingAccount ? "Create an account to book drop-offs and track your pairs." : "Sign in to book a drop-off or check on your shoes." : isStaff ? "Sign in with your branch staff account." : "Sign in to manage branches, orders, and inventory." }),
+        forgotMessage && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          "div",
+          {
+            className: isErrorMsg ? "wmk-alert-error" : "wmk-alert-success",
+            role: isErrorMsg ? "alert" : "status",
+            "aria-live": isErrorMsg ? "assertive" : "polite",
+            style: { marginBottom: 14 },
+            children: forgotMessage
+          }
+        ),
+        isCreatingAccount && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { htmlFor: "auth-full-name", children: [
+          "Full Name",
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            "input",
+            {
+              id: "auth-full-name",
+              type: "text",
+              required: true,
+              autoComplete: "name",
+              value: fullName,
+              onChange: (e) => setFullName(e.target.value),
+              placeholder: "Enter your full name"
+            }
+          )
+        ] }),
+        isStaff && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { htmlFor: "auth-employee-id", children: [
+            "Employee ID",
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "input",
+              {
+                id: "auth-employee-id",
+                type: "text",
+                required: true,
+                autoComplete: "off",
+                value: employeeId,
+                onChange: (e) => setEmployeeId(e.target.value),
+                placeholder: "Enter your Employee ID (e.g. WMK-EMP-0104)"
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { htmlFor: "auth-branch-select", children: [
+            "Assigned Branch",
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "select",
+              {
+                id: "auth-branch-select",
+                value: branch,
+                onChange: (e) => setBranch(e.target.value),
+                required: true,
+                children: staffBranches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: b, children: b }, b))
+              }
+            )
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { htmlFor: "auth-email-input", children: [
+          isAdmin ? "Administrator Email" : "Email Address",
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            "input",
+            {
+              id: "auth-email-input",
+              type: "email",
+              required: true,
+              autoComplete: "email",
+              value: email,
+              onChange: (e) => setEmail(e.target.value),
+              placeholder: isAdmin ? "Enter administrator email" : "Enter your email address"
+            }
+          )
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { htmlFor: "auth-password-input", children: [
+          "Password",
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            "input",
+            {
+              id: "auth-password-input",
+              type: "password",
+              required: true,
+              autoComplete: isCreatingAccount ? "new-password" : "current-password",
+              value: password,
+              onChange: (e) => setPassword(e.target.value),
+              placeholder: "Enter your password"
+            }
+          )
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "submit", className: "primary auth-submit", disabled: isSubmitting, children: [
+          isSubmitting ? isCreatingAccount ? "Creating account..." : "Signing in..." : isCreatingAccount ? `Register ${roleLabel} Account` : "Sign In",
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ArrowRight, { size: 16, "aria-hidden": "true" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "auth-links-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            "button",
+            {
+              type: "button",
+              onClick: () => {
+                if (!email.trim()) {
+                  setIsErrorMsg(true);
+                  setForgotMessage("Enter your email address first to request a password reset.");
+                  return;
+                }
+                void requestPasswordResetEmail(email.trim()).catch(() => null);
+                setIsErrorMsg(false);
+                setForgotMessage(`If an account matches ${email.trim()}, we sent password reset instructions to your inbox.`);
+              },
+              children: "Forgot Password?"
+            }
+          ),
+          isCustomer ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            "button",
+            {
+              type: "button",
+              onClick: () => {
+                setIsCreatingAccount(!isCreatingAccount);
+                setForgotMessage("");
+                setIsErrorMsg(false);
+              },
+              children: isCreatingAccount ? "Already registered? Sign In" : "Create Account"
+            }
+          ) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "wmk-role-link-note", children: "Provisioned by WashMyKicks HQ" })
+        ] })
+      ] }) })
+    ] });
+  }
+
+  // src/pages/CustomerDashboard.tsx
+  var import_react8 = __toESM(require_react(), 1);
+
+  // src/components/BookingWizard.tsx
+  var import_react7 = __toESM(require_react(), 1);
+  var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
+  var MONTH_NAMES = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ];
+  var TIME_SLOTS = [
+    "10:00 AM",
+    "10:30 AM",
+    "11:30 AM",
+    "01:00 PM",
+    "02:30 PM",
+    "04:00 PM",
+    "05:30 PM",
+    "06:30 PM"
+  ];
+  var MAX_SLOT_CAPACITY = 2;
+  function CustomerBookAppointmentWizard({
+    initialBranchId = 1,
+    preselectedFromMap = false,
+    existingOrders = initialOrders,
+    servicesCatalog = services,
+    defaultEmail = "",
+    accountEmail = "",
+    accountName = "",
+    onCompleteBooking,
+    onCancel
+  }) {
+    const today = /* @__PURE__ */ new Date();
+    const todayYear = today.getFullYear();
+    const todayMonth = today.getMonth();
+    const todayDate = today.getDate();
+    const activeServices = servicesCatalog.filter((s) => !s.archived);
+    const [selectedBranchId, setSelectedBranchId] = (0, import_react7.useState)(initialBranchId);
+    const [selectedServiceId, setSelectedServiceId] = (0, import_react7.useState)("02");
+    const [calendarYear, setCalendarYear] = (0, import_react7.useState)(todayYear);
+    const [calendarMonth, setCalendarMonth] = (0, import_react7.useState)(todayMonth);
+    const [selectedDay, setSelectedDay] = (0, import_react7.useState)(todayDate);
+    const [selectedTime, setSelectedTime] = (0, import_react7.useState)("10:30 AM");
+    const [shoeBrand, setShoeBrand] = (0, import_react7.useState)("");
+    const [shoeModel, setShoeModel] = (0, import_react7.useState)("");
+    const [customerEmail, setCustomerEmail] = (0, import_react7.useState)(defaultEmail);
+    const [otpSent, setOtpSent] = (0, import_react7.useState)(false);
+    const [otpSending, setOtpSending] = (0, import_react7.useState)(false);
+    const [otpVerifying, setOtpVerifying] = (0, import_react7.useState)(false);
+    const [otpMode, setOtpMode] = (0, import_react7.useState)("server-hmac");
+    const [otpToken, setOtpToken] = (0, import_react7.useState)("");
+    const [otpExpiresAt, setOtpExpiresAt] = (0, import_react7.useState)(0);
+    const [enteredOtp, setEnteredOtp] = (0, import_react7.useState)("");
+    const [otpVerified, setOtpVerified] = (0, import_react7.useState)(false);
+    const [otpNotice, setOtpNotice] = (0, import_react7.useState)("");
+    const [otpNoticeTone, setOtpNoticeTone] = (0, import_react7.useState)("info");
+    const [detectedAccount, setDetectedAccount] = (0, import_react7.useState)({ checking: false, hasAccount: false });
+    const [remoteSlotCounts, setRemoteSlotCounts] = (0, import_react7.useState)({});
+    (0, import_react7.useEffect)(() => {
+      if (defaultEmail && !customerEmail) {
+        setCustomerEmail(defaultEmail);
+      }
+    }, [defaultEmail, customerEmail]);
+    (0, import_react7.useEffect)(() => {
+      const emailCandidate = customerEmail.trim().toLowerCase();
+      if (!emailCandidate || !emailCandidate.includes("@") || !emailCandidate.includes(".")) {
+        setDetectedAccount({ checking: false, hasAccount: false });
+        return;
+      }
+      let cancelled = false;
+      setDetectedAccount((prev) => ({ ...prev, checking: true }));
+      const timer = window.setTimeout(() => {
+        checkCustomerAccountByEmail(emailCandidate).then((res) => {
+          if (cancelled) return;
+          setDetectedAccount({
+            checking: false,
+            hasAccount: res.hasAccount,
+            customerName: res.customerName,
+            preferredBranch: res.preferredBranch
+          });
+        }).catch(() => {
+          if (cancelled) return;
+          setDetectedAccount({ checking: false, hasAccount: false });
+        });
+      }, 300);
+      return () => {
+        cancelled = true;
+        window.clearTimeout(timer);
+      };
+    }, [customerEmail]);
+    const currentMonthName = MONTH_NAMES[calendarMonth];
+    const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+    const firstDayOfWeek = new Date(calendarYear, calendarMonth, 1).getDay();
+    const daysInPrevMonth = new Date(calendarYear, calendarMonth, 0).getDate();
+    const prevMonthTrailingDays = Array.from(
+      { length: firstDayOfWeek },
+      (_, idx) => daysInPrevMonth - firstDayOfWeek + idx + 1
+    );
+    const isCurrentMonth = calendarYear === todayYear && calendarMonth === todayMonth;
+    const canGoPrevMonth = calendarYear > todayYear || calendarYear === todayYear && calendarMonth > todayMonth;
+    const minAllowedDay = isCurrentMonth ? todayDate : 1;
+    const activeSelectedDay = Math.max(minAllowedDay, Math.min(selectedDay, daysInMonth));
+    const formattedDate = `${currentMonthName} ${activeSelectedDay}, ${calendarYear}`;
+    const handlePrevMonth = () => {
+      if (!canGoPrevMonth) return;
+      if (calendarMonth === 0) {
+        setCalendarMonth(11);
+        setCalendarYear((y) => y - 1);
+      } else {
+        setCalendarMonth((m) => m - 1);
+      }
+    };
+    const handleNextMonth = () => {
+      if (calendarMonth === 11) {
+        setCalendarMonth(0);
+        setCalendarYear((y) => y + 1);
+      } else {
+        setCalendarMonth((m) => m + 1);
+      }
+    };
+    (0, import_react7.useEffect)(() => {
+      setSelectedBranchId(initialBranchId);
+    }, [initialBranchId]);
+    const selectedBranch = wizardBranches.find((b) => b.id === selectedBranchId) || wizardBranches[0];
+    const selectedService = activeServices.find((s) => s.id === selectedServiceId) || activeServices[0] || services[1];
+    (0, import_react7.useEffect)(() => {
+      const q = new URLSearchParams({
+        branch: selectedBranch.name,
+        date: formattedDate
+      });
+      fetch(`/api/available-slots?${q.toString()}`).then((r) => r.ok ? r.json() : null).then((data) => {
+        if (data?.slots && Array.isArray(data.slots)) {
+          const map = {};
+          for (const item of data.slots) {
+            map[item.slot] = Number(item.booked) || 0;
+          }
+          setRemoteSlotCounts(map);
+        }
+      }).catch(() => {
+      });
+    }, [selectedBranch.name, formattedDate]);
+    const getSlotAvailability = (slot) => {
+      const localCount = existingOrders.filter(
+        (o) => sameBranch(o.branch, selectedBranch.name) && o.date === formattedDate && o.time === slot
+      ).length;
+      const remoteCount = remoteSlotCounts[slot] || 0;
+      const booked = Math.max(localCount, remoteCount);
+      const remaining = Math.max(0, MAX_SLOT_CAPACITY - booked);
+      return {
+        booked,
+        remaining,
+        isFull: remaining === 0
+      };
+    };
+    const getCustomerNameFromEmail = (emailStr) => {
+      const local = (emailStr || "").split("@")[0] || "";
+      const cleaned = local.replace(/[0-9]+/g, " ").replace(/[._-]+/g, " ").trim();
+      if (cleaned) {
+        return cleaned.split(/\s+/).map((part) => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase()).join(" ");
+      }
+      return local || "Customer";
+    };
+    const setNotice = (message, tone = "info") => {
+      setOtpNotice(message);
+      setOtpNoticeTone(tone);
+    };
+    const handleSendBookingOtp = async () => {
+      const emailTarget = customerEmail.trim();
+      if (!emailTarget || !emailTarget.includes("@")) {
+        setNotice("Enter a valid email address first.", "error");
+        return;
+      }
+      const derivedName = getCustomerNameFromEmail(emailTarget);
+      setOtpSending(true);
+      setEnteredOtp("");
+      setOtpVerified(false);
+      setNotice(`Sending 6-digit code to ${emailTarget}...`, "info");
+      try {
+        const res = await fetch("/api/booking-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "send",
+            email: emailTarget,
+            customerName: derivedName,
+            serviceName: selectedService.title,
+            branchName: selectedBranch.name,
+            scheduledAt: `${formattedDate} \xB7 ${selectedTime}`
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          setOtpMode("server-hmac");
+          setOtpToken(String(data.token || ""));
+          setOtpExpiresAt(Number(data.expiresAt || 0));
+          setOtpSent(true);
+          setNotice(`Code sent to ${emailTarget}. Check your Inbox or Spam folder.`, "info");
+          setOtpSending(false);
+          return;
+        }
+        if (res.status === 429 || res.status === 400 || res.status === 403) {
+          setOtpSending(false);
+          setNotice(String(data?.error || "Too many verification requests. Wait a few minutes and try again."), "error");
+          return;
+        }
+      } catch {
+      }
+      if (supabase) {
+        const { error } = await supabase.auth.signInWithOtp({
+          email: emailTarget,
+          options: { shouldCreateUser: true }
+        });
+        if (!error) {
+          setOtpMode("supabase-auth");
+          setOtpSent(true);
+          setNotice(`Verification code sent to ${emailTarget}. Check your Inbox or Spam folder.`, "info");
+          setOtpSending(false);
+          return;
+        }
+        setOtpSending(false);
+        setNotice(`Could not send email (${error.message}).`, "error");
+        return;
+      }
+      setOtpSending(false);
+      setNotice("Email verification service unavailable. Try again in a moment.", "error");
+    };
+    const handleVerifyOtp = async () => {
+      const candidate = enteredOtp.trim();
+      const emailTarget = customerEmail.trim();
+      if (!candidate || candidate.length < 6) {
+        setNotice("Enter the 6-digit code from your email.", "error");
+        return { ok: false };
+      }
+      setOtpVerifying(true);
+      try {
+        if (otpMode === "server-hmac" && otpToken) {
+          try {
+            const res = await fetch("/api/booking-otp", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "verify",
+                email: emailTarget,
+                code: candidate,
+                token: otpToken,
+                expiresAt: otpExpiresAt
+              })
+            });
+            const data = await res.json();
+            if (res.ok && data?.verified) {
+              setOtpVerified(true);
+              if (data?.hasAccount) {
+                const acctName = data.customerName ? String(data.customerName) : void 0;
+                setDetectedAccount({
+                  checking: false,
+                  hasAccount: true,
+                  customerName: acctName,
+                  preferredBranch: data.preferredBranch ? String(data.preferredBranch) : void 0
+                });
+                setNotice("Email verified. We detected your WashMyKicks account and will add this booking to your dashboard.", "success");
+                return { ok: true, hasAccount: true, customerName: acctName };
+              }
+              setNotice("Email verified.", "success");
+              return { ok: true, hasAccount: detectedAccount.hasAccount, customerName: detectedAccount.customerName };
+            }
+            setNotice(data?.error || "Wrong code. Check your email and try again.", "error");
+            return { ok: false };
+          } catch {
+            setNotice("Could not verify code. Try again.", "error");
+            return { ok: false };
+          }
+        }
+        if (otpMode === "supabase-auth" && supabase) {
+          const firstTry = await supabase.auth.verifyOtp({
+            email: emailTarget,
+            token: candidate,
+            type: "email"
+          });
+          if (!firstTry.error) {
+            setOtpVerified(true);
+            setNotice(
+              detectedAccount.hasAccount ? "Email verified. We detected your WashMyKicks account and will add this booking to your dashboard." : "Email verified.",
+              "success"
+            );
+            return { ok: true, hasAccount: detectedAccount.hasAccount, customerName: detectedAccount.customerName };
+          }
+          const secondTry = await supabase.auth.verifyOtp({
+            email: emailTarget,
+            token: candidate,
+            type: "signup"
+          });
+          if (!secondTry.error) {
+            setOtpVerified(true);
+            setNotice(
+              detectedAccount.hasAccount ? "Email verified. We detected your WashMyKicks account and will add this booking to your dashboard." : "Email verified.",
+              "success"
+            );
+            return { ok: true, hasAccount: detectedAccount.hasAccount, customerName: detectedAccount.customerName };
+          }
+          setNotice(firstTry.error?.message || "Wrong code. Check your email and try again.", "error");
+          return { ok: false };
+        }
+        setNotice('Click "Send Code" first.', "error");
+        return { ok: false };
+      } finally {
+        setOtpVerifying(false);
+      }
+    };
+    const handleConfirm = async () => {
+      const cleanBrand = shoeBrand.trim();
+      const cleanModel = shoeModel.trim();
+      if (!cleanBrand && !cleanModel) {
+        setNotice("Enter your shoe brand and model before booking.", "error");
+        return;
+      }
+      let verifiedHasAccount = detectedAccount.hasAccount;
+      let verifiedCustomerName = detectedAccount.customerName;
+      if (!otpVerified) {
+        if (!otpSent) {
+          await handleSendBookingOtp();
+          return;
+        }
+        const verifyResult = await handleVerifyOtp();
+        if (!verifyResult.ok) return;
+        if (verifyResult.hasAccount) {
+          verifiedHasAccount = true;
+          if (verifyResult.customerName) verifiedCustomerName = verifyResult.customerName;
+        }
+      }
+      const otpEmail = customerEmail.trim().toLowerCase();
+      const accountPersonalEmail = (accountEmail || "").trim().toLowerCase();
+      const notificationEmailFinal = accountPersonalEmail || otpEmail;
+      const resolvedCustomerName = (accountName || "").trim() || verifiedCustomerName || getCustomerNameFromEmail(notificationEmailFinal);
+      const numericPrice = Number(selectedService.price.replace(/[^0-9.]/g, "")) || 650;
+      const scheduledIso = new Date(calendarYear, calendarMonth, activeSelectedDay, 10, 30).toISOString();
+      const combinedShoe = cleanBrand && cleanModel && !cleanModel.toLowerCase().startsWith(cleanBrand.toLowerCase()) ? `${cleanBrand} ${cleanModel}` : cleanModel || cleanBrand || "Sneaker Pair";
+      const generatedOrderId = `WMK-${calendarYear}-${Math.floor(1850 + Math.random() * 900)}`;
+      const isLinkedAccount = Boolean(accountPersonalEmail || verifiedHasAccount);
+      void createBookingRecord({
+        customerId: 1,
+        branchServiceId: selectedBranch.id,
+        branchId: selectedBranch.id,
+        orderNumber: generatedOrderId,
+        scheduledAt: scheduledIso,
+        priceAtBooking: numericPrice,
+        customerRequest: `${combinedShoe} - ${selectedService.title} (${formattedDate} \xB7 ${selectedTime}) [${isLinkedAccount ? "Account Linked" : "Email Verified"}]`,
+        customerEmail: notificationEmailFinal,
+        customerName: resolvedCustomerName,
+        serviceName: selectedService.title,
+        branchName: selectedBranch.name,
+        otpCode: enteredOtp.trim(),
+        otpToken,
+        otpExpiresAt,
+        loggedInSession: Boolean(accountPersonalEmail)
+      }).catch(() => null);
+      const newOrder = {
+        id: generatedOrderId,
+        customer: resolvedCustomerName,
+        email: notificationEmailFinal,
+        shoe: combinedShoe,
+        shoeBrand: cleanBrand,
+        shoeModel: cleanModel,
+        service: selectedService.title,
+        branch: selectedBranch.name,
+        date: formattedDate,
+        time: selectedTime,
+        price: selectedService.price.replace("From ", ""),
+        status: "Pending Assessment",
+        stageIndex: 1,
+        specialist: "Pending Specialist Assessment",
+        assessed: false,
+        linkedToAccount: isLinkedAccount,
+        docs: createDefaultDocumentation()
+      };
+      onCompleteBooking(newOrder);
+    };
+    const previewShoeLabel = [shoeBrand.trim(), shoeModel.trim()].filter(Boolean).join(" ") || "Enter shoe brand and model above";
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { maxWidth: 880, margin: "0 auto" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "wmk-card-header-row", style: { marginBottom: 20 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h1", { style: { margin: "0 0 6px" }, children: "Book a Drop-Off" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { style: { margin: 0, fontSize: 14 }, children: "Pick a branch, service, and time slot below. Pay at the shop after our tech inspects your pair." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: onCancel, children: "Cancel" })
+      ] }),
+      preselectedFromMap && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+        "div",
+        {
+          className: "wmk-alert-success",
+          role: "status",
+          style: { marginBottom: 18, display: "inline-flex", alignItems: "center", gap: 6, width: "100%" },
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Check, { size: 15, "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
+              "Selected from map: ",
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: selectedBranch.name })
+            ] })
+          ]
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "wizard-card wmk-booking-wizard-card", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { marginBottom: 28 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { style: { fontSize: 16, margin: "0 0 4px" }, children: "1. Choose Branch" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { style: { fontSize: 13, margin: "0 0 14px" }, children: "All 7 active branches are open daily, 10:00 AM - 8:00 PM." }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "wizard-grid-2", children: wizardBranches.map((b) => {
+            const isSelected = selectedBranchId === b.id;
+            return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: `choice-card ${isSelected ? "selected" : ""}`,
+                "aria-pressed": isSelected,
+                onClick: () => setSelectedBranchId(b.id),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "choice-num", children: b.id }),
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "choice-body", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: formatBranchShortName(b.name) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: b.address })
+                  ] }),
+                  isSelected && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Check, { size: 13, className: "choice-check", "aria-hidden": "true" })
+                ]
+              },
+              b.id
+            );
+          }) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("hr", { style: { border: "none", borderTop: "1px solid var(--wmk-border, #e4e1da)", margin: "0 0 28px" } }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { marginBottom: 28 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { style: { fontSize: 16, margin: "0 0 4px" }, children: "2. Choose Service" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { style: { fontSize: 13, margin: "0 0 14px" }, children: "Our tech confirms the final price at the counter after checking the material and condition." }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "wizard-grid-2", children: activeServices.map((s) => {
+            const isSelected = selectedServiceId === s.id;
+            return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: `choice-card ${isSelected ? "selected" : ""}`,
+                "aria-pressed": isSelected,
+                onClick: () => setSelectedServiceId(s.id),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "choice-body", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: s.title }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: s.copy }),
+                    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "price-tag", children: [
+                      s.price,
+                      " \xB7 ",
+                      s.duration
+                    ] })
+                  ] }),
+                  isSelected && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Check, { size: 13, className: "choice-check", "aria-hidden": "true" })
+                ]
+              },
+              s.id
+            );
+          }) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("hr", { style: { border: "none", borderTop: "1px solid var(--wmk-border, #e4e1da)", margin: "0 0 28px" } }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { marginBottom: 28 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { style: { fontSize: 16, margin: "0 0 4px" }, children: "3. Shoe Pair & Drop-Off Time" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { style: { fontSize: 13, margin: "0 0 14px" }, children: "Tell us what pair you are bringing and pick an available drop-off date and time." }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "wizard-grid-2", style: { marginBottom: 20 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "wizard-shoe-brand", style: { display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }, children: "Shoe Brand" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                "input",
+                {
+                  id: "wizard-shoe-brand",
+                  type: "text",
+                  className: "wmk-field-input",
+                  value: shoeBrand,
+                  onChange: (e) => setShoeBrand(e.target.value),
+                  placeholder: "e.g. Nike, Jordan, Adidas, New Balance"
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "wizard-shoe-model", style: { display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }, children: "Shoe Model" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                "input",
+                {
+                  id: "wizard-shoe-model",
+                  type: "text",
+                  className: "wmk-field-input",
+                  value: shoeModel,
+                  onChange: (e) => setShoeModel(e.target.value),
+                  placeholder: "e.g. Air Jordan 1, Dunk Low, Samba OG"
+                }
+              )
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "wizard-grid-2", style: { alignItems: "start", gap: 20 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "calendar-box", style: { margin: 0, maxWidth: "100%" }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "calendar-nav", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  "button",
+                  {
+                    type: "button",
+                    "aria-label": "Previous month",
+                    disabled: !canGoPrevMonth,
+                    style: !canGoPrevMonth ? { opacity: 0.35, cursor: "not-allowed" } : void 0,
+                    onClick: handlePrevMonth,
+                    children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ChevronLeft, { size: 14, "aria-hidden": "true" })
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("b", { children: [
+                  currentMonthName,
+                  " ",
+                  calendarYear
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", "aria-label": "Next month", onClick: handleNextMonth, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ChevronRight, { size: 14, "aria-hidden": "true" }) })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "calendar-grid", children: [
+                ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map((d) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "calendar-dow", children: d }, d)),
+                prevMonthTrailingDays.map((d) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", disabled: true, className: "calendar-day muted", children: d }, `prev-${d}`)),
+                Array.from({ length: daysInMonth }, (_, idx) => idx + 1).map((day) => {
+                  const isPastDay = calendarYear < todayYear || calendarYear === todayYear && calendarMonth < todayMonth || isCurrentMonth && day < todayDate;
+                  const isDaySelected = !isPastDay && activeSelectedDay === day;
+                  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                    "button",
+                    {
+                      type: "button",
+                      disabled: isPastDay,
+                      "aria-pressed": isDaySelected,
+                      "aria-label": `${currentMonthName} ${day}, ${calendarYear}`,
+                      className: `calendar-day ${isPastDay ? "muted" : ""} ${isDaySelected ? "selected" : ""}`,
+                      style: isPastDay ? { opacity: 0.35, cursor: "not-allowed" } : void 0,
+                      onClick: () => {
+                        if (!isPastDay) setSelectedDay(day);
+                      },
+                      children: day
+                    },
+                    day
+                  );
+                })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { fontSize: 12, fontWeight: 700, marginBottom: 10 }, children: [
+                "Available slots for ",
+                formattedDate
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "wmk-timeslot-grid", children: TIME_SLOTS.map((slot) => {
+                const { remaining, isFull } = getSlotAvailability(slot);
+                const isSelected = selectedTime === slot && !isFull;
+                return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+                  "button",
+                  {
+                    type: "button",
+                    disabled: isFull,
+                    "aria-pressed": isSelected,
+                    className: `choice-card ${isSelected ? "selected" : ""}`,
+                    style: {
+                      padding: "10px 12px",
+                      ...isFull ? { opacity: 0.55, cursor: "not-allowed" } : {}
+                    },
+                    onClick: () => {
+                      if (!isFull) setSelectedTime(slot);
+                    },
+                    children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "choice-body", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { style: { fontSize: 13 }, children: slot }),
+                        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { style: { fontSize: 11.5, color: isFull ? "var(--wmk-accent, #c81e1e)" : void 0 }, children: isFull ? "Full" : `${remaining} of ${MAX_SLOT_CAPACITY} left` })
+                      ] }),
+                      isSelected && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Check, { size: 14, className: "choice-check", "aria-hidden": "true" })
+                    ]
+                  },
+                  slot
+                );
+              }) })
+            ] })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("hr", { style: { border: "none", borderTop: "1px solid var(--wmk-border, #e4e1da)", margin: "0 0 28px" } }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { style: { fontSize: 16, margin: "0 0 12px" }, children: "4. Verify Email & Confirm" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "wmk-booking-summary", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "BRANCH" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: formatBranchShortName(selectedBranch.name) })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "SERVICE" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: selectedService.title })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "DROP-OFF" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("b", { children: [
+                formattedDate,
+                " \xB7 ",
+                selectedTime
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "PAIR" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: previewShoeLabel })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "confirm-total-bar", style: { marginBottom: 16 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "ESTIMATED TOTAL" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: "Pay at the branch after inspection" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: selectedService.price.replace("From ", "") })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `wmk-otp-card ${otpVerified ? "is-verified" : ""}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 10 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                  Mail,
+                  {
+                    size: 16,
+                    "aria-hidden": "true",
+                    color: otpVerified ? "var(--wmk-success-text, #065f46)" : "var(--wmk-accent, #c81e1e)"
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "wizard-email-input", style: { fontSize: 13, fontWeight: 700, cursor: "pointer" }, children: "Email Verification Code" })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `wmk-otp-badge ${otpVerified ? "is-verified" : ""}`, children: otpVerified ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Check, { size: 12, "aria-hidden": "true" }),
+                " Verified"
+              ] }) : "Required" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "wmk-otp-row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                "input",
+                {
+                  id: "wizard-email-input",
+                  type: "email",
+                  autoComplete: "email",
+                  className: "wmk-field-input",
+                  value: customerEmail,
+                  onChange: (e) => {
+                    const val = e.target.value;
+                    setCustomerEmail(val);
+                    if (otpVerified || otpSent) {
+                      setOtpVerified(false);
+                      setOtpSent(false);
+                      setEnteredOtp("");
+                      setOtpNotice("");
+                      setOtpNoticeTone("info");
+                    }
+                  },
+                  placeholder: "Enter your email address"
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: "outline",
+                  disabled: otpSending || otpVerifying,
+                  onClick: () => void handleSendBookingOtp(),
+                  children: otpSending ? "Sending..." : otpSent ? "Resend Code" : "Send Code"
+                }
+              )
+            ] }),
+            accountEmail ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { style: { fontSize: 12, margin: "8px 0 0" }, children: [
+              "We send status and ready-for-pickup emails to your account email: ",
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: accountEmail })
+            ] }) : customerEmail.trim().includes("@") && customerEmail.trim().includes(".") && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              "div",
+              {
+                className: detectedAccount.hasAccount ? "wmk-alert-success" : "wmk-alert-info",
+                style: { fontSize: 12, marginTop: 10 },
+                children: detectedAccount.hasAccount ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: "WashMyKicks Customer Account detected." }),
+                  " This booking appears in your Customer Dashboard for",
+                  " ",
+                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: customerEmail.trim().toLowerCase() }),
+                  "."
+                ] }) : "Verify your email with the 6-digit code. If this email matches a WashMyKicks account, we sync the booking to your dashboard."
+              }
+            ),
+            otpSent && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "wmk-otp-row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "wizard-otp-input", className: "sr-only", children: "6-digit verification code" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                "input",
+                {
+                  id: "wizard-otp-input",
+                  type: "text",
+                  inputMode: "numeric",
+                  autoComplete: "one-time-code",
+                  maxLength: 6,
+                  className: "wmk-field-input wmk-otp-input",
+                  value: enteredOtp,
+                  onChange: (e) => setEnteredOtp(e.target.value.replace(/\D/g, "").slice(0, 6)),
+                  placeholder: "6-digit code"
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: "primary",
+                  disabled: otpVerifying || otpVerified,
+                  onClick: () => void handleVerifyOtp(),
+                  children: otpVerifying ? "Verifying..." : otpVerified ? "Verified" : "Verify Code"
+                }
+              )
+            ] }),
+            otpNotice && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              "div",
+              {
+                className: otpNoticeTone === "success" ? "wmk-alert-success" : otpNoticeTone === "error" ? "wmk-alert-error" : "wmk-alert-info",
+                role: otpNoticeTone === "error" ? "alert" : "status",
+                "aria-live": "polite",
+                style: { marginTop: 10 },
+                children: otpNotice
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "wmk-wizard-confirm-row", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: "primary wmk-wizard-confirm-btn",
+              disabled: otpSending || otpVerifying,
+              onClick: () => void handleConfirm(),
+              children: [
+                otpVerified ? "Confirm Drop-Off" : "Send Code & Confirm Drop-Off",
+                " ",
+                /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ChevronRight, { size: 16, "aria-hidden": "true" })
+              ]
+            }
+          ) })
+        ] })
+      ] })
+    ] });
+  }
+
+  // src/pages/CustomerDashboard.tsx
+  var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
+  function CustomerDashboard({
+    userMeta,
+    onUpdateUserMeta,
+    orders,
+    setOrders,
+    reviews,
+    setReviews,
+    servicesCatalog = services,
+    setPage,
+    onLogout,
+    initialTab = "Dashboard",
+    preselectedBranchId = 1,
+    preselectedFromMap = false
+  }) {
+    const [tab, setTab] = (0, import_react8.useState)(initialTab);
+    (0, import_react8.useEffect)(() => {
+      setTab(initialTab);
+    }, [initialTab]);
+    const [searchQuery, setSearchQuery] = (0, import_react8.useState)("");
+    const [toast, setToast] = (0, import_react8.useState)("");
+    const toastTimerRef = (0, import_react8.useRef)(null);
+    const [mobileNavOpen, setMobileNavOpen] = (0, import_react8.useState)(false);
+    const [selectedOrderId, setSelectedOrderId] = (0, import_react8.useState)(orders[0]?.id || "");
+    (0, import_react8.useEffect)(() => {
+      if (!mobileNavOpen) return;
+      const handleKeyDown = (e) => {
+        if (e.key === "Escape") setMobileNavOpen(false);
+      };
+      window.addEventListener("keydown", handleKeyDown);
+      return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [mobileNavOpen]);
+    (0, import_react8.useEffect)(() => {
+      return () => {
+        if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+      };
+    }, []);
+    const savedPrefs = loadCustomerProfilePrefs(userMeta.email);
+    const [reviewRating, setReviewRating] = (0, import_react8.useState)(5);
+    const [reviewService, setReviewService] = (0, import_react8.useState)("Deep Cleaning");
+    const [reviewBranch, setReviewBranch] = (0, import_react8.useState)(savedPrefs?.branch || userMeta.branch || staffBranches[0]);
+    const [reviewQuote, setReviewQuote] = (0, import_react8.useState)("");
+    const [profileName, setProfileName] = (0, import_react8.useState)(savedPrefs?.name || userMeta.name);
+    const [profileEmail, setProfileEmail] = (0, import_react8.useState)(userMeta.email);
+    const [profilePhone, setProfilePhone] = (0, import_react8.useState)(savedPrefs?.phone || "");
+    const [profileBranch, setProfileBranch] = (0, import_react8.useState)(savedPrefs?.branch || userMeta.branch || staffBranches[0]);
+    (0, import_react8.useEffect)(() => {
+      const prefs = loadCustomerProfilePrefs(userMeta.email);
+      setProfileEmail(userMeta.email);
+      setProfileName(prefs?.name || userMeta.name);
+      setProfilePhone(prefs?.phone || "");
+      setProfileBranch(prefs?.branch || userMeta.branch || staffBranches[0]);
+    }, [userMeta.email, userMeta.name, userMeta.branch]);
+    const preferredBranchId = findBranchIdByName(profileBranch);
+    const activeServices = servicesCatalog.filter((s) => !s.archived);
+    const selectedReviewService = activeServices.some((s) => s.title === reviewService) ? reviewService : activeServices[0]?.title || "";
+    const customerOrders = orders.filter(
+      (o) => !userMeta.email || o.email.trim().toLowerCase() === userMeta.email.trim().toLowerCase()
+    );
+    const normalizedSearch = searchQuery.trim().toLowerCase();
+    const filteredOrders = normalizedSearch ? customerOrders.filter(
+      (o) => [o.id, o.shoe, o.service, o.branch, o.status].some(
+        (v) => String(v || "").toLowerCase().includes(normalizedSearch)
+      )
+    ) : customerOrders;
+    const activeOrders = customerOrders.filter((o) => o.status !== "Completed");
+    const completedOrders = customerOrders.filter((o) => o.status === "Completed");
+    const trackedOrder = customerOrders.find((o) => o.id === selectedOrderId) || customerOrders[0];
+    const nextAppointment = activeOrders[0] || null;
+    const customerNotifications = customerOrders.map((o) => ({
+      id: o.id,
+      title: o.status === "Ready for Pickup" ? `Ready for Pickup at ${formatBranchShortName(o.branch)} - ${o.id}` : `${o.service} (${o.status}) - ${o.id}`,
+      body: o.status === "Ready for Pickup" ? `Your ${o.shoe} (${o.service}) is ready for pickup at ${formatBranchShortName(o.branch)}. We sent a pickup email to ${o.email || userMeta.email}.` : `Your ${o.shoe} at ${formatBranchShortName(o.branch)} is in stage: ${o.status}. Scheduled drop-off: ${o.date} at ${o.time}.`,
+      time: o.date,
+      branch: o.branch,
+      service: o.service,
+      status: o.status,
+      shoe: o.shoe,
+      unread: o.status !== "Completed"
+    }));
+    const filteredNotifications = normalizedSearch ? customerNotifications.filter(
+      (n) => [n.id, n.title, n.body, n.time, n.branch, n.service, n.status, n.shoe].some(
+        (v) => String(v || "").toLowerCase().includes(normalizedSearch)
+      )
+    ) : customerNotifications;
+    const unreadNotifCount = customerNotifications.filter((n) => n.unread).length;
+    const avatarInitials = profileName.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() || "").join("") || "CU";
+    const todayFormatted = (/* @__PURE__ */ new Date()).toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric"
+    });
+    const sidebarItems = [
+      { key: "Dashboard", icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(LayoutDashboard, { size: 17, "aria-hidden": "true" }) },
+      { key: "Book Appointment", icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Calendar, { size: 17, "aria-hidden": "true" }) },
+      { key: "Track Shoes", icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Package, { size: 17, "aria-hidden": "true" }) },
+      {
+        key: "Notifications",
+        icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Bell, { size: 17, "aria-hidden": "true" }),
+        badge: unreadNotifCount > 0 ? unreadNotifCount : void 0
+      },
+      { key: "Service History", icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(History, { size: 17, "aria-hidden": "true" }) },
+      { key: "Reviews", icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Star, { size: 17, "aria-hidden": "true" }) },
+      { key: "Profile", icon: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(User, { size: 17, "aria-hidden": "true" }) }
+    ];
+    const showToast = (msg) => {
+      setToast(msg);
+      if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = window.setTimeout(() => setToast(""), 4e3);
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "dashboard", children: [
+      mobileNavOpen && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+        "div",
+        {
+          className: "sidebar-backdrop",
+          onClick: () => setMobileNavOpen(false),
+          "aria-hidden": "true"
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+        "aside",
+        {
+          id: "customer-sidebar-nav",
+          "aria-label": "Customer portal navigation",
+          role: mobileNavOpen ? "dialog" : void 0,
+          "aria-modal": mobileNavOpen ? true : void 0,
+          className: `sidebar dark-sidebar ${mobileNavOpen ? "mobile-open" : ""}`,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "sidebar-top-row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Brand, { onClick: () => setPage("home") }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: "sidebar-close-btn",
+                  onClick: () => setMobileNavOpen(false),
+                  "aria-label": "Close navigation menu",
+                  children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(X, { size: 18, "aria-hidden": "true" })
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "portal-label", children: "CUSTOMER PORTAL" }),
+            sidebarItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+              "button",
+              {
+                type: "button",
+                "aria-current": tab === item.key ? "page" : void 0,
+                className: `sidebar-btn ${tab === item.key ? "selected" : ""}`,
+                onClick: () => {
+                  setTab(item.key);
+                  setMobileNavOpen(false);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                },
+                children: [
+                  item.icon,
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: item.key }),
+                  item.badge && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "sidebar-badge", children: item.badge })
+                ]
+              },
+              item.key
+            )),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "sidebar-btn",
+                onClick: () => {
+                  setMobileNavOpen(false);
+                  setPage("home");
+                },
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArrowLeft, { size: 17, "aria-hidden": "true" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Public Homepage" })
+                ]
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "sidebar-btn logout",
+                onClick: () => {
+                  setMobileNavOpen(false);
+                  onLogout();
+                },
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(LogOut, { size: 17, "aria-hidden": "true" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Log out" })
+                ]
+              }
+            )
+          ]
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dash-main", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("header", { className: "dash-header", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+            "button",
+            {
+              type: "button",
+              className: "dash-menu-btn",
+              onClick: () => setMobileNavOpen(true),
+              "aria-label": "Open navigation menu",
+              "aria-expanded": mobileNavOpen,
+              "aria-controls": "customer-sidebar-nav",
+              children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Menu, { size: 20, "aria-hidden": "true" })
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dash-search", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Search, { size: 15, "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+              "input",
+              {
+                "aria-label": "Search your orders",
+                value: searchQuery,
+                onChange: (e) => setSearchQuery(e.target.value),
+                placeholder: "Search your orders..."
+              }
+            ),
+            searchQuery && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "wmk-search-clear-btn",
+                "aria-label": "Clear search",
+                onClick: () => setSearchQuery(""),
+                children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(X, { size: 14, "aria-hidden": "true" })
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dash-user", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "dash-bell-btn",
+                "aria-label": "Notifications",
+                onClick: () => setTab("Notifications"),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Bell, { size: 17, "aria-hidden": "true" }),
+                  unreadNotifCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "badge-dot", children: unreadNotifCount })
+                ]
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "dash-avatar",
+                "aria-label": "Open profile settings",
+                onClick: () => setTab("Profile"),
+                children: avatarInitials
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dash-user-info", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: profileName }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("small", { children: [
+                "Customer \xB7 ",
+                formatBranchShortName(profileBranch)
+              ] })
+            ] })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("nav", { className: "dash-mobile-tabs", "aria-label": "Customer portal tabs", children: sidebarItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+          "button",
+          {
+            type: "button",
+            "aria-current": tab === item.key ? "page" : void 0,
+            className: `dash-mobile-tab ${tab === item.key ? "active" : ""}`,
+            onClick: () => {
+              setTab(item.key);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            },
+            children: [
+              item.icon,
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: item.key }),
+              item.badge && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dash-mobile-tab-badge", children: item.badge })
+            ]
+          },
+          item.key
+        )) }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("main", { className: "dash-content", children: [
+          toast && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-toast", role: "status", "aria-live": "polite", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { style: { display: "inline-flex", alignItems: "center", gap: 8 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Check, { size: 15, "aria-hidden": "true" }),
+              toast
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "wmk-icon-btn",
+                "aria-label": "Dismiss notification",
+                onClick: () => setToast(""),
+                children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(X, { size: 15, "aria-hidden": "true" })
+              }
+            )
+          ] }),
+          tab === "Dashboard" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-breadcrumb", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: "Dashboard" }),
+              " > Welcome, ",
+              profileName.split(" ")[0],
+              "."
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("h1", { style: { marginTop: 4 }, children: [
+              "Welcome, ",
+              profileName.split(" ")[0],
+              "."
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { children: [
+              formatBranchShortName(profileBranch),
+              " branch \xB7 ",
+              todayFormatted
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-inv-kpi-grid", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("Track Shoes"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Package, { size: 18, "aria-hidden": "true" }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Current Orders" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("b", { children: [
+                    activeOrders.length,
+                    " orders"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("small", { children: activeOrders.length === 0 ? "No active orders yet" : `${activeOrders.length} in active care` })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("Book Appointment"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "wmk-inv-kpi-icon red", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Clock3, { size: 18, "aria-hidden": "true" }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Upcoming Appointments" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: nextAppointment ? nextAppointment.date : "None" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("small", { children: nextAppointment ? `${nextAppointment.time} \xB7 ${formatBranchShortName(nextAppointment.branch)}` : "No scheduled drop-offs" })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("Service History"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "wmk-inv-kpi-icon green", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Check, { size: 18, "aria-hidden": "true" }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Completed Services" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("b", { children: [
+                    completedOrders.length,
+                    " pairs"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("small", { children: completedOrders.length === 0 ? "No completed pairs yet" : "Quality checked" })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("Notifications"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Bell, { size: 18, "aria-hidden": "true" }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Recent Notifications" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("b", { children: [
+                    unreadNotifCount,
+                    " unread"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("small", { children: unreadNotifCount === 0 ? "All caught up" : "Needs attention" })
+                ] })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-action-banner", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { children: "Quick Actions" }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-action-banner-btns", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "primary", onClick: () => setTab("Book Appointment"), children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Calendar, { size: 15, "aria-hidden": "true" }),
+                  " Book Appointment"
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "outline", onClick: () => setTab("Track Shoes"), children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Package, { size: 15, "aria-hidden": "true" }),
+                  " Track Order"
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "outline", onClick: () => setTab("Reviews"), children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Star, { size: 15, "aria-hidden": "true" }),
+                  " Leave Review"
+                ] })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-dash-split", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-queue-card", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-queue-head", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { children: "Active & recent queue" }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "wmk-link-btn", onClick: () => setTab("Track Shoes"), children: "View all" })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("table", { className: "wmk-queue-table", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("tr", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Job order" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Customer" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Shoe" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Service" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Branch" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Priority" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Status" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { "aria-label": "Actions" })
+                  ] }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tbody", { children: filteredOrders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { colSpan: 8, className: "wmk-empty-state", children: normalizedSearch ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
+                      "No orders match \u201C",
+                      searchQuery.trim(),
+                      "\u201D."
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "No orders yet. Book a drop-off to start tracking your pairs." }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "primary wmk-btn-xs", onClick: () => setTab("Book Appointment"), children: "Book Appointment" })
+                  ] }) }) }) : filteredOrders.slice(0, 5).map((o, idx) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("tr", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: o.id }) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: o.customer }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: o.shoe.split("\xB7")[0].trim() }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: o.service }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: formatBranchShortName(o.branch) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: `wmk-priority-tag ${idx === 0 ? "high" : "normal"}`, children: idx === 0 ? "High" : "Normal" }) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(StatusBadge, { status: o.status }) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                      "button",
+                      {
+                        type: "button",
+                        className: "wmk-dots-btn",
+                        "aria-label": `Track ${o.id}`,
+                        title: "Track order",
+                        onClick: () => {
+                          setSelectedOrderId(o.id);
+                          setTab("Track Shoes");
+                        },
+                        children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Ellipsis, { size: 16, "aria-hidden": "true" })
+                      }
+                    ) })
+                  ] }, o.id)) })
+                ] }) })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-updates-card", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-updates-head", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { children: "Order updates" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "wmk-link-btn", onClick: () => setTab("Notifications"), children: "View all" })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "wmk-update-list", children: customerOrders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "wmk-empty-state", children: "No order updates yet. Book an appointment to start tracking." }) : customerOrders.slice(0, 3).map((o) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wmk-update-item",
+                    onClick: () => {
+                      setSelectedOrderId(o.id);
+                      setTab("Track Shoes");
+                    },
+                    children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "wmk-update-icon", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Sparkles, { size: 15, "aria-hidden": "true" }) }),
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-update-body", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: o.status }),
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
+                          o.id,
+                          " \xB7 ",
+                          o.date
+                        ] })
+                      ] }),
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChevronRight, { size: 15, className: "wmk-update-arrow", "aria-hidden": "true" })
+                    ]
+                  },
+                  o.id
+                )) })
+              ] })
+            ] })
+          ] }),
+          tab === "Book Appointment" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+            CustomerBookAppointmentWizard,
+            {
+              initialBranchId: preselectedFromMap ? preselectedBranchId : preferredBranchId,
+              preselectedFromMap,
+              existingOrders: orders,
+              servicesCatalog,
+              defaultEmail: userMeta.email || profileEmail,
+              accountEmail: userMeta.email || profileEmail,
+              accountName: profileName || userMeta.name,
+              onCancel: () => setTab("Dashboard"),
+              onCompleteBooking: (newOrder) => {
+                const enrichedOrder = {
+                  ...newOrder,
+                  customer: profileName || newOrder.customer,
+                  email: userMeta.email || profileEmail || newOrder.email
+                };
+                setOrders((prev) => [enrichedOrder, ...prev]);
+                setSelectedOrderId(enrichedOrder.id);
+                showToast(
+                  `Drop-off booked. Job Order ${enrichedOrder.id} created for ${enrichedOrder.date} at ${enrichedOrder.time}. Confirmation sent to ${enrichedOrder.email}.`
+                );
+                setTab("Track Shoes");
+              }
+            }
+          ),
+          tab === "Track Shoes" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h1", { children: "Track Shoes" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: "Live status updates and specialist documentation for your pairs." }),
+            trackedOrder ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dash-panel", style: { marginBottom: 18 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { style: { margin: "0 0 4px" }, children: trackedOrder.shoe }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { style: { fontSize: 13, margin: 0 }, children: [
+                      "Order: ",
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: trackedOrder.id }),
+                      " \xB7 Service: ",
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: trackedOrder.service }),
+                      " \xB7 Branch:",
+                      " ",
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: formatBranchShortName(trackedOrder.branch) }),
+                      " \xB7 Drop-off: ",
+                      trackedOrder.date,
+                      " (",
+                      trackedOrder.time,
+                      ")"
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(StatusBadge, { status: trackedOrder.status })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ServiceStatusTimeline, { currentStatus: trackedOrder.status }),
+                trackedOrder.assessmentNotes && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-inset-surface", style: { marginTop: 14 }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("b", { style: { fontSize: 12.5, display: "block", marginBottom: 4 }, children: [
+                    "Specialist Assessment Notes (",
+                    trackedOrder.specialist,
+                    "):"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { style: { fontSize: 12.5, margin: 0 }, children: trackedOrder.assessmentNotes })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dash-actions", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "primary", onClick: () => setTab("Reviews"), children: [
+                    "Leave a Review ",
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArrowRight, { size: 15, "aria-hidden": "true" })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "outline", onClick: () => setTab("Book Appointment"), children: "Book Another Pair" })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("table", { className: "data-table", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("tr", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Job Order" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Sneaker Pair" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Service" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Branch" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Date" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Total" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Status" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Action" })
+                ] }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tbody", { children: filteredOrders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { colSpan: 8, className: "wmk-empty-state", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
+                    "No orders match \u201C",
+                    searchQuery.trim(),
+                    "\u201D."
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+                ] }) }) }) : filteredOrders.map((o) => {
+                  const isCurrent = trackedOrder.id === o.id;
+                  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+                    "tr",
+                    {
+                      style: isCurrent ? { background: "var(--wmk-accent-soft, #fdf2f2)" } : void 0,
+                      children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: o.id }) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: o.shoe }),
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: o.service }),
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: formatBranchShortName(o.branch) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: o.date }),
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: o.price }) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(StatusBadge, { status: o.status }) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                          "button",
+                          {
+                            type: "button",
+                            className: "confirm-change",
+                            style: {
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: 4,
+                              ...isCurrent ? { fontWeight: 800, textDecoration: "underline" } : {}
+                            },
+                            onClick: () => {
+                              setSelectedOrderId(o.id);
+                              window.scrollTo({ top: 0, behavior: "smooth" });
+                            },
+                            children: isCurrent ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+                              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Check, { size: 13, "aria-hidden": "true" }),
+                              " Tracking"
+                            ] }) : "Track / View"
+                          }
+                        ) })
+                      ]
+                    },
+                    o.id
+                  );
+                }) })
+              ] }) }) })
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dash-panel wmk-empty-state", style: { padding: 28 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { style: { marginBottom: 14 }, children: "No job orders yet." }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "primary", onClick: () => setTab("Book Appointment"), children: [
+                "Book Your First Appointment ",
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArrowRight, { size: 15, "aria-hidden": "true" })
+              ] })
+            ] })
+          ] }),
+          tab === "Notifications" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h1", { children: "Notifications" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: "Updates on assessments, cleaning stages, and pickup readiness." }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dash-panel", style: { display: "flex", flexDirection: "column", gap: 12 }, children: customerNotifications.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-empty-state", style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "No notifications yet. Updates appear once you book an appointment." }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "primary wmk-btn-xs", onClick: () => setTab("Book Appointment"), children: "Book Appointment" })
+            ] }) : filteredNotifications.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-empty-state", style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
+                "No notifications match \u201C",
+                searchQuery.trim(),
+                "\u201D."
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+            ] }) : filteredNotifications.map((n) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: `wmk-notif-card ${n.unread ? "is-unread" : ""}`, style: { marginBottom: 0 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { flex: "1 1 240px", minWidth: 0 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { style: { fontSize: 13.5, display: "block", marginBottom: 4 }, children: n.title }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { style: { fontSize: 12.5, margin: "0 0 4px" }, children: n.body }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("small", { style: { fontSize: 11.5 }, children: n.time })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: "outline wmk-btn-xs",
+                  onClick: () => {
+                    setSelectedOrderId(n.id);
+                    setTab("Track Shoes");
+                  },
+                  children: "View Order"
+                }
+              )
+            ] }, n.id)) })
+          ] }),
+          tab === "Service History" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h1", { children: "Service History" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: "Archive of your past and active WashMyKicks job orders." }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("table", { className: "data-table", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("tr", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Job Order" }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Sneaker Pair" }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Service" }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Branch" }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Date" }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Total" }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Status" }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: "Action" })
+              ] }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tbody", { children: filteredOrders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { colSpan: 8, className: "wmk-empty-state", children: normalizedSearch ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
+                  "No orders match \u201C",
+                  searchQuery.trim(),
+                  "\u201D."
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+              ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "No service history yet. Book a drop-off to get started." }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "primary wmk-btn-xs", onClick: () => setTab("Book Appointment"), children: "Book Appointment" })
+              ] }) }) }) : filteredOrders.map((o) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("tr", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: o.id }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: o.shoe }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: o.service }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: formatBranchShortName(o.branch) }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: o.date }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: o.price }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(StatusBadge, { status: o.status }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                  "button",
+                  {
+                    type: "button",
+                    className: "confirm-change",
+                    onClick: () => {
+                      setSelectedOrderId(o.id);
+                      setTab("Track Shoes");
+                    },
+                    children: "Track / View"
+                  }
+                ) })
+              ] }, o.id)) })
+            ] }) }) })
+          ] }),
+          tab === "Reviews" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h1", { children: "Reviews" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: "Share how your pair turned out with our team." }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wizard-grid-2", style: { alignItems: "start" }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+                "form",
+                {
+                  className: "dash-panel",
+                  style: { marginTop: 0 },
+                  onSubmit: (e) => {
+                    e.preventDefault();
+                    if (!reviewQuote.trim()) return;
+                    void submitCustomerCrmInteraction({
+                      customerId: 1,
+                      interactionType: "REVIEW",
+                      customerMessage: reviewQuote,
+                      rating: reviewRating
+                    }).catch(() => null);
+                    const dateLabel = (/* @__PURE__ */ new Date()).toLocaleDateString("en-US", {
+                      month: "long",
+                      day: "numeric",
+                      year: "numeric"
+                    });
+                    setReviews((prev) => [
+                      {
+                        id: `r-${Date.now()}`,
+                        author: profileName,
+                        service: selectedReviewService || "Sneaker Care",
+                        branch: reviewBranch,
+                        rating: reviewRating,
+                        quote: reviewQuote,
+                        date: dateLabel
+                      },
+                      ...prev
+                    ]);
+                    setReviewQuote("");
+                    showToast("Review published. Thanks for the feedback.");
+                  },
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { children: "Leave a Review" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { style: { fontSize: 12, fontWeight: 700, margin: "14px 0 6px" }, children: "Star Rating" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-review-stars-row", role: "radiogroup", "aria-label": "Star rating", children: [
+                      [1, 2, 3, 4, 5].map((num) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                        "button",
+                        {
+                          type: "button",
+                          role: "radio",
+                          "aria-checked": reviewRating === num,
+                          "aria-label": `${num} out of 5 stars`,
+                          className: `wmk-star-btn ${reviewRating >= num ? "is-active" : ""}`,
+                          onClick: () => setReviewRating(num),
+                          children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Star, { size: 16, fill: reviewRating >= num ? "currentColor" : "none", "aria-hidden": "true" })
+                        },
+                        num
+                      )),
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { style: { fontSize: 12.5, fontWeight: 700, marginLeft: 4 }, children: [
+                        reviewRating,
+                        " / 5"
+                      ] })
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { style: { display: "block", fontSize: 12, fontWeight: 700, margin: "14px 0 6px" }, children: [
+                      "Service Received",
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                        "select",
+                        {
+                          className: "wmk-field-input",
+                          value: selectedReviewService,
+                          onChange: (e) => setReviewService(e.target.value),
+                          style: { marginTop: 6 },
+                          children: activeServices.map((s) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: s.title, children: s.title }, s.id))
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { style: { display: "block", fontSize: 12, fontWeight: 700, margin: "14px 0 6px" }, children: [
+                      "Branch",
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                        "select",
+                        {
+                          className: "wmk-field-input",
+                          value: reviewBranch,
+                          onChange: (e) => setReviewBranch(e.target.value),
+                          style: { marginTop: 6 },
+                          children: staffBranches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: b, children: formatBranchShortName(b) }, b))
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { style: { display: "block", fontSize: 12, fontWeight: 700, margin: "14px 0 6px" }, children: [
+                      "Your Feedback",
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                        "textarea",
+                        {
+                          required: true,
+                          rows: 3,
+                          className: "wmk-field-input",
+                          value: reviewQuote,
+                          onChange: (e) => setReviewQuote(e.target.value),
+                          placeholder: "How did your kicks turn out?",
+                          style: { marginTop: 6 }
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "submit", className: "primary", style: { marginTop: 12 }, children: [
+                      "Submit Review ",
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArrowRight, { size: 15, "aria-hidden": "true" })
+                    ] })
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dash-panel", style: { marginTop: 0 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { children: "Customer Stories" }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: 12, marginTop: 12 }, children: reviews.map((r) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wmk-inset-surface", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                    "div",
+                    {
+                      "aria-label": `${r.rating} out of 5 stars`,
+                      style: { display: "flex", gap: 2, color: "var(--wmk-accent, #c81e1e)" },
+                      children: Array.from({ length: r.rating }).map((_, idx) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Star, { size: 14, fill: "currentColor", "aria-hidden": "true" }, idx))
+                    }
+                  ),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { style: { fontWeight: 600, fontSize: 13.5, margin: "6px 0" }, children: [
+                    "\u201C",
+                    r.quote,
+                    "\u201D"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("small", { style: { fontSize: 12 }, children: [
+                    r.author,
+                    " \xB7 ",
+                    r.service,
+                    " \xB7 ",
+                    formatBranchShortName(r.branch)
+                  ] })
+                ] }, r.id)) })
+              ] })
+            ] })
+          ] }),
+          tab === "Profile" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h1", { children: "Profile" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: "Manage your personal information and preferred drop-off branch." }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+              "form",
+              {
+                className: "dash-panel",
+                style: { maxWidth: 620 },
+                onSubmit: (e) => {
+                  e.preventDefault();
+                  const targetEmail = userMeta.email || profileEmail;
+                  saveCustomerProfilePrefs(targetEmail, {
+                    name: profileName.trim(),
+                    phone: profilePhone.trim(),
+                    branch: profileBranch
+                  });
+                  onUpdateUserMeta?.({
+                    name: profileName.trim() || userMeta.name,
+                    branch: profileBranch
+                  });
+                  showToast(
+                    `Profile saved. Preferred pickup branch: ${formatBranchShortName(profileBranch)} (notifications go to ${targetEmail}).`
+                  );
+                },
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wizard-grid-2", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { style: { fontSize: 12, fontWeight: 700 }, children: [
+                      "Full Name",
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                        "input",
+                        {
+                          className: "wmk-field-input",
+                          value: profileName,
+                          onChange: (e) => setProfileName(e.target.value),
+                          style: { marginTop: 6 }
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { style: { fontSize: 12, fontWeight: 700 }, children: [
+                      "Login Email (Pickup Notifications)",
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                        "input",
+                        {
+                          className: "wmk-field-input",
+                          value: profileEmail,
+                          readOnly: Boolean(userMeta.email),
+                          onChange: (e) => setProfileEmail(e.target.value),
+                          style: {
+                            marginTop: 6,
+                            background: userMeta.email ? "var(--wmk-surface-muted, #f8f7f4)" : void 0
+                          }
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { style: { fontSize: 12, fontWeight: 700 }, children: [
+                      "Mobile Number",
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                        "input",
+                        {
+                          className: "wmk-field-input",
+                          value: profilePhone,
+                          onChange: (e) => setProfilePhone(e.target.value),
+                          style: { marginTop: 6 }
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { style: { fontSize: 12, fontWeight: 700 }, children: [
+                      "Preferred Branch",
+                      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+                        "select",
+                        {
+                          className: "wmk-field-input",
+                          value: profileBranch,
+                          onChange: (e) => setProfileBranch(e.target.value),
+                          style: { marginTop: 6 },
+                          children: staffBranches.map((b) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: b, children: formatBranchShortName(b) }, b))
+                        }
+                      )
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dash-actions", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "submit", className: "primary", children: "Save Profile Changes" }) })
+                ]
+              }
+            )
+          ] })
+        ] })
+      ] })
+    ] });
+  }
+
+  // src/pages/PublicPages.tsx
+  var import_react10 = __toESM(require_react(), 1);
+
+  // src/components/BranchLocatorMap.tsx
+  var import_react9 = __toESM(require_react(), 1);
+  var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
+  var BRANCH_LOCATIONS = [
+    {
+      id: 1,
+      name: "WashMyKicks - Pasig City",
+      shortName: "Pasig City (Flagship)",
+      address: "West Capitol Dr., Brgy. Kapitolyo, Pasig City",
+      city: "Pasig City, Metro Manila",
+      lat: 14.5714,
+      lng: 121.0615,
+      phone: "+63 917 801 1001",
+      openHour: 10,
+      closeHour: 20,
+      hoursLabel: "Mon - Sun \xB7 10:00 AM - 8:00 PM",
+      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Repair", "Shoe Protection"],
+      landmark: "Flagship Store \xB7 Minutes from Ortigas Center, Capitol Commons, and Shaw Blvd.",
+      turnaroundNote: "WashMyKicks Flagship Store: Full sneaker care, suede revival, and custom repainting."
+    },
+    {
+      id: 2,
+      name: "WashMyKicks - San Juan City",
+      shortName: "San Juan City",
+      address: "300 Col. Bonny Serrano Ave., San Juan City",
+      city: "San Juan City, Metro Manila",
+      lat: 14.6084,
+      lng: 121.0435,
+      phone: "+63 917 801 1002",
+      openHour: 10,
+      closeHour: 20,
+      hoursLabel: "Mon - Sun \xB7 10:00 AM - 8:00 PM",
+      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Repair", "Shoe Protection"],
+      landmark: "Along Col. Bonny Serrano Ave. near Katipunan / Santolan corridor.",
+      turnaroundNote: "Express 24-hour Shoe Protection and full Restoration lab available on-site."
+    },
+    {
+      id: 3,
+      name: "WashMyKicks - Quezon City",
+      shortName: "Quezon City",
+      address: "Tomas Morato Ave. cor. Scout Lozano, Quezon City",
+      city: "Quezon City, Metro Manila",
+      lat: 14.6328,
+      lng: 121.0349,
+      phone: "+63 917 801 1003",
+      openHour: 10,
+      closeHour: 20,
+      hoursLabel: "Mon - Sun \xB7 10:00 AM - 8:00 PM",
+      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Repair", "Shoe Protection"],
+      landmark: "Tomas Morato commercial strip, accessible from Timog & Quezon Ave.",
+      turnaroundNote: "High-capacity deep cleaning and UV midsole de-yellowing chamber."
+    },
+    {
+      id: 4,
+      name: "WashMyKicks - Pateros",
+      shortName: "Pateros",
+      address: "402 G. De Borja St., Brgy. Aguho, Pateros",
+      city: "Pateros, Metro Manila",
+      lat: 14.5446,
+      lng: 121.0667,
+      phone: "+63 917 801 1004",
+      openHour: 10,
+      closeHour: 20,
+      hoursLabel: "Mon - Sun \xB7 10:00 AM - 8:00 PM",
+      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Repair", "Shoe Protection"],
+      landmark: "402 G. De Borja St., Brgy. Aguho, convenient to BGC, Taguig & Makati.",
+      turnaroundNote: "Dedicated drop-off counter with photo-documented 5-point quality check."
+    },
+    {
+      id: 5,
+      name: "WashMyKicks - Montalban, Rizal",
+      shortName: "Montalban, Rizal",
+      address: "E. Rodriguez Hwy, Brgy. San Jose, Montalban, Rizal",
+      city: "Rodriguez (Montalban), Rizal",
+      lat: 14.7305,
+      lng: 121.1424,
+      phone: "+63 917 801 1005",
+      openHour: 10,
+      closeHour: 20,
+      hoursLabel: "Mon - Sun \xB7 10:00 AM - 8:00 PM",
+      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Protection"],
+      landmark: "Main E. Rodriguez Highway commercial center, Montalban.",
+      turnaroundNote: "Serving northern Rizal, San Mateo, and nearby Quezon City communities."
+    },
+    {
+      id: 6,
+      name: "WashMyKicks - Morong, Rizal",
+      shortName: "Morong, Rizal",
+      address: "2nd Floor A5R Commercial Space Rental, Manila East Road, Morong, Rizal",
+      city: "Morong, Rizal",
+      lat: 14.5142,
+      lng: 121.2386,
+      phone: "+63 917 801 1006",
+      openHour: 10,
+      closeHour: 20,
+      hoursLabel: "Mon - Sun \xB7 10:00 AM - 8:00 PM",
+      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Repair", "Shoe Protection"],
+      landmark: "2nd Floor A5R Commercial Space Rental along Manila East Road.",
+      turnaroundNote: "Easy highway parking and drop-off for East Rizal sneakerheads."
+    },
+    {
+      id: 7,
+      name: "WashMyKicks - Bacoor, Cavite",
+      shortName: "Bacoor, Cavite",
+      address: "Cerritos Trails Molino 3, Bacoor, Cavite",
+      city: "Bacoor, Cavite",
+      lat: 14.3986,
+      lng: 120.9778,
+      phone: "+63 917 801 1007",
+      openHour: 10,
+      closeHour: 20,
+      hoursLabel: "Mon - Sun \xB7 10:00 AM - 8:00 PM",
+      services: ["Basic Cleaning", "Deep Cleaning", "Restoration", "Shoe Repair", "Shoe Protection"],
+      landmark: "Cerritos Trails, Molino 3, accessible via Molino Blvd & Daang Hari.",
+      turnaroundNote: "South hub serving Bacoor, Imus, Las Pi\xF1as, and Alabang."
+    }
+  ];
+  var leafletPromise = null;
+  function loadLeaflet() {
+    if (typeof window !== "undefined" && window.L) {
+      return Promise.resolve(window.L);
+    }
+    if (leafletPromise) return leafletPromise;
+    leafletPromise = new Promise((resolve, reject) => {
+      if (!document.getElementById("wmk-leaflet-css")) {
+        const link = document.createElement("link");
+        link.id = "wmk-leaflet-css";
+        link.rel = "stylesheet";
+        link.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
+        document.head.appendChild(link);
+      }
+      const script = document.createElement("script");
+      script.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+      script.async = true;
+      script.onload = () => resolve(window.L);
+      script.onerror = () => {
+        const backup = document.createElement("script");
+        backup.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+        backup.async = true;
+        backup.onload = () => resolve(window.L);
+        backup.onerror = reject;
+        document.body.appendChild(backup);
+      };
+      document.body.appendChild(script);
+    });
+    return leafletPromise;
+  }
+  function calculateDistanceKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return Math.round(R * c * 10) / 10;
+  }
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function getBranchOpenStatus(openHour, closeHour) {
+    try {
+      const nowManila = new Date((/* @__PURE__ */ new Date()).toLocaleString("en-US", { timeZone: "Asia/Manila" }));
+      const hour = nowManila.getHours();
+      const isOpen = hour >= openHour && hour < closeHour;
+      return {
+        isOpen,
+        statusText: isOpen ? "Open \xB7 Closes 8:00 PM" : "Closed \xB7 Opens 10:00 AM"
+      };
+    } catch {
+      const hour = (/* @__PURE__ */ new Date()).getHours();
+      const isOpen = hour >= openHour && hour < closeHour;
+      return {
+        isOpen,
+        statusText: isOpen ? "Open \xB7 Closes 8:00 PM" : "Closed \xB7 Opens 10:00 AM"
+      };
+    }
+  }
+  function BranchLocatorMap({
+    onBookBranch
+  }) {
+    const mapContainerRef = (0, import_react9.useRef)(null);
+    const mapInstanceRef = (0, import_react9.useRef)(null);
+    const tileLayersRef = (0, import_react9.useRef)([]);
+    const markersLayerRef = (0, import_react9.useRef)(null);
+    const userLayerRef = (0, import_react9.useRef)(null);
+    const [mapMode, setMapMode] = (0, import_react9.useState)("satellite");
+    const [selectedBranchId, setSelectedBranchId] = (0, import_react9.useState)(1);
+    const [showPinCard, setShowPinCard] = (0, import_react9.useState)(true);
+    const [detailsModalBranch, setDetailsModalBranch] = (0, import_react9.useState)(null);
+    const [searchQuery, setSearchQuery] = (0, import_react9.useState)("");
+    const [isSearchingGeo, setIsSearchingGeo] = (0, import_react9.useState)(false);
+    const [userCoords, setUserCoords] = (0, import_react9.useState)(null);
+    const [geoStatusMsg, setGeoStatusMsg] = (0, import_react9.useState)("");
+    const [isLocating, setIsLocating] = (0, import_react9.useState)(false);
+    const [mapReady, setMapReady] = (0, import_react9.useState)(false);
+    const [currentZoom, setCurrentZoom] = (0, import_react9.useState)(11);
+    const branchesWithMeta = (0, import_react9.useMemo)(() => {
+      return BRANCH_LOCATIONS.map((b) => {
+        const dist = userCoords ? calculateDistanceKm(userCoords.lat, userCoords.lng, b.lat, b.lng) : null;
+        const status = getBranchOpenStatus(b.openHour, b.closeHour);
+        return { ...b, distanceKm: dist, ...status };
+      }).sort((a, b) => a.id - b.id);
+    }, [userCoords]);
+    const nearestBranch = (0, import_react9.useMemo)(() => {
+      if (!userCoords || branchesWithMeta.length === 0) return null;
+      return [...branchesWithMeta].sort((a, b) => (a.distanceKm ?? 9999) - (b.distanceKm ?? 9999))[0] || null;
+    }, [userCoords, branchesWithMeta]);
+    const filteredBranches = (0, import_react9.useMemo)(() => {
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return branchesWithMeta;
+      const matches = branchesWithMeta.filter(
+        (b) => b.name.toLowerCase().includes(q) || b.address.toLowerCase().includes(q) || b.city.toLowerCase().includes(q) || b.landmark.toLowerCase().includes(q)
+      );
+      return matches.length > 0 ? matches : branchesWithMeta;
+    }, [branchesWithMeta, searchQuery]);
+    const selectedBranch = (0, import_react9.useMemo)(
+      () => branchesWithMeta.find((b) => b.id === selectedBranchId) || branchesWithMeta[0],
+      [branchesWithMeta, selectedBranchId]
+    );
+    const detailsModalStatus = (0, import_react9.useMemo)(
+      () => detailsModalBranch ? getBranchOpenStatus(detailsModalBranch.openHour, detailsModalBranch.closeHour) : null,
+      [detailsModalBranch]
+    );
+    (0, import_react9.useEffect)(() => {
+      if (!detailsModalBranch) return;
+      const onKeyDown = (e) => {
+        if (e.key === "Escape") setDetailsModalBranch(null);
+      };
+      window.addEventListener("keydown", onKeyDown);
+      return () => window.removeEventListener("keydown", onKeyDown);
+    }, [detailsModalBranch]);
+    (0, import_react9.useEffect)(() => {
+      let cancelled = false;
+      loadLeaflet().then((L) => {
+        if (cancelled || !mapContainerRef.current || mapInstanceRef.current) return;
+        const map = L.map(mapContainerRef.current, {
+          center: [14.565, 121.105],
+          zoom: 11,
+          zoomControl: false,
+          attributionControl: true
+        });
+        markersLayerRef.current = L.layerGroup().addTo(map);
+        userLayerRef.current = L.layerGroup().addTo(map);
+        map.on("zoomend", () => {
+          setCurrentZoom(map.getZoom());
+        });
+        mapInstanceRef.current = map;
+        setMapReady(true);
+        setTimeout(() => {
+          map.invalidateSize();
+        }, 180);
+      }).catch(() => {
+        setGeoStatusMsg("Map library could not be reached. Check internet connection.");
+      });
+      return () => {
+        cancelled = true;
+        if (mapInstanceRef.current) {
+          mapInstanceRef.current.remove();
+          mapInstanceRef.current = null;
+        }
+      };
+    }, []);
+    (0, import_react9.useEffect)(() => {
+      if (typeof navigator !== "undefined" && navigator.permissions && navigator.geolocation) {
+        navigator.permissions.query({ name: "geolocation" }).then((res) => {
+          if (res.state === "granted") {
+            navigator.geolocation.getCurrentPosition(
+              (pos) => {
+                setUserCoords({
+                  lat: pos.coords.latitude,
+                  lng: pos.coords.longitude,
+                  label: "Your Current Location"
+                });
+              },
+              () => {
+              }
+            );
+          }
+        }).catch(() => {
+        });
+      }
+    }, []);
+    (0, import_react9.useEffect)(() => {
+      if (!mapReady || !mapInstanceRef.current || !window.L) return;
+      const L = window.L;
+      const map = mapInstanceRef.current;
+      tileLayersRef.current.forEach((layer) => map.removeLayer(layer));
+      tileLayersRef.current = [];
+      if (mapMode === "satellite") {
+        const sat = L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          {
+            maxZoom: 19,
+            attribution: "Tiles &copy; Esri - Source: Esri, Maxar, Earthstar Geographics"
+          }
+        ).addTo(map);
+        tileLayersRef.current.push(sat);
+      } else if (mapMode === "hybrid") {
+        const sat = L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          {
+            maxZoom: 19,
+            attribution: "Tiles &copy; Esri - Satellite Hybrid"
+          }
+        ).addTo(map);
+        const roads = L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
+          { maxZoom: 19, opacity: 0.88 }
+        ).addTo(map);
+        const labels = L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+          { maxZoom: 19, opacity: 0.95 }
+        ).addTo(map);
+        tileLayersRef.current.push(sat, roads, labels);
+      } else {
+        const standard = L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+          {
+            maxZoom: 19,
+            attribution: "Tiles &copy; Esri - Standard Street View"
+          }
+        ).addTo(map);
+        tileLayersRef.current.push(standard);
+      }
+    }, [mapMode, mapReady]);
+    (0, import_react9.useEffect)(() => {
+      if (!mapReady || !mapInstanceRef.current || !markersLayerRef.current || !window.L) return;
+      const L = window.L;
+      const map = mapInstanceRef.current;
+      const group = markersLayerRef.current;
+      group.clearLayers();
+      const shouldCluster = currentZoom <= 9;
+      const buckets = [];
+      if (shouldCluster) {
+        const thresholdPx = 42;
+        branchesWithMeta.forEach((branch) => {
+          const pt = map.latLngToContainerPoint([branch.lat, branch.lng]);
+          let added = false;
+          for (const bucket of buckets) {
+            const centerLat = bucket.latSum / bucket.items.length;
+            const centerLng = bucket.lngSum / bucket.items.length;
+            const bucketPt = map.latLngToContainerPoint([centerLat, centerLng]);
+            const distPx = Math.hypot(pt.x - bucketPt.x, pt.y - bucketPt.y);
+            if (distPx < thresholdPx) {
+              bucket.items.push(branch);
+              bucket.latSum += branch.lat;
+              bucket.lngSum += branch.lng;
+              added = true;
+              break;
+            }
+          }
+          if (!added) {
+            buckets.push({ latSum: branch.lat, lngSum: branch.lng, items: [branch] });
+          }
+        });
+      } else {
+        branchesWithMeta.forEach((b) => buckets.push({ latSum: b.lat, lngSum: b.lng, items: [b] }));
+      }
+      buckets.forEach((bucket) => {
+        if (bucket.items.length > 1) {
+          const centerLat = bucket.latSum / bucket.items.length;
+          const centerLng = bucket.lngSum / bucket.items.length;
+          const clusterIcon = L.divIcon({
+            className: "wmk-custom-div-icon",
+            html: `<div class="wmk-cluster-pin" title="${bucket.items.length} WashMyKicks branches">
+                   <span>${bucket.items.length}</span>
+                 </div>`,
+            iconSize: [44, 44],
+            iconAnchor: [22, 22]
+          });
+          const clusterMarker = L.marker([centerLat, centerLng], { icon: clusterIcon });
+          clusterMarker.on("click", () => {
+            const bounds = L.latLngBounds(bucket.items.map((i) => [i.lat, i.lng]));
+            map.flyToBounds(bounds.pad(0.35), { duration: 0.75, maxZoom: 13 });
+          });
+          group.addLayer(clusterMarker);
+        } else {
+          const branch = bucket.items[0];
+          const isSelected = branch.id === selectedBranchId;
+          const isNearest = nearestBranch?.id === branch.id;
+          const pinIcon = L.divIcon({
+            className: "wmk-custom-div-icon",
+            html: `
+            <div class="wmk-map-pin-wrap ${isSelected ? "is-selected" : ""}">
+              ${isSelected ? '<span class="wmk-pin-pulse"></span>' : ""}
+              <div class="wmk-map-pin">
+                <span class="wmk-map-pin-dot">0${branch.id}</span>
+              </div>
+              <div class="wmk-map-pin-label ${mapMode === "standard" ? "light-mode" : ""}">
+                ${isNearest ? '<em class="wmk-nearest-dot" style="display:inline-flex;align-items:center;vertical-align:middle"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></em>' : ""}${escapeHtml(branch.shortName)}
+              </div>
+            </div>
+          `,
+            iconSize: [140, 56],
+            iconAnchor: [70, 28]
+          });
+          const marker = L.marker([branch.lat, branch.lng], { icon: pinIcon });
+          marker.on("click", () => {
+            setSelectedBranchId(branch.id);
+            setShowPinCard(true);
+            map.flyTo([branch.lat, branch.lng], Math.max(map.getZoom(), 14), { duration: 0.75 });
+          });
+          group.addLayer(marker);
+        }
+      });
+    }, [branchesWithMeta, selectedBranchId, nearestBranch, currentZoom, mapMode, mapReady]);
+    (0, import_react9.useEffect)(() => {
+      if (!mapReady || !mapInstanceRef.current || !userLayerRef.current || !window.L) return;
+      const L = window.L;
+      const layer = userLayerRef.current;
+      layer.clearLayers();
+      if (!userCoords) return;
+      const userIcon = L.divIcon({
+        className: "wmk-custom-div-icon",
+        html: `
+        <div class="wmk-user-loc-wrap" title="${escapeHtml(userCoords.label)}">
+          <span class="wmk-user-loc-ring"></span>
+          <span class="wmk-user-loc-dot"></span>
+        </div>
+      `,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+      const m = L.marker([userCoords.lat, userCoords.lng], { icon: userIcon });
+      layer.addLayer(m);
+      if (nearestBranch) {
+        const line = L.polyline(
+          [
+            [userCoords.lat, userCoords.lng],
+            [nearestBranch.lat, nearestBranch.lng]
+          ],
+          {
+            color: "#c81e1e",
+            weight: 2.5,
+            dashArray: "6, 8",
+            opacity: 0.9
+          }
+        );
+        layer.addLayer(line);
+      }
+    }, [userCoords, nearestBranch, mapReady]);
+    const focusBranch = (branch, zoomLevel = 15) => {
+      setSelectedBranchId(branch.id);
+      setShowPinCard(true);
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.flyTo([branch.lat, branch.lng], zoomLevel, { duration: 0.8 });
+      }
+    };
+    const handleDetectLocation = () => {
+      if (!navigator.geolocation) {
+        setGeoStatusMsg("Geolocation is not supported by this browser.");
+        return;
+      }
+      setIsLocating(true);
+      setGeoStatusMsg("Detecting your real-time GPS location...");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          setUserCoords({ lat, lng, label: "Your Current Location" });
+          setIsLocating(false);
+          setGeoStatusMsg("");
+          let best = BRANCH_LOCATIONS[0];
+          let bestDist = Infinity;
+          BRANCH_LOCATIONS.forEach((b) => {
+            const d = calculateDistanceKm(lat, lng, b.lat, b.lng);
+            if (d < bestDist) {
+              bestDist = d;
+              best = b;
+            }
+          });
+          setSelectedBranchId(best.id);
+          setShowPinCard(true);
+          if (mapInstanceRef.current && window.L) {
+            const bounds = window.L.latLngBounds([
+              [lat, lng],
+              [best.lat, best.lng]
+            ]);
+            mapInstanceRef.current.flyToBounds(bounds.pad(0.35), { duration: 0.9, maxZoom: 14 });
+          }
+        },
+        () => {
+          setIsLocating(false);
+          setGeoStatusMsg("Location permission declined. Type your city or street in the search box to calculate distance.");
+        },
+        { enableHighAccuracy: true, timeout: 9e3 }
+      );
+    };
+    const handleLocationSearch = async (e) => {
+      e.preventDefault();
+      const q = searchQuery.trim();
+      if (!q) return;
+      const directBranch = BRANCH_LOCATIONS.find(
+        (b) => b.name.toLowerCase().includes(q.toLowerCase()) || b.shortName.toLowerCase().includes(q.toLowerCase())
+      );
+      if (directBranch) {
+        focusBranch(directBranch, 15);
+        return;
+      }
+      try {
+        setIsSearchingGeo(true);
+        setGeoStatusMsg("");
+        const resp = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ph&q=${encodeURIComponent(q)}`
+        );
+        const data = await resp.json();
+        setIsSearchingGeo(false);
+        if (Array.isArray(data) && data.length > 0) {
+          const lat = parseFloat(data[0].lat);
+          const lng = parseFloat(data[0].lon);
+          setUserCoords({ lat, lng, label: `Searched: ${q}` });
+          let best = BRANCH_LOCATIONS[0];
+          let bestDist = Infinity;
+          BRANCH_LOCATIONS.forEach((b) => {
+            const d = calculateDistanceKm(lat, lng, b.lat, b.lng);
+            if (d < bestDist) {
+              bestDist = d;
+              best = b;
+            }
+          });
+          setSelectedBranchId(best.id);
+          setShowPinCard(true);
+          if (mapInstanceRef.current && window.L) {
+            const bounds = window.L.latLngBounds([
+              [lat, lng],
+              [best.lat, best.lng]
+            ]);
+            mapInstanceRef.current.flyToBounds(bounds.pad(0.35), { duration: 0.9, maxZoom: 14 });
+          }
+        } else {
+          setGeoStatusMsg(`No map location found for "${q}". Try a city or landmark in Metro Manila, Rizal, or Cavite.`);
+        }
+      } catch {
+        setIsSearchingGeo(false);
+        setGeoStatusMsg("Could not geocode search query right now.");
+      }
+    };
+    const handleResetOverview = () => {
+      if (mapInstanceRef.current && window.L) {
+        const bounds = window.L.latLngBounds(BRANCH_LOCATIONS.map((b) => [b.lat, b.lng]));
+        mapInstanceRef.current.flyToBounds(bounds, {
+          paddingTopLeft: [40, 62],
+          paddingBottomRight: [40, 40],
+          maxZoom: 11,
+          duration: 0.8
+        });
+      }
+    };
+    const getDirectionsUrl = (branch) => {
+      const dest = `${branch.lat},${branch.lng}`;
+      if (userCoords) {
+        return `https://www.google.com/maps/dir/?api=1&origin=${userCoords.lat},${userCoords.lng}&destination=${dest}&travelmode=driving`;
+      }
+      return `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving`;
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-locator-wrapper", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-locator-shell", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-locator-search-pane", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("form", { className: "wmk-locator-search-form", onSubmit: handleLocationSearch, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Search, { size: 16, className: "wmk-search-icon", "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              "input",
+              {
+                type: "text",
+                value: searchQuery,
+                onChange: (e) => setSearchQuery(e.target.value),
+                placeholder: "Search city or branch...",
+                "aria-label": "Search branch or location"
+              }
+            ),
+            searchQuery && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "wmk-search-clear",
+                onClick: () => setSearchQuery(""),
+                "aria-label": "Clear search",
+                children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(X, { size: 14, "aria-hidden": "true" })
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "submit", className: "wmk-search-go", disabled: isSearchingGeo, children: isSearchingGeo ? "..." : "Find" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-locator-quickbar", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "wmk-my-location-pill",
+                onClick: handleDetectLocation,
+                disabled: isLocating,
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(LocateFixed, { size: 14, "aria-hidden": "true" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: isLocating ? "Locating..." : userCoords ? "Update My Location" : "Use My Location" })
+                ]
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "wmk-reset-view-pill", onClick: handleResetOverview, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Compass, { size: 14, "aria-hidden": "true" }),
+              " All 7 Branches"
+            ] })
+          ] }),
+          geoStatusMsg && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "wmk-geo-alert", children: geoStatusMsg }),
+          nearestBranch && userCoords && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+            "div",
+            {
+              className: "wmk-nearest-banner",
+              role: "button",
+              tabIndex: 0,
+              onClick: () => focusBranch(nearestBranch, 15),
+              onKeyDown: (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  focusBranch(nearestBranch, 15);
+                }
+              },
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-nearest-top", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "wmk-nearest-tag", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Sparkles, { size: 11, "aria-hidden": "true" }),
+                    " ",
+                    userCoords.label.toUpperCase()
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "wmk-nearest-dist", children: [
+                    nearestBranch.distanceKm,
+                    " km"
+                  ] })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-nearest-name", children: [
+                  "Nearest Branch: ",
+                  nearestBranch.name
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "wmk-nearest-addr", children: nearestBranch.address })
+              ]
+            }
+          )
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-locator-map-pane", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-map-mode-bar", role: "group", "aria-label": "Map view mode", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Layers, { size: 14, className: "wmk-mode-icon", "aria-hidden": "true" }),
+            [
+              ["satellite", "Satellite"],
+              ["hybrid", "Hybrid"],
+              ["standard", "Standard"]
+            ].map(([mode, label]) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              "button",
+              {
+                type: "button",
+                className: mapMode === mode ? "active" : "",
+                "aria-pressed": mapMode === mode,
+                onClick: () => setMapMode(mode),
+                children: label
+              },
+              mode
+            ))
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-map-controls", "aria-label": "Map navigation controls", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              "button",
+              {
+                type: "button",
+                title: "Show My Location",
+                "aria-label": "Show My Location",
+                onClick: handleDetectLocation,
+                className: userCoords ? "active-loc" : "",
+                children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Crosshair, { size: 17, "aria-hidden": "true" })
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              "button",
+              {
+                type: "button",
+                title: "Zoom In",
+                "aria-label": "Zoom In",
+                onClick: () => mapInstanceRef.current?.zoomIn(),
+                children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Plus, { size: 17, "aria-hidden": "true" })
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              "button",
+              {
+                type: "button",
+                title: "Zoom Out",
+                "aria-label": "Zoom Out",
+                onClick: () => mapInstanceRef.current?.zoomOut(),
+                children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Minus, { size: 17, "aria-hidden": "true" })
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              "button",
+              {
+                type: "button",
+                title: "Focus on Selected Branch",
+                "aria-label": "Focus on Selected Branch",
+                onClick: () => focusBranch(selectedBranch, 16),
+                children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(MapPin, { size: 16, "aria-hidden": "true" })
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              "button",
+              {
+                type: "button",
+                title: "View All Branches",
+                "aria-label": "View All Branches",
+                onClick: handleResetOverview,
+                children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Compass, { size: 16, "aria-hidden": "true" })
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { ref: mapContainerRef, className: "wmk-leaflet-canvas" }),
+          showPinCard && selectedBranch && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("aside", { className: "wmk-pin-card", "aria-live": "polite", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "wmk-pin-card-close",
+                onClick: () => setShowPinCard(false),
+                "aria-label": "Close branch card",
+                children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(X, { size: 15 })
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-pin-card-badges", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "wmk-dist-pill", style: { background: "#141414", color: "#fff" }, children: [
+                "0",
+                selectedBranch.id
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                "span",
+                {
+                  className: `wmk-open-pill ${selectedBranch.isOpen ? "open" : "closed"}`,
+                  style: { display: "inline-flex", alignItems: "center", gap: 6 },
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "wmk-dot", "aria-hidden": "true" }),
+                    " ",
+                    selectedBranch.statusText
+                  ]
+                }
+              ),
+              selectedBranch.distanceKm !== null && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "wmk-dist-pill", children: [
+                selectedBranch.distanceKm,
+                " km away"
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: selectedBranch.name }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "wmk-pin-addr", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(MapPin, { size: 13 }),
+              " ",
+              selectedBranch.address
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-pin-meta-grid", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Phone, { size: 12 }),
+                " ",
+                selectedBranch.phone
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Clock3, { size: 12 }),
+                " ",
+                selectedBranch.hoursLabel
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-pin-services", children: [
+              selectedBranch.services.slice(0, 3).map((svc) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "wmk-svc-chip", children: svc }, svc)),
+              selectedBranch.services.length > 3 && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "wmk-svc-chip", children: [
+                "+",
+                selectedBranch.services.length - 3,
+                " more"
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-pin-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                "a",
+                {
+                  href: getDirectionsUrl(selectedBranch),
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  className: "outline wmk-btn-sm",
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Navigation, { size: 13 }),
+                    " Directions"
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  className: "primary wmk-btn-sm",
+                  onClick: () => onBookBranch(selectedBranch.name, selectedBranch.id),
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Calendar, { size: 13 }),
+                    " Book Appointment"
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  className: "outline wmk-btn-sm",
+                  onClick: () => setDetailsModalBranch(selectedBranch),
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Info, { size: 13 }),
+                    " Details"
+                  ]
+                }
+              )
+            ] })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-locator-list-pane", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-list-count", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
+              filteredBranches.length,
+              " ACTIVE LOCATIONS"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
+              mapMode.toUpperCase(),
+              " VIEW"
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "wmk-branch-scroll", children: filteredBranches.map((branch) => {
+            const isSelected = branch.id === selectedBranchId;
+            const isNearest = nearestBranch?.id === branch.id;
+            return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+              "article",
+              {
+                className: `wmk-locator-item ${isSelected ? "selected" : ""}`,
+                role: "button",
+                tabIndex: 0,
+                onClick: () => focusBranch(branch, 15),
+                onKeyDown: (e) => {
+                  if (e.target !== e.currentTarget) return;
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    focusBranch(branch, 15);
+                  }
+                },
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-item-top", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "wmk-item-idx", children: [
+                      "0",
+                      branch.id
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-item-badges", children: [
+                      isNearest && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "wmk-nearest-chip", children: "NEAREST" }),
+                      branch.distanceKm !== null && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "wmk-km-chip", children: [
+                        branch.distanceKm,
+                        " km"
+                      ] })
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h4", { children: branch.name }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: branch.address }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "wmk-item-status-row", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                    "span",
+                    {
+                      className: branch.isOpen ? "open-txt" : "closed-txt",
+                      style: { display: "inline-flex", alignItems: "center", gap: 6 },
+                      children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "wmk-dot", "aria-hidden": "true" }),
+                        " ",
+                        branch.statusText
+                      ]
+                    }
+                  ) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-item-btns", onClick: (e) => e.stopPropagation(), children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                      "button",
+                      {
+                        type: "button",
+                        className: "primary wmk-mini-cta",
+                        onClick: () => onBookBranch(branch.name, branch.id),
+                        children: [
+                          "Book Appointment ",
+                          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArrowRight, { size: 12, "aria-hidden": "true" })
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                      "a",
+                      {
+                        href: getDirectionsUrl(branch),
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                        className: "wmk-mini-link",
+                        children: [
+                          "Directions ",
+                          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ExternalLink, { size: 11, "aria-hidden": "true" })
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                      "button",
+                      {
+                        type: "button",
+                        className: "wmk-mini-link",
+                        onClick: () => setDetailsModalBranch(branch),
+                        children: "Details"
+                      }
+                    )
+                  ] })
+                ]
+              },
+              branch.id
+            );
+          }) })
+        ] })
+      ] }),
+      detailsModalBranch && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "wmk-modal-backdrop", onClick: () => setDetailsModalBranch(null), children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+        "div",
+        {
+          className: "wmk-modal-card",
+          role: "dialog",
+          "aria-modal": "true",
+          "aria-labelledby": "wmk-branch-modal-title",
+          onClick: (e) => e.stopPropagation(),
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                "h2",
+                {
+                  id: "wmk-branch-modal-title",
+                  style: { fontSize: 24, margin: "0 0 4px", letterSpacing: "-0.8px" },
+                  children: detailsModalBranch.name
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => setDetailsModalBranch(null),
+                  "aria-label": "Close modal",
+                  className: "wmk-icon-btn",
+                  children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(X, { size: 20, "aria-hidden": "true" })
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { style: { margin: "10px 0 18px", display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "wmk-dist-pill", style: { background: "#141414", color: "#fff" }, children: [
+                "0",
+                detailsModalBranch.id
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                "span",
+                {
+                  className: `wmk-open-pill ${detailsModalStatus?.isOpen ? "open" : "closed"}`,
+                  style: { display: "inline-flex", alignItems: "center", gap: 6 },
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "wmk-dot", "aria-hidden": "true" }),
+                    " ",
+                    detailsModalStatus?.statusText
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "wmk-dist-pill", children: detailsModalBranch.city })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-modal-info-box", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: "Full Street Address" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: detailsModalBranch.address })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: "Landmark & Access" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: detailsModalBranch.landmark })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wmk-modal-grid-2", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: "Contact Number" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", { href: `tel:${detailsModalBranch.phone.replace(/\s+/g, "")}`, style: { color: "#c81e1e", fontWeight: 700 }, children: detailsModalBranch.phone }) })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: "Business Hours" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: detailsModalBranch.hoursLabel })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: "Specialist Capabilities" }),
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: detailsModalBranch.turnaroundNote })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { style: { margin: "16px 0" }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { style: { fontSize: 11, textTransform: "uppercase", letterSpacing: 0.6, color: "#6b7280", display: "block", marginBottom: 8 }, children: "Available Services at this Branch" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "wmk-pin-services", children: detailsModalBranch.services.map((s) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "wmk-svc-chip", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CircleCheck, { size: 12, color: "#059669" }),
+                " ",
+                s
+              ] }, s)) })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { style: { display: "flex", gap: 10, marginTop: 22, flexWrap: "wrap" }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  className: "primary",
+                  style: { flex: 1, justifyContent: "center" },
+                  onClick: () => {
+                    const chosen = detailsModalBranch;
+                    setDetailsModalBranch(null);
+                    onBookBranch(chosen.name, chosen.id);
+                  },
+                  children: [
+                    "Book Appointment at ",
+                    detailsModalBranch.shortName,
+                    " ",
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArrowRight, { size: 15 })
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                "a",
+                {
+                  href: getDirectionsUrl(detailsModalBranch),
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  className: "outline",
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Navigation, { size: 14 }),
+                    " Get Directions"
+                  ]
+                }
+              )
+            ] })
+          ]
+        }
+      ) })
+    ] });
+  }
+
+  // src/pages/PublicPages.tsx
+  var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
+  function Home({
+    setPage,
+    onBookBranch,
+    servicesCatalog = services
+  }) {
+    const activeServices = servicesCatalog.filter((s) => !s.archived);
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "hero", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "hero-copy", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("h1", { children: [
+            "WE BRING YOUR",
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("br", {}),
+            "KICKS ",
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("em", { children: "BACK." })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "Sneaker techs clean, reglue, and restore pairs by hand across 7 branches in Metro Manila, Rizal, and Cavite. Book a drop-off and pay at the counter after inspection." }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "actions", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "primary", onClick: () => setPage("book"), children: [
+              "Book a drop-off ",
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ArrowRight, { size: 16, "aria-hidden": "true" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "text-button", onClick: () => setPage("track"), children: "Track my shoes" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "social-proof", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "avatars", "aria-hidden": "true", children: "A M J" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: "4.9/5" }),
+              " from 2,800+ Metro Manila pairs cleaned"
+            ] })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "hero-image", role: "img", "aria-label": "Clean red sneaker photographed on a light studio backdrop", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "quality-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Check, { size: 16, "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: "Pay at the branch" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { children: "After we inspect your pair" })
+          ] })
+        ] }) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "ticker", children: [
+        "DEEP CLEAN ",
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("i", { "aria-hidden": "true" }),
+        " RESTORATION ",
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("i", { "aria-hidden": "true" }),
+        " SOLE REGLUE ",
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("i", { "aria-hidden": "true" }),
+        " WATER REPELLENT ",
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("i", { "aria-hidden": "true" }),
+        " DE-YELLOWING ",
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("i", { "aria-hidden": "true" }),
+        " 7 ACTIVE BRANCHES"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "section", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "section-heading", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h2", { children: "Services & Rates" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "text-button", onClick: () => setPage("services"), children: [
+            "See all services ",
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ArrowRight, { size: 16, "aria-hidden": "true" })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "services-grid", children: activeServices.slice(0, 4).map((s) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ServiceCard, { service: s, onClick: () => setPage("book") }, s.id)) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "standard", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "standard-image", role: "img", "aria-label": "Restored pair of classic high-top sneakers", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "RESTORED" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "standard-copy", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("h2", { children: [
+            "See the work",
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("br", {}),
+            "before pickup."
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "We check your pair at the counter, shoot four before-and-after angles, and email you when it is ready for pickup." }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("ul", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("li", { children: "4-angle before & after photos (left, right, toe box, sole)" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("li", { children: "Dedicated shoe tech per pair" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("li", { children: "Live status tracking by Job Order ID" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("li", { children: "Pay at the branch after final check" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "primary", onClick: () => setPage("reviews"), children: [
+            "Read customer reviews ",
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ArrowRight, { size: 16, "aria-hidden": "true" })
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("section", { className: "stats", children: [
+        ["12K+", "PAIRS CLEANED"],
+        ["4.9", "SHOP RATING"],
+        ["7", "ACTIVE BRANCHES"],
+        ["96%", "REPEAT CUSTOMERS"]
+      ].map(([number, label]) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: number }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: label })
+      ] }, label)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "section branch-section", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "section-heading", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h2", { children: "7 Branches Near You" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "Drop off at Pasig Kapitolyo (Flagship), San Juan, Quezon City, Pateros, Montalban, Morong, or Bacoor." })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "text-button", onClick: () => setPage("branches"), children: [
+            "View all branches ",
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ArrowRight, { size: 16, "aria-hidden": "true" })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(BranchLocatorMap, { onBookBranch })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "cta", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h2", { children: "Got a pair sitting in the box?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "Book a drop-off slot in under a minute. Pay at the branch after we inspect your shoes." }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "primary light", onClick: () => setPage("book"), children: [
+          "Book a drop-off ",
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ArrowRight, { size: 16, "aria-hidden": "true" })
+        ] })
+      ] })
+    ] });
+  }
+  function Listing({ title, children }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "listing", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h1", { children: title }),
+      children
+    ] });
+  }
+  function Services({
+    setPage,
+    servicesCatalog = services
+  }) {
+    const activeServices = servicesCatalog.filter((s) => !s.archived);
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(Listing, { title: "Services & Rates", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "lead", children: "Clear pricing and turnaround times. Pay at the shop after our tech checks your pair." }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "services-grid full", children: activeServices.map((s) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ServiceCard, { service: s, onClick: () => setPage("book") }, s.id)) })
+    ] });
+  }
+  function Track({ orders, setPage }) {
+    const [query, setQuery] = (0, import_react10.useState)("");
+    const trimmed = query.trim();
+    const matched = trimmed && orders.find((o) => o.id.toLowerCase() === trimmed.toLowerCase()) || (!trimmed ? orders[0] : void 0);
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(Listing, { title: "Track Your Shoes", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "lead", children: "Enter your job order number to check the current stage of your pair." }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "tracking-box", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("label", { htmlFor: "public-track-order-input", children: "Job order number" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { style: { position: "relative", margin: "8px 0 20px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+            "input",
+            {
+              id: "public-track-order-input",
+              value: query,
+              autoComplete: "off",
+              onChange: (e) => setQuery(e.target.value),
+              placeholder: "e.g. WMK-2026-2553",
+              style: { margin: 0, paddingRight: query ? 42 : 14 }
+            }
+          ),
+          query && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+            "button",
+            {
+              type: "button",
+              className: "wmk-search-clear-btn",
+              "aria-label": "Clear job order search",
+              onClick: () => setQuery(""),
+              children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(X, { size: 15, "aria-hidden": "true" })
+            }
+          )
+        ] }),
+        matched ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "wmk-inset-surface", style: { marginBottom: 18 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("b", { children: [
+              matched.id,
+              " \xB7 ",
+              matched.shoe
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(StatusBadge, { status: matched.status })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("p", { style: { margin: "6px 0 12px", fontSize: 12.5 }, children: [
+            matched.service,
+            " \xB7 ",
+            formatBranchShortName(matched.branch),
+            " \xB7 Tech: ",
+            matched.specialist
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ServiceStatusTimeline, { currentStatus: matched.status })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "wmk-inset-surface wmk-empty-state", role: "status", style: { marginBottom: 18 }, children: orders.length === 0 ? "No orders yet. Book a drop-off to get your job order number." : /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { children: [
+            "No order matches \u201C",
+            trimmed,
+            "\u201D. Check the WMK number from your confirmation email, or clear the search to see the latest order."
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setQuery(""), children: "Clear search" })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "primary", onClick: () => setPage("login-customer"), children: [
+          "Log in to view full order history ",
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ArrowRight, { size: 16, "aria-hidden": "true" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("p", { children: [
+          "Need a clean?",
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", onClick: () => setPage("book"), children: "Book a drop-off" })
+        ] })
+      ] })
+    ] });
+  }
+  function Branches({
+    onBookBranch
+  }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(Listing, { title: "Our Branches", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "lead", children: "Find the closest WashMyKicks shop, check opening hours, and book a drop-off." }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { style: { marginBottom: 40 }, children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(BranchLocatorMap, { onBookBranch }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "branch-cards", children: wizardBranches.map((branch, i) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("article", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: String(i + 1).padStart(2, "0") }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { children: branch.name }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: branch.address }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "Open daily \xB7 10:00 AM - 8:00 PM" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", onClick: () => onBookBranch(branch.name, branch.id), children: [
+          "Book Here ",
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ArrowRight, { size: 15, "aria-hidden": "true" })
+        ] })
+      ] }, branch.id)) })
+    ] });
+  }
+  function Reviews({ reviews }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Listing, { title: "Customer Reviews", children: reviews.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "wmk-inset-surface wmk-empty-state", children: "No customer reviews posted yet." }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "review-grid", children: reviews.map((r) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("article", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { "aria-label": `${r.rating} out of 5 stars`, children: Array.from({ length: r.rating }).map((_, x) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Star, { fill: "currentColor", size: 15, "aria-hidden": "true" }, x)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("blockquote", { children: [
+        "\u201C",
+        r.quote,
+        "\u201D"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("p", { children: [
+        r.author,
+        " \xB7 ",
+        r.service,
+        " (",
+        formatBranchShortName(r.branch),
+        ")"
+      ] })
+    ] }, r.id)) }) });
+  }
+  function About() {
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(Listing, { title: "About WashMyKicks", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "lead", children: "Sneaker wearers and collectors opened WashMyKicks in Metro Manila to handle daily beaters, suede runners, and deadstock Jordans. We clean and repair each pair by hand, then shoot four before-and-after photos before pickup." }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "about-strip", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: "12K+" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "pairs cleaned" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: "7" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "active branches" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: "4.9/5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "shop rating" })
         ] })
       ] })
     ] });
@@ -36267,55 +36098,39 @@ ${suffix}`;
     onCompleteBooking,
     setPage
   }) {
-    const [bookedOrder, setBookedOrder] = (0, import_react5.useState)(null);
+    const [bookedOrder, setBookedOrder] = (0, import_react10.useState)(null);
     if (bookedOrder) {
       const signedInSameEmail = Boolean(activeCustomerEmail) && activeCustomerEmail.trim().toLowerCase() === bookedOrder.email.trim().toLowerCase();
-      return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("section", { className: "listing", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wizard-card", style: { textAlign: "center", maxWidth: 620 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "eyebrow", children: "APPOINTMENT CONFIRMED" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { style: { fontSize: 28, margin: "10px 0 8px" }, children: "Your kicks are scheduled!" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { style: { fontSize: 13.5, color: "#4b5563", marginBottom: 16 }, children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("section", { className: "listing", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "wizard-card", style: { textAlign: "center", maxWidth: 620, margin: "0 auto" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h2", { style: { fontSize: 28, margin: "0 0 8px" }, children: "Your kicks are scheduled." }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("p", { style: { fontSize: 14, marginBottom: 16 }, children: [
           "Job Order ",
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: bookedOrder.id }),
-          " has been created at ",
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: bookedOrder.branch }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: bookedOrder.id }),
+          " is confirmed at ",
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: bookedOrder.branch }),
           " on",
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("b", { children: [
             bookedOrder.date,
             " \xB7 ",
             bookedOrder.time
           ] }),
           "."
         ] }),
-        bookedOrder.linkedToAccount && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
-          "div",
-          {
-            style: {
-              background: "#ecfdf5",
-              border: "1px solid #a7f3d0",
-              borderRadius: 10,
-              padding: "12px 16px",
-              marginBottom: 18,
-              fontSize: 13,
-              color: "#065f46",
-              textAlign: "left"
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: "Synced to Customer Account:" }),
-              " Your existing account for ",
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: bookedOrder.email }),
-              " was detected \u2014 this booking has been added to your Customer Dashboard."
-            ]
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { type: "button", className: "primary", onClick: () => setPage("track"), children: [
+        bookedOrder.linkedToAccount && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "wmk-alert-success", role: "status", style: { marginBottom: 18, textAlign: "left" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: "Synced to Customer Account:" }),
+          " We matched your existing account for ",
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("b", { children: bookedOrder.email }),
+          " and added this booking to your Customer Dashboard."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { style: { display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "primary", onClick: () => setPage("track"), children: [
             "Track My Order (",
             bookedOrder.id,
             ") ",
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 15 })
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ArrowRight, { size: 15, "aria-hidden": "true" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
             "button",
             {
               type: "button",
@@ -36327,7 +36142,7 @@ ${suffix}`;
         ] })
       ] }) });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("section", { className: "listing", style: { paddingTop: 48 }, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("section", { className: "listing", style: { paddingTop: 48 }, children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
       CustomerBookAppointmentWizard,
       {
         initialBranchId,
@@ -36346,6 +36161,758 @@ ${suffix}`;
       }
     ) });
   }
+
+  // src/pages/StaffDashboard.tsx
+  var import_react11 = __toESM(require_react(), 1);
+  var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
+  function StaffDashboard({
+    userMeta,
+    orders,
+    setOrders,
+    inventory,
+    setInventory,
+    onLogout
+  }) {
+    const [tab, setTab] = (0, import_react11.useState)("Dashboard");
+    const [selectedOrderId, setSelectedOrderId] = (0, import_react11.useState)(orders[0]?.id || "");
+    const [searchQuery, setSearchQuery] = (0, import_react11.useState)("");
+    const [toast, setToast] = (0, import_react11.useState)("");
+    const toastTimerRef = (0, import_react11.useRef)(null);
+    const [mobileNavOpen, setMobileNavOpen] = (0, import_react11.useState)(false);
+    (0, import_react11.useEffect)(() => {
+      if (!mobileNavOpen) return;
+      const handleKeyDown = (e) => {
+        if (e.key === "Escape") setMobileNavOpen(false);
+      };
+      window.addEventListener("keydown", handleKeyDown);
+      return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [mobileNavOpen]);
+    (0, import_react11.useEffect)(() => {
+      return () => {
+        if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+      };
+    }, []);
+    const staffBranchLabel = userMeta.branch || "WashMyKicks - Pasig City";
+    const normalizedSearch = searchQuery.trim().toLowerCase();
+    const filteredOrders = normalizedSearch ? orders.filter(
+      (o) => [o.id, o.customer, o.email, o.shoe, o.service, o.branch, o.status].some(
+        (v) => String(v || "").toLowerCase().includes(normalizedSearch)
+      )
+    ) : orders;
+    const staffPendingCount = orders.filter((o) => o.status === "Pending Assessment").length;
+    const staffInProgressCount = orders.filter((o) => o.status === "In Progress" || o.status === "Quality Check").length;
+    const staffCompletedCount = orders.filter((o) => o.status === "Completed").length;
+    const staffLowStockItems = inventory.filter(
+      (i) => (!userMeta.branch || sameBranch(i.branch, userMeta.branch)) && getInventoryStatus(i.stock, i.target) !== "Healthy"
+    );
+    const staffAlerts = [
+      ...orders.filter((o) => o.status !== "Completed").map((o) => ({
+        id: `order-${o.id}`,
+        title: o.status === "Pending Assessment" ? `New Drop-Off Assigned - ${o.id}` : `Service Update Needed (${o.status}) - ${o.id}`,
+        body: o.status === "Pending Assessment" ? `${o.customer} dropped off ${o.shoe} for ${o.service} at ${formatBranchShortName(o.branch)}. Complete initial Shoe Assessment.` : `${o.shoe} (${o.service}) is in "${o.status}". Update 4-Angle Documentation or service status.`,
+        targetTab: o.status === "Pending Assessment" ? "Shoe Assessment" : "Before & After Documentation",
+        orderId: o.id
+      })),
+      ...staffLowStockItems.map((item) => ({
+        id: `inv-${item.id}`,
+        title: `Branch Inventory Low Alert - ${formatBranchShortName(item.branch)}`,
+        body: `${item.name} is down to ${item.stock} / ${item.target} units. Open Inventory to restock or transfer.`,
+        targetTab: "Inventory"
+      }))
+    ];
+    const filteredStaffAlerts = normalizedSearch ? staffAlerts.filter(
+      (alert) => [alert.title, alert.body, alert.orderId || "", alert.targetTab].some(
+        (v) => String(v || "").toLowerCase().includes(normalizedSearch)
+      )
+    ) : staffAlerts;
+    const staffUnreadCount = staffAlerts.length;
+    const staffInitials = userMeta.name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase() || "").join("") || "ST";
+    const staffTodayStr = (/* @__PURE__ */ new Date()).toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric"
+    });
+    const sidebarItems = [
+      { key: "Dashboard", icon: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(LayoutDashboard, { size: 17, "aria-hidden": "true" }) },
+      { key: "Job Orders", icon: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ClipboardCheck, { size: 17, "aria-hidden": "true" }) },
+      { key: "Shoe Assessment", icon: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Wrench, { size: 17, "aria-hidden": "true" }) },
+      { key: "Before & After Documentation", icon: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Camera, { size: 17, "aria-hidden": "true" }) },
+      { key: "Assigned Services", icon: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Briefcase, { size: 17, "aria-hidden": "true" }) },
+      { key: "Inventory", icon: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Package, { size: 17, "aria-hidden": "true" }) },
+      { key: "Customers", icon: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Users, { size: 17, "aria-hidden": "true" }) },
+      {
+        key: "Notifications",
+        icon: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Bell, { size: 17, "aria-hidden": "true" }),
+        badge: staffUnreadCount > 0 ? staffUnreadCount : void 0
+      }
+    ];
+    const showToast = (msg) => {
+      setToast(msg);
+      if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = window.setTimeout(() => setToast(""), 4e3);
+    };
+    const updateOrderStatus = (id, nextStatus) => {
+      void applyOrderStatusUpdate({
+        id,
+        nextStatus,
+        orders,
+        setOrders,
+        showToast,
+        actorName: userMeta.name
+      });
+    };
+    const handleUploadAnglePhoto = (orderId, angle, side, dataUrl) => {
+      setOrders(
+        (prev) => prev.map(
+          (o) => o.id === orderId ? {
+            ...o,
+            docs: {
+              ...o.docs,
+              [angle]: {
+                ...o.docs[angle],
+                [side]: dataUrl
+              }
+            }
+          } : o
+        )
+      );
+      void uploadAssessmentPhotoToStorage({
+        branchId: 1,
+        orderId: Number(orderId.replace(/\D/g, "")) || 46,
+        assessmentId: Number(orderId.replace(/\D/g, "")) || 46,
+        side,
+        angle,
+        fileOrDataUrl: dataUrl
+      }).catch(() => null);
+      const angleNames = {
+        left: "Left side",
+        right: "Right side",
+        toe: "Toe box",
+        sole: "Outsole / Sole"
+      };
+      showToast(`Uploaded ${angleNames[angle]} (${side.toUpperCase()}) photo for ${orderId}.`);
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "dashboard", children: [
+      mobileNavOpen && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+        "div",
+        {
+          className: "sidebar-backdrop",
+          onClick: () => setMobileNavOpen(false),
+          "aria-hidden": "true"
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+        "aside",
+        {
+          id: "staff-sidebar-nav",
+          "aria-label": "Staff portal navigation",
+          role: mobileNavOpen ? "dialog" : void 0,
+          "aria-modal": mobileNavOpen ? true : void 0,
+          className: `sidebar dark-sidebar ${mobileNavOpen ? "mobile-open" : ""}`,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "sidebar-top-row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Brand, {}),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: "sidebar-close-btn",
+                  onClick: () => setMobileNavOpen(false),
+                  "aria-label": "Close navigation menu",
+                  children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(X, { size: 18, "aria-hidden": "true" })
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "portal-label", children: "STAFF PORTAL" }),
+            sidebarItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+              "button",
+              {
+                type: "button",
+                "aria-current": tab === item.key ? "page" : void 0,
+                className: `sidebar-btn ${tab === item.key ? "selected" : ""}`,
+                onClick: () => {
+                  setTab(item.key);
+                  setMobileNavOpen(false);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                },
+                children: [
+                  item.icon,
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: item.key }),
+                  item.badge && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "sidebar-badge", children: item.badge })
+                ]
+              },
+              item.key
+            )),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "sidebar-btn logout",
+                onClick: () => {
+                  setMobileNavOpen(false);
+                  onLogout();
+                },
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(LogOut, { size: 17, "aria-hidden": "true" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Log out" })
+                ]
+              }
+            )
+          ]
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "dash-main", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("header", { className: "dash-header", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+            "button",
+            {
+              type: "button",
+              className: "dash-menu-btn",
+              onClick: () => setMobileNavOpen(true),
+              "aria-label": "Open navigation menu",
+              "aria-expanded": mobileNavOpen,
+              "aria-controls": "staff-sidebar-nav",
+              children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Menu, { size: 20, "aria-hidden": "true" })
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "dash-search", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Search, { size: 15, "aria-hidden": "true" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+              "input",
+              {
+                "aria-label": "Search orders and customers",
+                value: searchQuery,
+                onChange: (e) => setSearchQuery(e.target.value),
+                placeholder: "Search orders and customers..."
+              }
+            ),
+            searchQuery && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "wmk-search-clear-btn",
+                "aria-label": "Clear search",
+                onClick: () => setSearchQuery(""),
+                children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(X, { size: 14, "aria-hidden": "true" })
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "dash-user", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "dash-bell-btn",
+                "aria-label": "Notifications",
+                onClick: () => setTab("Notifications"),
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Bell, { size: 17, "aria-hidden": "true" }),
+                  staffUnreadCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "badge-dot", children: staffUnreadCount })
+                ]
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dash-avatar", "aria-hidden": "true", children: staffInitials }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "dash-user-info", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: userMeta.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("small", { children: [
+                "Staff \xB7 ",
+                formatBranchShortName(staffBranchLabel)
+              ] })
+            ] })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("nav", { className: "dash-mobile-tabs", "aria-label": "Staff portal tabs", children: sidebarItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+          "button",
+          {
+            type: "button",
+            "aria-current": tab === item.key ? "page" : void 0,
+            className: `dash-mobile-tab ${tab === item.key ? "active" : ""}`,
+            onClick: () => {
+              setTab(item.key);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            },
+            children: [
+              item.icon,
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: item.key }),
+              item.badge && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "dash-mobile-tab-badge", children: item.badge })
+            ]
+          },
+          item.key
+        )) }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("main", { className: "dash-content", children: [
+          toast && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-toast", role: "status", "aria-live": "polite", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { style: { display: "inline-flex", alignItems: "center", gap: 8 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Check, { size: 15, "aria-hidden": "true" }),
+              toast
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "wmk-icon-btn",
+                "aria-label": "Dismiss notification",
+                onClick: () => setToast(""),
+                children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(X, { size: 15, "aria-hidden": "true" })
+              }
+            )
+          ] }),
+          tab === "Dashboard" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-breadcrumb", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: "Dashboard" }),
+              " > Welcome, ",
+              userMeta.name.split(" ")[0],
+              "."
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("h1", { style: { marginTop: 4 }, children: [
+              "Welcome, ",
+              userMeta.name.split(" ")[0],
+              "."
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("p", { children: [
+              formatBranchShortName(staffBranchLabel),
+              " branch \xB7 ",
+              staffTodayStr
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-inv-kpi-grid", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("Job Orders"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Package, { size: 18, "aria-hidden": "true" }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Assigned Orders" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("b", { children: [
+                    orders.length,
+                    " orders"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: orders.length === 0 ? "No active orders yet" : "Live branch queue" })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("Assigned Services"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "wmk-inv-kpi-icon red", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Clock3, { size: 18, "aria-hidden": "true" }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Orders In Progress" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("b", { children: [
+                    staffInProgressCount,
+                    " pairs"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: staffInProgressCount === 0 ? "No pairs in progress" : "Active service stage" })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("Job Orders"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "wmk-inv-kpi-icon green", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Check, { size: 18, "aria-hidden": "true" }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Orders Completed" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("b", { children: [
+                    staffCompletedCount,
+                    " pairs"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: staffCompletedCount === 0 ? "No completed pairs yet" : "Quality checked" })
+                ] })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: "wmk-kpi-btn", onClick: () => setTab("Shoe Assessment"), children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "wmk-inv-kpi-icon dark", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Sparkles, { size: 18, "aria-hidden": "true" }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-inv-kpi-body", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: "Pending Assessments" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("b", { children: [
+                    staffPendingCount,
+                    " pairs"
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: staffPendingCount === 0 ? "All assessed" : "Needs attention" })
+                ] })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-action-banner", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "Quick Actions" }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-action-banner-btns", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: "primary", onClick: () => setTab("Shoe Assessment"), children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Sparkles, { size: 15, "aria-hidden": "true" }),
+                  " Create Assessment"
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: "outline", onClick: () => setTab("Before & After Documentation"), children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Camera, { size: 15, "aria-hidden": "true" }),
+                  " Upload Photos"
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: "outline", onClick: () => setTab("Assigned Services"), children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Settings, { size: 15, "aria-hidden": "true" }),
+                  " Update Status"
+                ] })
+              ] })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-dash-split", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-queue-card", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-queue-head", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "Today's priority queue" }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "wmk-link-btn", onClick: () => setTab("Job Orders"), children: "View all" })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "wmk-queue-table", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Job order" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Customer" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Shoe" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Service" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Branch" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Priority" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Status" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { "aria-label": "Actions" })
+                  ] }) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tbody", { children: filteredOrders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { colSpan: 8, className: "wmk-empty-state", children: normalizedSearch ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { children: [
+                      "No orders match \u201C",
+                      searchQuery.trim(),
+                      "\u201D."
+                    ] }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+                  ] }) : "No orders yet." }) }) : filteredOrders.slice(0, 5).map((row, idx) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: row.id }) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: row.customer }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: row.shoe }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: row.service }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: formatBranchShortName(row.branch) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: `wmk-priority-tag ${idx === 0 ? "high" : "normal"}`, children: idx === 0 ? "High" : "Normal" }) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(StatusBadge, { status: row.status }) }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+                      "button",
+                      {
+                        type: "button",
+                        className: "wmk-dots-btn",
+                        "aria-label": `Open actions for ${row.id}`,
+                        title: "Open order actions",
+                        onClick: () => {
+                          setSelectedOrderId(row.id);
+                          setTab("Shoe Assessment");
+                        },
+                        children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Ellipsis, { size: 16, "aria-hidden": "true" })
+                      }
+                    ) })
+                  ] }, row.id)) })
+                ] }) })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-updates-card", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-updates-head", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: "Branch updates" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "wmk-link-btn", onClick: () => setTab("Notifications"), children: "View all" })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "wmk-update-list", children: orders.length === 0 && staffLowStockItems.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "wmk-empty-state", children: "No branch updates yet. Updates appear when customers book or stock changes." }) : orders.slice(0, 3).map((ord) => {
+                  const targetTab = ord.status === "Pending Assessment" ? "Shoe Assessment" : "Before & After Documentation";
+                  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+                    "button",
+                    {
+                      type: "button",
+                      className: "wmk-update-item",
+                      onClick: () => {
+                        setSelectedOrderId(ord.id);
+                        setTab(targetTab);
+                      },
+                      children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "wmk-update-icon", children: ord.status === "Completed" ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Check, { size: 15, "aria-hidden": "true" }) : ord.status === "Pending Assessment" ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Sparkles, { size: 15, "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Camera, { size: 15, "aria-hidden": "true" }) }),
+                        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-update-body", children: [
+                          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: ord.status === "Pending Assessment" ? "Assessment requested" : ord.status }),
+                          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { children: [
+                            ord.id,
+                            " \xB7 ",
+                            ord.date
+                          ] })
+                        ] }),
+                        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ChevronRight, { size: 15, className: "wmk-update-arrow", "aria-hidden": "true" })
+                      ]
+                    },
+                    ord.id
+                  );
+                }) })
+              ] })
+            ] })
+          ] }),
+          tab === "Job Orders" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-card-header-row", style: { marginBottom: 14 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h1", { children: "Job Orders" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: "Select a job order to update progress or complete assessment and documentation." })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  className: "outline",
+                  style: { display: "inline-flex", alignItems: "center", gap: 6 },
+                  onClick: () => {
+                    const fileName = `WashMyKicks_Staff_JobOrders_${exportDateStamp()}.xlsx`;
+                    downloadExcel(fileName, [
+                      {
+                        name: "Job Orders",
+                        headers: ["Job Order ID", "Customer", "Email", "Shoe Pair", "Service", "Branch", "Date", "Time", "Price (PHP)", "Assessed", "Status"],
+                        rows: orders.map((o) => [
+                          o.id,
+                          o.customer,
+                          o.email,
+                          o.shoe,
+                          o.service,
+                          o.branch,
+                          o.date,
+                          o.time,
+                          pesoToNumber(o.price),
+                          o.assessed ? "Yes" : "Pending",
+                          o.status
+                        ])
+                      }
+                    ]);
+                    showToast(`Exported ${orders.length} job orders to ${fileName}.`);
+                  },
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Download, { size: 15, "aria-hidden": "true" }),
+                    " Export Job Orders (.xlsx)"
+                  ]
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "data-table", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Job Order" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Customer" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Shoe Pair" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Service" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Assessed" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Status" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Update Status" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Workflow" })
+              ] }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tbody", { children: filteredOrders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { colSpan: 8, className: "wmk-empty-state", children: normalizedSearch ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { children: [
+                  "No orders match \u201C",
+                  searchQuery.trim(),
+                  "\u201D."
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+              ] }) : "No job orders assigned yet." }) }) : filteredOrders.map((o) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: o.id }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: o.customer }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: o.shoe }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: o.service }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: o.assessed ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "wmk-status-allowed", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Check, { size: 14, "aria-hidden": "true" }),
+                  " Yes"
+                ] }) : "Pending" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(StatusBadge, { status: o.status }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+                  StatusSelect,
+                  {
+                    value: o.status,
+                    onChange: (next) => updateOrderStatus(o.id, next)
+                  }
+                ) }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+                    "button",
+                    {
+                      type: "button",
+                      className: "outline wmk-btn-xs",
+                      onClick: () => {
+                        setSelectedOrderId(o.id);
+                        setTab("Shoe Assessment");
+                      },
+                      children: "Assess"
+                    }
+                  ),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+                    "button",
+                    {
+                      type: "button",
+                      className: "primary wmk-btn-xs",
+                      onClick: () => {
+                        setSelectedOrderId(o.id);
+                        setTab("Before & After Documentation");
+                      },
+                      children: [
+                        "4-Angle Docs ",
+                        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ArrowRight, { size: 12, "aria-hidden": "true" })
+                      ]
+                    }
+                  )
+                ] }) })
+              ] }, o.id)) })
+            ] }) }) })
+          ] }),
+          tab === "Shoe Assessment" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+            StaffShoeAssessmentModule,
+            {
+              orders,
+              selectedOrderId,
+              onSelectOrder: setSelectedOrderId,
+              onSaveDraft: (msg, draftUpdate) => {
+                if (draftUpdate) {
+                  setOrders(
+                    (prev) => prev.map(
+                      (o) => o.id === draftUpdate.orderId ? {
+                        ...o,
+                        shoe: draftUpdate.shoeLabel || o.shoe,
+                        shoeBrand: draftUpdate.shoeBrand || o.shoeBrand,
+                        shoeModel: draftUpdate.shoeModel || o.shoeModel,
+                        specialist: userMeta.name,
+                        assessmentNotes: draftUpdate.notes,
+                        conditionTags: draftUpdate.conditions
+                      } : o
+                    )
+                  );
+                }
+                showToast(msg);
+              },
+              onUploadIntakePhoto: (orderId, angle, url) => handleUploadAnglePhoto(orderId, angle, "before", url),
+              onCompleteAssessment: (orderId, notes, conditions, shoeLabel, shoeBrand, shoeModel) => {
+                void upsertShoeAssessmentRecord({
+                  orderId: Number(orderId.replace(/\D/g, "")) || 46,
+                  shoeCondition: conditions.join(", "),
+                  damageFindings: notes,
+                  recommendations: "Restoration + Deep Clean",
+                  serviceNotes: notes,
+                  assessmentStatus: "Completed"
+                }).catch(() => null);
+                setOrders(
+                  (prev) => prev.map(
+                    (o) => o.id === orderId ? {
+                      ...o,
+                      shoe: shoeLabel || o.shoe,
+                      shoeBrand: shoeBrand ?? o.shoeBrand,
+                      shoeModel: shoeModel ?? o.shoeModel,
+                      specialist: userMeta.name,
+                      assessed: true,
+                      status: "In Progress",
+                      stageIndex: 3,
+                      assessmentNotes: notes,
+                      conditionTags: conditions
+                    } : o
+                  )
+                );
+                showToast(`Assessment completed for ${orderId} by ${userMeta.name}. Order moved to "In Progress".`);
+              }
+            }
+          ),
+          tab === "Before & After Documentation" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+            BeforeAfterDocumentationModule,
+            {
+              orders,
+              selectedOrderId,
+              onSelectOrder: setSelectedOrderId,
+              onUploadAnglePhoto: handleUploadAnglePhoto,
+              onUpdateOrderStatus: updateOrderStatus,
+              onBackToDashboard: () => setTab("Dashboard")
+            }
+          ),
+          tab === "Assigned Services" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+            StaffAssignedServicesModule,
+            {
+              orders,
+              selectedOrderId,
+              onSelectOrder: setSelectedOrderId,
+              onSaveStatus: updateOrderStatus,
+              onOpenDocumentation: (id) => {
+                setSelectedOrderId(id);
+                setTab("Before & After Documentation");
+              },
+              onBackToDashboard: () => setTab("Dashboard")
+            }
+          ),
+          tab === "Inventory" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+            InventoryManagementModule,
+            {
+              roleLabel: "STAFF",
+              branches: staffBranches,
+              defaultBranch: userMeta.branch || staffBranches[0],
+              inventory,
+              setInventory,
+              onBackToDashboard: () => setTab("Dashboard"),
+              onNotify: showToast
+            }
+          ),
+          tab === "Customers" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-card-header-row", style: { marginBottom: 14 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h1", { children: "Customers" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: "Customers with active or recent shoe orders at your branch." })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+                "button",
+                {
+                  type: "button",
+                  className: "outline",
+                  style: { display: "inline-flex", alignItems: "center", gap: 6 },
+                  onClick: () => {
+                    const fileName = `WashMyKicks_Branch_Customers_${exportDateStamp()}.xlsx`;
+                    downloadExcel(fileName, [
+                      {
+                        name: "Branch Customers",
+                        headers: ["Customer Name", "Email", "Active Pair", "Service", "Branch", "Order Status"],
+                        rows: orders.map((o) => [o.customer, o.email, o.shoe, o.service, o.branch, o.status])
+                      }
+                    ]);
+                    showToast(`Exported ${orders.length} customer records to ${fileName}.`);
+                  },
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Download, { size: 15, "aria-hidden": "true" }),
+                    " Export Customers (.xlsx)"
+                  ]
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dash-panel", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "wmk-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("table", { className: "data-table", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Customer Name" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Email" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Active Pair" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Service" }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("th", { children: "Order Status" })
+              ] }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tbody", { children: filteredOrders.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { colSpan: 5, className: "wmk-empty-state", children: normalizedSearch ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { children: [
+                  "No customers match \u201C",
+                  searchQuery.trim(),
+                  "\u201D."
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+              ] }) : "No customer orders recorded at your branch yet." }) }) : filteredOrders.map((o) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("tr", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { children: o.customer }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: o.email }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: o.shoe }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: o.service }),
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(StatusBadge, { status: o.status }) })
+              ] }, o.id)) })
+            ] }) }) })
+          ] }),
+          tab === "Notifications" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h1", { children: "Notifications" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: "Branch drop-off alerts, documentation checks, and low-stock notifications." }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dash-panel", style: { display: "flex", flexDirection: "column", gap: 12 }, children: staffAlerts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "wmk-empty-state", children: "No branch notifications or alerts yet. Alerts appear when customers book drop-offs or stock runs low." }) : filteredStaffAlerts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "wmk-empty-state", style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { children: [
+                "No alerts match \u201C",
+                searchQuery.trim(),
+                "\u201D."
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "outline wmk-btn-xs", onClick: () => setSearchQuery(""), children: "Clear search" })
+            ] }) : filteredStaffAlerts.map((alert) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "wmk-notif-card is-unread",
+                style: { width: "100%", textAlign: "left", cursor: "pointer", marginBottom: 0 },
+                onClick: () => {
+                  if (alert.orderId) setSelectedOrderId(alert.orderId);
+                  setTab(alert.targetTab);
+                },
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("b", { style: { display: "block", marginBottom: 4 }, children: alert.title }),
+                    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { style: { fontSize: 12.5, margin: 0 }, children: alert.body })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ChevronRight, { size: 16, "aria-hidden": "true" })
+                ]
+              },
+              alert.id
+            )) })
+          ] })
+        ] })
+      ] })
+    ] });
+  }
+
+  // src/main.tsx
+  var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
   var ACTIVE_SESSION_STORAGE_KEY = "wmk-active-session-v1";
   function loadPersistedRoleSession() {
     try {
@@ -36488,12 +37055,12 @@ ${suffix}`;
       }
       return requested;
     })();
-    const [page, setPageState] = (0, import_react5.useState)(initialRoutePage);
-    const [activeRole, setActiveRole] = (0, import_react5.useState)(initialSavedSession?.role || null);
-    const [preselectedBranchId, setPreselectedBranchId] = (0, import_react5.useState)(1);
-    const [preselectedFromMap, setPreselectedFromMap] = (0, import_react5.useState)(false);
-    const [customerInitialTab, setCustomerInitialTab] = (0, import_react5.useState)("Dashboard");
-    const [userMeta, setUserMeta] = (0, import_react5.useState)(
+    const [page, setPageState] = (0, import_react12.useState)(initialRoutePage);
+    const [activeRole, setActiveRole] = (0, import_react12.useState)(initialSavedSession?.role || null);
+    const [preselectedBranchId, setPreselectedBranchId] = (0, import_react12.useState)(1);
+    const [preselectedFromMap, setPreselectedFromMap] = (0, import_react12.useState)(false);
+    const [customerInitialTab, setCustomerInitialTab] = (0, import_react12.useState)("Dashboard");
+    const [userMeta, setUserMeta] = (0, import_react12.useState)(
       initialSavedSession?.userMeta || {
         name: "Customer",
         email: "",
@@ -36511,7 +37078,7 @@ ${suffix}`;
         }
       }
     };
-    (0, import_react5.useEffect)(() => {
+    (0, import_react12.useEffect)(() => {
       if (typeof window === "undefined") return;
       if (initialSavedSession?.role) {
         verifyPersistedSessionRole(initialSavedSession.role).then((check) => {
@@ -36552,20 +37119,20 @@ ${suffix}`;
       window.addEventListener("popstate", handlePopState);
       return () => window.removeEventListener("popstate", handlePopState);
     }, []);
-    const [orders, setOrders] = (0, import_react5.useState)(() => {
+    const [orders, setOrders] = (0, import_react12.useState)(() => {
       const cached = loadCachedProductionData();
       return cached.orders.map((o) => ({
         ...o,
         docs: o.docs || createDefaultDocumentation()
       }));
     });
-    const [reviews, setReviews] = (0, import_react5.useState)(initialReviews);
-    const [inventory, setInventory] = (0, import_react5.useState)(() => {
+    const [reviews, setReviews] = (0, import_react12.useState)(initialReviews);
+    const [inventory, setInventory] = (0, import_react12.useState)(() => {
       const cached = loadCachedProductionData();
       return cached.inventory.length > 0 ? cached.inventory : INITIAL_INVENTORY_RECORDS;
     });
-    const [servicesCatalog, setServicesCatalog] = (0, import_react5.useState)(services);
-    (0, import_react5.useEffect)(() => {
+    const [servicesCatalog, setServicesCatalog] = (0, import_react12.useState)(services);
+    (0, import_react12.useEffect)(() => {
       fetchLiveProductionData(activeRole === "customer" ? userMeta.email : void 0).then((live) => {
         if (live.orders.length > 0) {
           const staffUsers = (live.users || []).filter(
@@ -36575,7 +37142,7 @@ ${suffix}`;
             live.orders.map((o) => {
               let resolvedSpec = o.specialist;
               if (!resolvedSpec || resolvedSpec === "Carlo Mendoza" || resolvedSpec === "Assigned Specialist") {
-                const branchStaff = staffUsers.find((s) => s.branch === o.branch) || staffUsers[0];
+                const branchStaff = staffUsers.find((s) => sameBranch(s.branch, o.branch)) || staffUsers[0];
                 if (o.assessed || o.assessmentNotes || o.status !== "Pending Assessment") {
                   resolvedSpec = branchStaff?.name || "Branch Specialist";
                 } else {
@@ -36596,10 +37163,10 @@ ${suffix}`;
       }).catch(() => {
       });
     }, [activeRole, userMeta.email]);
-    (0, import_react5.useEffect)(() => {
+    (0, import_react12.useEffect)(() => {
       if (orders.length > 0) saveLiveProductionOrders(orders);
     }, [orders]);
-    (0, import_react5.useEffect)(() => {
+    (0, import_react12.useEffect)(() => {
       if (inventory.length > 0) saveLiveProductionInventory(inventory);
     }, [inventory]);
     const handleBookBranchFromMap = (_branchName, branchId) => {
@@ -36651,10 +37218,10 @@ ${suffix}`;
     };
     if (page === "login" || page.startsWith("login-")) {
       const role = page === "login" ? "customer" : page.replace("login-", "");
-      return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(RoleLogin, { role, setPage, onLoginSuccess: handleLoginSuccess });
+      return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(RoleLogin, { role, setPage, onLoginSuccess: handleLoginSuccess });
     }
     if (page === "dashboard-customer") {
-      return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
         CustomerDashboard,
         {
           userMeta,
@@ -36677,7 +37244,7 @@ ${suffix}`;
       );
     }
     if (page === "dashboard-staff") {
-      return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
         StaffDashboard,
         {
           userMeta,
@@ -36690,7 +37257,7 @@ ${suffix}`;
       );
     }
     if (page === "dashboard-admin") {
-      return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
         AdminDashboard,
         {
           userMeta,
@@ -36704,7 +37271,7 @@ ${suffix}`;
         }
       );
     }
-    const content = page === "home" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Home, { setPage, onBookBranch: handleBookBranchFromMap, servicesCatalog }) : page === "services" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Services, { setPage, servicesCatalog }) : page === "track" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Track, { orders, setPage }) : page === "branches" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Branches, { onBookBranch: handleBookBranchFromMap }) : page === "book" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+    const content = page === "home" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Home, { setPage, onBookBranch: handleBookBranchFromMap, servicesCatalog }) : page === "services" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Services, { setPage, servicesCatalog }) : page === "track" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Track, { orders, setPage }) : page === "branches" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Branches, { onBookBranch: handleBookBranchFromMap }) : page === "book" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
       PublicShoeBookingModule,
       {
         initialBranchId: preselectedBranchId,
@@ -36716,15 +37283,15 @@ ${suffix}`;
         onCompleteBooking: (newOrder) => setOrders((prev) => [newOrder, ...prev.filter((o) => o.id !== newOrder.id)]),
         setPage
       }
-    ) : page === "reviews" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Reviews, { reviews }) : page === "about" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(About, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Home, { setPage, onBookBranch: handleBookBranchFromMap, servicesCatalog });
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Header, { page, setPage, activeRole }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("main", { children: content }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Footer, { setPage })
+    ) : page === "reviews" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Reviews, { reviews }) : page === "about" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(About, {}) : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Home, { setPage, onBookBranch: handleBookBranchFromMap, servicesCatalog });
+    return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Header, { page, setPage, activeRole }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("main", { children: content }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Footer, { setPage })
     ] });
   }
   (0, import_client.createRoot)(document.getElementById("root")).render(
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_react5.default.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(App, {}) })
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_react12.default.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(App, {}) })
   );
 })();
 /*! Bundled license information:
@@ -36795,6 +37362,7 @@ lucide-react/dist/esm/icons/clock-3.js:
 lucide-react/dist/esm/icons/compass.js:
 lucide-react/dist/esm/icons/crosshair.js:
 lucide-react/dist/esm/icons/download.js:
+lucide-react/dist/esm/icons/ellipsis.js:
 lucide-react/dist/esm/icons/external-link.js:
 lucide-react/dist/esm/icons/file-text.js:
 lucide-react/dist/esm/icons/history.js:

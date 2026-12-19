@@ -219,10 +219,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     await transporter.sendMail({
       from: `WashMyKicks Security <${GMAIL_USER}>`,
       to: emailClean,
-      subject: `WashMyKicks — Your Booking Verification Code`,
+      subject: 'WashMyKicks - Your Booking Verification Code',
       html: `
-        <div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
-          <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#dc2626;">WASHMYKICKS · BOOKING SECURITY VERIFICATION</div>
+        <div style="font-family:'DM Sans',Arial,sans-serif;max-width:560px;margin:0 auto;padding:28px;border:1px solid #e5e7eb;border-radius:14px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#c81e1e;">WASHMYKICKS · BOOKING SECURITY VERIFICATION</div>
           <h2 style="margin:8px 0 12px;color:#111827;">Hi ${safeName}, verify your appointment</h2>
           <p style="color:#4b5563;font-size:14px;line-height:1.6;">
             Use the 6-digit verification code below to confirm your booking for <b>${safeService}</b> at <b>${safeBranch}</b>${
